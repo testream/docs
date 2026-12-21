@@ -8,9 +8,9 @@ unlisted: true
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add a new five-page **MCP & AI** documentation section to `docs.testream.app`, with fresh MCP Settings screenshots and real FORGE-APP / BACKEND-API run examples.
+**Goal:** Add a new five-page **MCP & AI Agents** documentation category under Start Here to `docs.testream.app`, with fresh MCP Settings screenshots and real FORGE-APP / BACKEND-API run examples.
 
-**Architecture:** Content lives as Docusaurus Markdown pages under `docs/mcp/`, wired into a new top-level sidebar category after Jira Integration. New product screenshots go in `static/img/product/`. Existing pages, `static/llms.txt`, and sitemap configuration are updated to link and expose the new section. Only shipped capabilities (14 read tools and 4 issue-write tools) are documented; Run writes and Manual testing writes are described as reserved placeholder groups.
+**Architecture:** Content lives as Docusaurus Markdown pages under `docs/mcp/`, wired into a new sidebar category under Start Here. New product screenshots go in `static/img/product/`. Existing pages, `static/llms.txt`, and sitemap configuration are updated to link and expose the new section. Only shipped capabilities (14 read tools and 4 issue-write tools) are documented; Run writes and Manual testing writes are described as reserved placeholder groups.
 
 **Tech Stack:** Docusaurus v3, TypeScript config, Markdown/MDX, existing `ProductScreenshot`-style image/caption conventions, Jira/Forge DEV or PROD UI for screenshots.
 
@@ -20,7 +20,7 @@ unlisted: true
 
 - Repository: `/Users/hasanturan/Desktop/Projects/docs`; work stays on branch `docs/mcp-section`.
 - Docusaurus config has `onBrokenLinks: 'throw'` and `onBrokenMarkdownLinks: 'throw'`; every task must leave `npm run build` passing.
-- New category label is exactly `MCP & AI`; pages live at `docs/mcp/overview.md`, `connect-ai-client.md`, `tools.md`, `use-cases.md`, `workflows.md` with sidebar ids `mcp/overview`, `mcp/connect-ai-client`, `mcp/tools`, `mcp/use-cases`, `mcp/workflows`.
+- New category label is exactly `MCP & AI Agents`, nested under **Start Here**; pages live at `docs/mcp/overview.md`, `connect-ai-client.md`, `tools.md`, `use-cases.md`, `workflows.md` with sidebar ids `mcp/overview`, `mcp/connect-ai-client`, `mcp/tools`, `mcp/use-cases`, `mcp/workflows`.
 - Every new page has frontmatter: `sidebar_position`, `title`, `description`, `keywords`.
 - Document only shipped capabilities: 14 read tools (`list-jira-projects`, `list-testream-projects`, `list-releases`, `get-setup-guide`, `verify-setup`, `list-runs`, `get-run`, `list-test-results`, `get-quality-trends`, `list-behaviors`, `list-test-cycles`, `get-test-cycle`, `get-issue-quality`, `get-release-readiness`) and 4 issue-write tools (`save-issue-spec`, `update-issue-spec`, `start-coverage-assessment`, `submit-coverage-assessment`).
 - `Run writes` and `Manual testing writes` are reserved capability groups with no tools yet; never present them or future write layers as available.
@@ -459,16 +459,16 @@ git commit -m "docs: add MCP overview page"
 - Modify: `docs/mcp/tools.md`, `docs/mcp/use-cases.md`, `docs/mcp/workflows.md`, `docs/mcp/connect-ai-client.md` for remaining MCP cross-links.
 
 **Interfaces:**
-- Produces: sidebar category **MCP & AI** with all 5 items; public links from intro/installation/llms.txt; sitemap entries for `/mcp/`; sitemap filtering for `/superpowers/`.
+- Produces: sidebar category **MCP & AI Agents** under **Start Here** with all 5 items; public links from intro/installation/llms.txt; sitemap entries for `/mcp/`; sitemap filtering for `/superpowers/`.
 
 - [ ] **Step 1: Add sidebar category**
 
-In `sidebars.ts`, append to `tutorialSidebar` after `Jira Integration` category:
+In `sidebars.ts`, add this nested category inside the **Start Here** category after `getting-started/ai-assisted-setup`:
 
 ```ts
 {
   type: 'category',
-  label: 'MCP & AI',
+  label: 'MCP & AI Agents',
   collapsed: false,
   items: [
     'mcp/overview',
@@ -491,7 +491,7 @@ Update the "Next Steps" / relevant sections so all five MCP pages cross-link whe
 
 - [ ] **Step 3: Add public site links**
 
-- `static/llms.txt`: add `## MCP & AI` section after `## Jira workflows` (or before `## Reporter guides`) with links:
+- `static/llms.txt`: add `## MCP & AI Agents` section after `## Jira workflows` (or before `## Reporter guides`) with links:
   - `[Testream MCP Overview](https://docs.testream.app/mcp/overview)`
   - `[Connect an AI Client](https://docs.testream.app/mcp/connect-ai-client)`
   - `[Tools and Capability Groups](https://docs.testream.app/mcp/tools)`
@@ -499,7 +499,7 @@ Update the "Next Steps" / relevant sections so all five MCP pages cross-link whe
   - `[Workflows and Prompts](https://docs.testream.app/mcp/workflows)`
 - `docs/intro.md`: add a **Choose your path** row: `| Connect an AI client with MCP | [Testream MCP Overview](./mcp/overview) |`.
 - `docs/getting-started/installation.md`: add a short `:::tip` or sentence pointing readers who want an external AI client (Claude Code, OpenCode, Cursor, VS Code) to `[Connect an AI client](../mcp/connect-ai-client)`.
-- `README.md`: add `- MCP & AI: https://docs.testream.app/mcp/overview` under Get Started links.
+- `README.md`: add `- MCP & AI Agents: https://docs.testream.app/mcp/overview` under Get Started links.
 
 - [ ] **Step 4: Update sitemap config**
 

@@ -16,13 +16,13 @@ unlisted: true
 
 Testream now exposes a remote HTTP MCP server for Jira teams. Testream Settings has a foldable **Connect an AI client** card, 14 read tools, and 4 issue-write tools behind admin-controlled tool groups. The public docs site (`docs.testream.app`) has no MCP section yet.
 
-This work adds a top-level **MCP & AI** documentation section so a whole team can understand what the MCP server does, connect an AI client safely, see which capabilities are available, and follow practical team workflows using real Testream runs.
+This work adds an **MCP & AI Agents** documentation category nested under **Start Here** so a whole team can understand what the MCP server does, connect an AI client safely, see which capabilities are available, and follow practical team workflows using real Testream runs.
 
 Testream is a team product. The docs should not narrow the audience to one role. They should show how developers, QA/test leads, reviewers, and product people each use the same connected Testream data in their own work.
 
 ## 2. Goals
 
-- Add a new Docusaurus top-level category **MCP & AI** with five pages:
+- Add a new Docusaurus category **MCP & AI Agents** under **Start Here** with five pages:
   1. **Overview**
   2. **Connect an AI client**
   3. **Tools and capability groups**
@@ -82,7 +82,7 @@ Testream is a team product. The docs should not narrow the audience to one role.
 
 ### 5.1 One long MCP page vs a category
 
-**Chosen: five-page top-level category.** Setup, capability reference, team use cases, and workflows have different reader goals. Splitting them matches the existing docs structure and avoids one long page with mixed setup and example content.
+**Chosen: five-page category under Start Here.** Setup, capability reference, team use cases, and workflows have different reader goals. Splitting them matches the existing docs structure and avoids one long page with mixed setup and example content.
 
 **Rejected:** a single long page. It would be harder to scan and would not match the docs site's category structure.
 
@@ -111,12 +111,12 @@ Reuse existing product screenshots where they already show the exact surface (Te
 
 ## 6. Information architecture and page design
 
-Add this category to `sidebars.ts` after **Jira Integration**:
+Place this category inside the **Start Here** category in `sidebars.ts`, after `getting-started/ai-assisted-setup`:
 
 ```ts
 {
   type: 'category',
-  label: 'MCP & AI',
+  label: 'MCP & AI Agents',
   collapsed: false,
   items: [
     'mcp/overview',
@@ -298,8 +298,8 @@ Avoid reusing screenshots that visibly show Rovo attribution, personal names, or
 
 ## 8. Supporting site updates
 
-- `sidebars.ts`: add **MCP & AI** category with the 5 pages.
-- `static/llms.txt`: add `## MCP & AI` section with the 5 docs URLs and one-line descriptions in the current style.
+- `sidebars.ts`: add **MCP & AI Agents** category under **Start Here** with the 5 pages.
+- `static/llms.txt`: add `## MCP & AI Agents` section with the 5 docs URLs and one-line descriptions in the current style.
 - `docs/intro.md`: add a row in **Choose your path** for connecting an AI client (link to `/mcp/overview` or `/mcp/connect-ai-client`).
 - `docs/getting-started/installation.md`: add a short `:::tip` or sentence linking to **Connect an AI client** for users who want an external AI client instead of Rovo setup.
 - `README.md`: add MCP overview link under Get Started (optional, small).
