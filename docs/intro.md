@@ -27,6 +27,7 @@ Testream connects the tests you already run to the Jira issues and releases wher
 | Map BDD behavior to test evidence | [BDD Coverage Agent](./features/bdd-coverage-agent) |
 | Run focused manual coverage | [Test Cycles](./features/test-cycles) |
 | Review evidence for a release | [Release Visibility](./features/release-visibility) |
+| Connect an AI client with MCP | [Testream MCP Overview](./mcp/overview) |
 
 ## What is Testream?
 

@@ -63,7 +63,7 @@ const config: Config = {
             return items
               .filter((item) => {
                 const pathname = new URL(item.url).pathname.replace(/\/$/, '') || '/';
-                return pathname !== '/search' && !pathname.startsWith('/superpowers/plans/');
+                return pathname !== '/search' && !pathname.startsWith('/superpowers/');
               })
               .map((item) => {
                 const pathname = new URL(item.url).pathname.replace(/\/$/, '') || '/';
@@ -80,6 +80,10 @@ const config: Config = {
                   priority = 0.7;
                 } else if (pathname.startsWith('/reporters')) {
                   priority = 0.7;
+                } else if (pathname === '/mcp/overview' || pathname === '/mcp/connect-ai-client') {
+                  priority = 0.7;
+                } else if (pathname.startsWith('/mcp/')) {
+                  priority = 0.6;
                  } else if (
                    [
                      '/features/bdd-coverage-agent',

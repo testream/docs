@@ -72,6 +72,18 @@ const sidebars: SidebarsConfig = {
         'jira-integration/usage',
       ],
     },
+    {
+      type: 'category',
+      label: 'MCP & AI',
+      collapsed: false,
+      items: [
+        'mcp/overview',
+        'mcp/connect-ai-client',
+        'mcp/tools',
+        'mcp/use-cases',
+        'mcp/workflows',
+      ],
+    },
   ],
 };
 

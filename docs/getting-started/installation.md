@@ -43,6 +43,10 @@ After installation, open **Apps → Testream** from the Jira navigation bar. If 
 
 From here, you can open the Testream dashboard, settings, and project-level test run views.
 
+:::tip Using an external AI client?
+If you want Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP AI client to read Testream evidence, follow [Connect an AI client](../mcp/connect-ai-client).
+:::
+
 ## Reporters
 
 Pick the reporter that matches the test output your team already produces. Each reporter page includes the install command, minimal configuration, CI notes, and a sample project link.

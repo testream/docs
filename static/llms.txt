@@ -24,6 +24,13 @@
 - [Release Visibility](https://docs.testream.app/features/release-visibility): Review linked cycles, issue coverage gaps, evidence mix, and what still needs validation before the release review.
 - [Test Run Details](https://docs.testream.app/features/test-run-details): Inspect run metadata, release links, and linked cycles.
 
+## MCP & AI
+- [Testream MCP Overview](https://docs.testream.app/mcp/overview): Connect external AI clients to Testream for Jira with Jira permissions applied.
+- [Connect an AI Client](https://docs.testream.app/mcp/connect-ai-client): Set up Claude Code, OpenCode, Cursor, VS Code, or any remote HTTP MCP client.
+- [Tools and Capability Groups](https://docs.testream.app/mcp/tools): Review the 14 read tools, 4 issue-write tools, reserved groups, and human review boundaries.
+- [Use Cases](https://docs.testream.app/mcp/use-cases): Role-based examples for developers, QA leads, reviewers, and product teams.
+- [Workflows and Prompts](https://docs.testream.app/mcp/workflows): Copy-ready prompts using real FORGE-APP and BACKEND-API runs.
+
 ## Reporter guides
 - [Playwright Reporter](https://docs.testream.app/reporters/playwright): Configure Playwright reporting, artifacts, and CI setup.
 - [Cypress Reporter](https://docs.testream.app/reporters/cypress): Configure Cypress reporting for end-to-end and component-test runs.

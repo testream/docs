@@ -21,6 +21,7 @@ Official documentation for Testream automated test reporting.
 - Vitest Reporter: https://docs.testream.app/reporters/vitest
 - Go Reporter: https://docs.testream.app/reporters/go
 - Jira Integration: https://docs.testream.app/jira-integration/overview (Marketplace: https://marketplace.atlassian.com/apps/3048460704)
+- MCP & AI: https://docs.testream.app/mcp/overview
 
 ## Packages
 
