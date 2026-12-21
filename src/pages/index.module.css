@@ -49,6 +49,7 @@
 .capabilityCard > p:not(.cardEyebrow) { color: var(--testream-text-secondary); line-height: 1.6; }
 .capabilityCard a { color: var(--ifm-color-primary-dark); font-weight: 650; text-decoration: none; }
 .capabilityCard a:hover { text-decoration: underline; }
+.capabilityCard:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .reporterGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
 .reporterCard { padding: 1rem; background: var(--ifm-background-surface-color); border: 1px solid var(--testream-border); border-radius: 0.7rem; }

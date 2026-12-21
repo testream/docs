@@ -51,6 +51,13 @@ const capabilities = [
     link: '/features/release-visibility',
     linkLabel: 'Explore Release Visibility',
   },
+  {
+    eyebrow: 'MCP & AI agents',
+    title: 'Bring AI clients into the evidence loop',
+    text: 'Connect Claude Code, OpenCode, Cursor, or VS Code to Testream MCP so AI agents can read runs, releases, and BDD context with Jira permissions applied.',
+    link: '/mcp/overview',
+    linkLabel: 'Explore MCP & AI Agents',
+  },
 ];
 
 function CopyButton({command}: Readonly<{command: string}>) {
@@ -130,7 +137,7 @@ function CapabilitySection() {
     <section className={styles.capabilitySection} aria-labelledby="capabilities-heading">
       <div className={styles.sectionIntro}>
         <p className={styles.eyebrow}>Built for automation-led QA</p>
-        <h2 id="capabilities-heading">One release view for runs, behavior coverage, and focused manual checks.</h2>
+        <h2 id="capabilities-heading">One release view for runs, behavior coverage, manual checks, and AI agents via MCP.</h2>
       </div>
       <div className={styles.capabilityGrid}>
         {capabilities.map((capability) => (
@@ -185,12 +192,13 @@ function FinalCTA() {
 
 export default function Home() {
   return (
-            <Layout title="Testream Documentation" description="Publish automated runs, inspect failures, map BDD behavior, and review what each Jira release still needs with Testream documentation.">
+            <Layout title="Testream Documentation" description="Publish automated runs, inspect failures, map BDD behavior, connect AI clients with Testream MCP, and review what each Jira release still needs.">
       <Head>
+        <meta name="keywords" content="Testream documentation, Jira test reporting, Jira MCP server, Testream MCP, AI agents for Jira, BDD coverage" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@testream" />
         <meta name="twitter:title" content="Testream Documentation | Release evidence for Jira" />
-        <meta name="twitter:description" content="Publish automated runs, inspect failures, map BDD behavior, and review what each Jira release still needs with Testream documentation." />
+        <meta name="twitter:description" content="Publish automated runs, inspect failures, map BDD behavior, connect AI clients with Testream MCP, and review what each Jira release still needs." />
         <link rel="canonical" href="https://docs.testream.app/" />
         <script type="application/ld+json">
           {JSON.stringify({

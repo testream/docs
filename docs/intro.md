@@ -1,12 +1,14 @@
 ---
 sidebar_position: 1
 title: Introduction
-description: Learn how Testream publishes automated runs, maps BDD behavior, runs focused Test Cycles, and connects the evidence to Jira releases.
+description: Learn how Testream publishes automated runs, maps BDD behavior, runs focused Test Cycles, connects AI clients with Testream MCP, and links the evidence to Jira releases.
 keywords:
   - jira test reporting docs
   - test management jira
   - quality evidence jira
   - ci cd test results jira
+  - testream mcp
+  - jira mcp server
 ---
 
 # Introduction
@@ -38,6 +40,7 @@ Testream publishes automated test results into Jira with the context teams need 
 - **CI/CD context** - Attach branch, commit, environment, and run metadata from local runs or pipelines.
 - **Run history and release context** - Track flaky behavior, suite growth, timing changes, and linked release evidence over time.
 - **Reusable BDD workflows** - Manage shared behaviors, manual cycles, and release evidence without duplicating acceptance criteria.
+- **AI client access with Testream MCP** - Connect Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP client to Testream tools with Jira permissions applied.
 - **Code-first reporting** - Start from the automated tests you already run, not from a separate manual test-case inventory.
 - **Shared review context** - Give developers, QA, product, and release teams the run status, failure details, artifacts, and coverage gaps in Jira.
 

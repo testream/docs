@@ -1,9 +1,10 @@
 # Testream Documentation
-> Practical guides for publishing automated runs, mapping BDD behavior, running focused Test Cycles, and reviewing release evidence in Jira.
+> Practical guides for publishing automated runs, mapping BDD behavior, running focused Test Cycles, reviewing release evidence in Jira, and connecting external AI clients with Testream MCP.
 
 ## Product context
 - [Atlassian Marketplace listing](https://marketplace.atlassian.com/apps/3048460704/testream-automated-test-management-for-jira): Testream – Automated Test Management for Jira.
 - [Testream website](https://testream.app/): Product positioning, capabilities, and installation entry point.
+- [Testream MCP & AI Agents](https://docs.testream.app/mcp/overview): Connect external AI clients to Testream tools with Jira permissions and admin-controlled capability groups.
 - Testream keeps reviewers in control: Rovo can accelerate setup and BDD evidence review, but generated guidance and coverage assessments must be checked against the repository and captured evidence.
 
 ## Getting started
