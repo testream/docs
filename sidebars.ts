@@ -11,6 +11,18 @@ const sidebars: SidebarsConfig = {
         'getting-started/installation',
         'getting-started/quick-start',
         'getting-started/ai-assisted-setup',
+        {
+          type: 'category',
+          label: 'MCP & AI Agents',
+          collapsed: false,
+          items: [
+            'mcp/overview',
+            'mcp/connect-ai-client',
+            'mcp/tools',
+            'mcp/use-cases',
+            'mcp/workflows',
+          ],
+        },
       ],
     },
     {
