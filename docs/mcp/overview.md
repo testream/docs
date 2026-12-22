@@ -22,7 +22,7 @@ Access uses the connected user's Jira permissions, so an AI client sees only wha
 - Triage a failed CI run and summarize failing tests and comparison context.
 - Review release readiness, linked cycles, and evidence gaps.
 - Check an issue's BDD specs, coverage verdicts, freshness, and linked runs.
-- Read a Jira issue's summary and description, including acceptance criteria, before drafting a BDD spec.
+- Read a Jira issue's summary and description (acceptance criteria when written there) before drafting a BDD spec.
 - Monitor quality trends, flaky tests, suite size, and suite changes.
 - Draft or update a BDD spec and start a coverage assessment when **Issue writes** is enabled.
 

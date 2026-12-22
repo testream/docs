@@ -103,7 +103,7 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#check-issue-q
 
 **Tools used:** `get-jira-issue`, `get-issue-quality`, `save-issue-spec` or `update-issue-spec`, and optionally `start-coverage-assessment` and `submit-coverage-assessment`.
 
-**Note:** `get-jira-issue` returns the issue summary and description (including acceptance criteria) as bounded readable text with credentials redacted. **Issue writes** is off by default and must be enabled by a Jira site administrator. The connected user also needs **Edit issues** or **Administer projects** permission in the Jira project. Specs are saved as drafts, and people still review assessments and mark specs ready in Jira.
+**Note:** `get-jira-issue` returns the issue summary and description as bounded readable text with credentials redacted; acceptance criteria are included only when they are written there. If they live in a custom field, provide them separately. **Issue writes** is off by default and must be enabled by a Jira site administrator. The connected user also needs **Edit issues** or **Administer projects** permission in the Jira project. Specs are saved as drafts, and people still review assessments and mark specs ready in Jira.
 
 **Where to verify in Jira:** [BDD Specs](../features/bdd-gherkin-specs) and [BDD Coverage Agent](../features/bdd-coverage-agent).
 

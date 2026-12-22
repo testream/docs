@@ -85,7 +85,7 @@ A Jira site administrator must turn on **Issue writes** in **Apps â†’ Testream â
 
 **What the client does**
 
-1. Calls `get-jira-issue` to read the issue summary and description, including acceptance criteria.
+1. Calls `get-jira-issue` to read the issue summary and description, including acceptance criteria when they are written there.
 2. Calls `get-issue-quality` to read the issue's existing specs and context.
 3. Calls `save-issue-spec` for a new draft, or `update-issue-spec` to change an existing spec. Specs are always saved as `draft`.
 4. Calls `start-coverage-assessment` to start an assessment from the saved Gherkin and frozen evidence candidates.
