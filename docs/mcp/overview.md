@@ -22,6 +22,7 @@ Access uses the connected user's Jira permissions, so an AI client sees only wha
 - Triage a failed CI run and summarize failing tests and comparison context.
 - Review release readiness, linked cycles, and evidence gaps.
 - Check an issue's BDD specs, coverage verdicts, freshness, and linked runs.
+- Read a Jira issue's summary and description, including acceptance criteria, before drafting a BDD spec.
 - Monitor quality trends, flaky tests, suite size, and suite changes.
 - Draft or update a BDD spec and start a coverage assessment when **Issue writes** is enabled.
 
@@ -39,7 +40,7 @@ See [Use Cases](./use-cases) for role-based examples and [Workflows and Prompts]
 
 | Capability group | Default | What it allows |
 | --- | --- | --- |
-| **Read tools** | On | Read test runs, results, quality trends, behaviors, test cycles, issue quality, and release readiness. |
+| **Read tools** | On | Read test runs, results, quality trends, behaviors, test cycles, issue quality, Jira issue context, and release readiness. |
 | **Issue writes** | Off | Save and update draft BDD specs and start or submit coverage assessments on Jira issues. A person still reviews every assessment. |
 | **Run writes** | Off | Reserved group. No tools use this group yet. |
 | **Manual testing writes** | Off | Reserved group. No tools use this group yet. |
@@ -52,6 +53,7 @@ See [Tools and Capability Groups](./tools) for the full tool list and review bou
 - It does not replace human assessment review or a person's decision to mark a BDD spec ready.
 - It does not run tests, upload artifacts, or link evidence.
 - It does not expose API keys or credentials.
+- It does not edit Jira issues.
 
 ## Next Steps
 
