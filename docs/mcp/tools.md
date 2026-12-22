@@ -21,7 +21,7 @@ Testream groups its tools into four capability groups. Read tools are on by defa
 
 | Capability group | Default | What it allows |
 | --- | --- | --- |
-| **Read tools** | On | Read test runs, results, quality trends, behaviors, test cycles, issue quality, and release readiness. The connected user sees only what they can already see in Jira. |
+| **Read tools** | On | Read test runs, results, quality trends, behaviors, test cycles, issue quality, Jira issue context, and release readiness. The connected user sees only what they can already see in Jira. |
 | **Issue writes** | Off | Save and update draft BDD specs and start or submit coverage assessments on Jira issues. A Jira site administrator enables this group, and a person still reviews every assessment in Jira. |
 | **Run writes** | Off | Reserved for tools that change test runs. No tools use this group yet. |
 | **Manual testing writes** | Off | Reserved for tools that change manual test cycles. No tools use this group yet. |
