@@ -127,7 +127,7 @@ Testream cannot read that Admin Hub setting itself. If tools stay hidden there, 
 
 ## 6. Verify the Connection
 
-Ask your client to run `list-runs` for a Jira project. Production exposes 18 tools with unsuffixed names; use the tool names your client shows if they differ. Confirm that a known Testream run appears in the result.
+Ask your client to run `list-runs` for a Jira project. Production exposes 19 tools with unsuffixed names; use the tool names your client shows if they differ. Confirm that a known Testream run appears in the result.
 
 ## Troubleshooting
 
@@ -146,7 +146,7 @@ Ask your client to run `list-runs` for a Jira project. Production exposes 18 too
 - It does not bypass Jira permissions; the connected user still sees only what they can access in Jira.
 - It does not store API keys in the client snippets.
 - It does not approve or reject coverage assessments; people review those in Jira.
-- It does not provide general Jira issue read or write tools. For issue summaries or acceptance criteria, paste the criteria into your prompt or use a separate Jira integration.
+- It reads a Jira issue's summary and description through `get-jira-issue` only as the connected user; it does not edit Jira issues or read custom fields.
 - It does not work from a browser or SSE-only client without a bridge to the remote HTTP endpoint.
 
 ## Next Steps

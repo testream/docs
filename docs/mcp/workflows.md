@@ -81,18 +81,19 @@ A Jira site administrator must turn on **Issue writes** in **Apps â†’ Testream â
 
 **Prompt**
 
-> Review issue `<KEY>` and write a draft Gherkin spec covering these acceptance criteria: `<paste acceptance criteria>`. Save it as a draft, then start a coverage assessment if linked evidence exists.
+> Review issue `<KEY>` and write a draft Gherkin spec covering its acceptance criteria. Save it as a draft, then start a coverage assessment if linked evidence exists.
 
 **What the client does**
 
-1. Calls `get-issue-quality` to read the issue's existing specs and context.
-2. Calls `save-issue-spec` for a new draft, or `update-issue-spec` to change an existing spec. Specs are always saved as `draft`.
-3. Calls `start-coverage-assessment` to start an assessment from the saved Gherkin and frozen evidence candidates.
-4. Calls `submit-coverage-assessment` if the client proceeds with the structured clause analysis.
+1. Calls `get-jira-issue` to read the issue summary and description, including acceptance criteria when they are written there.
+2. Calls `get-issue-quality` to read the issue's existing specs and context.
+3. Calls `save-issue-spec` for a new draft, or `update-issue-spec` to change an existing spec. Specs are always saved as `draft`.
+4. Calls `start-coverage-assessment` to start an assessment from the saved Gherkin and frozen evidence candidates.
+5. Calls `submit-coverage-assessment` if the client proceeds with the structured clause analysis.
 
 - An assessment is stored as not reviewed. Approving or rejecting it is never a tool; a person reviews it in Jira.
 - There is no evidence-linking tool. If `start-coverage-assessment` returns `no_evidence`, the issue has no linked runs to assess yet.
-- Testream MCP does not provide general Jira issue read or write tools, so include the acceptance criteria in your prompt or use a separate Jira integration to read the issue description.
+- `get-jira-issue` reads only Jira summary and description as the connected user; it does not read custom fields or edit Jira issues.
 - MCP-written specs and assessments show the client label, such as `Claude Code via Testream MCP`, so reviewers can see how they were created.
 
 **Verify in Jira:** [BDD Specs](../features/bdd-gherkin-specs) and [BDD Coverage Agent](../features/bdd-coverage-agent).

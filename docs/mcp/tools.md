@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Tools and Capability Groups
-description: Understand Testream MCP tool groups, the 14 read tools, 4 issue-write tools, and how Jira permissions and site admin switches limit what an AI client can do.
+description: Understand Testream MCP tool groups, the 15 read tools, 4 issue-write tools, and how Jira permissions and site admin switches limit what an AI client can do.
 keywords:
   - testream mcp tools
   - jira mcp tool groups
@@ -21,7 +21,7 @@ Testream groups its tools into four capability groups. Read tools are on by defa
 
 | Capability group | Default | What it allows |
 | --- | --- | --- |
-| **Read tools** | On | Read test runs, results, quality trends, behaviors, test cycles, issue quality, and release readiness. The connected user sees only what they can already see in Jira. |
+| **Read tools** | On | Read test runs, results, quality trends, behaviors, test cycles, issue quality, Jira issue context, and release readiness. The connected user sees only what they can already see in Jira. |
 | **Issue writes** | Off | Save and update draft BDD specs and start or submit coverage assessments on Jira issues. A Jira site administrator enables this group, and a person still reviews every assessment in Jira. |
 | **Run writes** | Off | Reserved for tools that change test runs. No tools use this group yet. |
 | **Manual testing writes** | Off | Reserved for tools that change manual test cycles. No tools use this group yet. |
@@ -35,6 +35,7 @@ Read tools answer questions about the test evidence already connected to your Ji
 | Tool | What it answers |
 | --- | --- |
 | `list-jira-projects` | Find Jira projects the connected user can browse and see which have a Testream project connected. |
+| `get-jira-issue` | Read a Jira issue's summary and description as readable text. Acceptance criteria are returned only when they are written in the summary or description; otherwise provide them separately. |
 | `list-testream-projects` | List the Testream projects connected to a Jira project. |
 | `list-releases` | List a Jira project's releases. |
 | `get-setup-guide` | Get reporter, install, CI, and checklist guidance for a test framework. |
@@ -64,7 +65,7 @@ Issue write tools reuse the same backend behavior as the Rovo BDD actions. They 
 - Approving or rejecting an assessment is never a tool. People review assessments in Jira.
 - Evidence linking is not a tool.
 - **Issue writes** is off by default and must be enabled by a Jira site administrator. Saving specs and starting or submitting assessments also require **Edit issues** or **Administer projects** permission in the Jira project.
-- Testream MCP does not provide general Jira issue read or write tools; include acceptance criteria in the prompt or use a separate Jira integration to read the issue description.
+- Testream MCP reads a Jira issue's summary and description through `get-jira-issue` as the connected user. It does not read custom fields or edit Jira issues; if acceptance criteria live in a custom field, provide them separately.
 
 ## Admin Controls and Human Review
 
