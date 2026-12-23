@@ -11,7 +11,7 @@ keywords:
 
 # Testream MCP Overview
 
-Testream MCP lets an external AI client work with the test evidence your team already keeps in Testream for Jira. Connect Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP client to ask about runs, failures, quality trends, BDD context, manual test cycles, and release readiness.
+Testream MCP lets an external AI client work with the test evidence your team already keeps in Testream for Jira. Connect Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP client to ask about runs, failures, quality trends, BDD context, manual test cycles, and release readiness. When write groups are enabled, the client can also manage BDD specs, create Jira issues from failed tests, and link results to issues and runs to releases.
 
 Access uses the connected user's Jira permissions, so an AI client sees only what that person can already access in Jira.
 
@@ -25,6 +25,8 @@ Access uses the connected user's Jira permissions, so an AI client sees only wha
 - Read a Jira issue's summary and description (acceptance criteria when written there) before drafting a BDD spec.
 - Monitor quality trends, flaky tests, suite size, and suite changes.
 - Draft or update a BDD spec and start a coverage assessment when **Issue writes** is enabled.
+- Create a Jira issue from a failed test result and link the result to it when **Run writes** is enabled.
+- Link a test result to an existing Jira issue, or link a run to a Jira release, when **Run writes** is enabled.
 
 See [Use Cases](./use-cases) for role-based examples and [Workflows and Prompts](./workflows) for copy-ready prompts using real Testream runs.
 
@@ -42,18 +44,20 @@ See [Use Cases](./use-cases) for role-based examples and [Workflows and Prompts]
 | --- | --- | --- |
 | **Read tools** | On | Read test runs, results, quality trends, behaviors, test cycles, issue quality, Jira issue context, and release readiness. |
 | **Issue writes** | Off | Save and update draft BDD specs and start or submit coverage assessments on Jira issues. A person still reviews every assessment. |
-| **Run writes** | Off | Reserved group. No tools use this group yet. |
+| **Run writes** | Off | Create Jira issues from failed tests, link test results to issues, and link test runs to Jira releases. Created issues carry the client label. |
 | **Manual testing writes** | Off | Reserved group. No tools use this group yet. |
+
+Write tools run as the connected user and require **Edit issues** or **Administer projects** permission in the Jira project. Creating a Jira issue from a failure with `create-bug-from-failure` also requires Jira's **Create issues** permission.
 
 See [Tools and Capability Groups](./tools) for the full tool list and review boundaries.
 
 ## What It Does Not Do
 
 - It does not bypass Jira permissions or Jira site administrator tool-group switches.
-- It does not replace human assessment review or a person's decision to mark a BDD spec ready.
-- It does not run tests, upload artifacts, or link evidence.
+- It does not run tests, upload artifacts, or attach evidence files to Jira issues.
 - It does not expose API keys or credentials.
-- It does not edit Jira issues.
+- It does not replace human assessment review or a person's decision to mark a BDD spec ready.
+- It does not edit or transition existing Jira issues; **Run writes** can create a new Jira issue from a failed test result when enabled.
 
 ## Next Steps
 

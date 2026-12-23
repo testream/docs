@@ -1,17 +1,18 @@
 ---
 sidebar_position: 3
 title: Tools and Capability Groups
-description: Understand Testream MCP tool groups, the 15 read tools, 4 issue-write tools, and how Jira permissions and site admin switches limit what an AI client can do.
+description: Understand Testream MCP tool groups with 15 read tools, 4 issue-write tools, 3 run-write tools, and how Jira permissions and site admin switches limit clients.
 keywords:
   - testream mcp tools
   - jira mcp tool groups
   - mcp read tools
   - mcp issue writes
+  - mcp run writes
 ---
 
 # Tools and Capability Groups
 
-Testream MCP exposes a focused set of tools for reading test evidence and, when enabled, working with BDD specs on Jira issues. Access is limited by two layers: the connected Jira user's permissions and the tool groups a Jira site administrator enables for the site.
+Testream MCP exposes a focused set of tools for reading test evidence and, when enabled, working with BDD specs, creating Jira issues from failures, and linking test results or runs to Jira. Access is limited by two layers: the connected Jira user's permissions and the tool groups a Jira site administrator enables for the site.
 
 Everyone in the project can connect an AI client. Only a Jira site administrator can change tool groups or expose the app's tools in Atlassian Admin Hub.
 
@@ -23,7 +24,7 @@ Testream groups its tools into four capability groups. Read tools are on by defa
 | --- | --- | --- |
 | **Read tools** | On | Read test runs, results, quality trends, behaviors, test cycles, issue quality, Jira issue context, and release readiness. The connected user sees only what they can already see in Jira. |
 | **Issue writes** | Off | Save and update draft BDD specs and start or submit coverage assessments on Jira issues. A Jira site administrator enables this group, and a person still reviews every assessment in Jira. |
-| **Run writes** | Off | Reserved for tools that change test runs. No tools use this group yet. |
+| **Run writes** | Off | Create Jira issues from failed tests, link test results to issues, and link test runs to Jira releases. A Jira site administrator enables this group. |
 | **Manual testing writes** | Off | Reserved for tools that change manual test cycles. No tools use this group yet. |
 
 ![Testream Settings showing AI agent access tool groups and the Connect an AI client card](/img/product/testream-mcp-connect-card.png)
@@ -65,7 +66,22 @@ Issue write tools reuse the same backend behavior as the Rovo BDD actions. They 
 - Approving or rejecting an assessment is never a tool. People review assessments in Jira.
 - Evidence linking is not a tool.
 - **Issue writes** is off by default and must be enabled by a Jira site administrator. Saving specs and starting or submitting assessments also require **Edit issues** or **Administer projects** permission in the Jira project.
-- Testream MCP reads a Jira issue's summary and description through `get-jira-issue` as the connected user. It does not read custom fields or edit Jira issues; if acceptance criteria live in a custom field, provide them separately.
+- `get-jira-issue` reads a Jira issue's summary and description as the connected user. It does not read custom fields; if acceptance criteria live in a custom field, provide them separately.
+
+## Run Write Tools
+
+Run write tools act as the connected user and are available only when a Jira site administrator turns on **Run writes**. They require **Edit issues** or **Administer projects** permission in the Jira project. `create-bug-from-failure` also requires Jira's separate **Create issues** permission, because it creates a new issue as the connected user; a user with **Edit issues** but not **Create issues** can use the link tools but gets `access_denied` when creating an issue.
+
+| Tool | What it does |
+| --- | --- |
+| `create-bug-from-failure` | Create one Jira issue from a failed test result and link the result to it. Defaults to the `Bug` issue type and accepts a non-subtask `issueType`, custom `summary`, and custom `description`. |
+| `link-test-result-to-issue` | Link a test result to an existing Jira issue in the same project. |
+| `link-run-to-release` | Link a Testream run to a Jira release (fix version) in the same project. |
+
+- Retrying `create-bug-from-failure` for the same result returns the existing linked issue instead of creating a duplicate.
+- `link-test-result-to-issue` and `link-run-to-release` do not overwrite a different existing link unless you pass `replace: true`; otherwise they return a conflict naming the current link.
+- Jira issues created from failures include failure details, a link to the run, and a `Created by <client> via Testream MCP` line. Run-write actions record a client label such as `Claude Code via Testream MCP`.
+- Run write tools can create a new Jira issue from a failure, but no MCP tool edits or transitions existing Jira issues, and no tool deletes links.
 
 ## Admin Controls and Human Review
 

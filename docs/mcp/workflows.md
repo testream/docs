@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Workflows and Prompts
-description: Copy-ready Testream MCP prompts and tool flows for real FORGE-APP and BACKEND-API runs covering triage, release readiness, issue quality, and BDD spec drafts.
+description: Copy-ready Testream MCP prompts for real FORGE-APP and BACKEND-API runs covering triage, bug creation, release linking, release readiness, and BDD spec drafts.
 keywords:
   - testream mcp prompts
   - jira mcp workflow
@@ -35,6 +35,32 @@ Use this when a CI run is red and you want a quick summary of what failed.
 **Verify in Jira:** [Test Run Details](../features/test-run-details), [Failure Inspection](../features/failure-inspection), and [Test Suite Changes](../features/test-suite-changes).
 
 ![Results Summary and Test Suite Changes for the failed BACKEND-API run, showing 1194 passed, 2 failed, and comparison counts](/img/product/testream-mcp-failed-run.png)
+
+## Create a bug and link the run to a release
+
+Use this to turn a failed test into a Jira issue and tie the run to the release under review.
+
+:::warning Run writes must be enabled
+A Jira site administrator must turn on **Run writes** in **Apps → Testream → Settings → AI agent access (MCP)**. It is off by default. The connected user also needs **Edit issues** or **Administer projects** permission in the Jira project. Creating the issue with `create-bug-from-failure` additionally requires Jira's **Create issues** permission.
+:::
+
+**Prompt**
+
+> Find the latest failed BACKEND-API run in project `<PROJECT_KEY>`. Create a Jira bug from the first failed test result, then link that run to release `<release name>`.
+
+**What the client does**
+
+1. Calls `list-runs` and then `get-run` or `list-test-results` to find the failed result and its `testResultId`.
+2. Calls `create-bug-from-failure` to create a Jira issue (Bug by default) from the failure and link the result to it.
+3. Calls `list-releases` to resolve the release, then `link-run-to-release` to link the run.
+
+- `create-bug-from-failure` is idempotent per test result: calling it again returns the existing linked issue instead of creating a duplicate.
+- `link-test-result-to-issue` links a result to an existing Jira issue instead of creating one.
+- `link-test-result-to-issue` and `link-run-to-release` default to `replace: false`; if the result or run is already linked elsewhere, they return a conflict instead of overwriting it unless you pass `replace: true`.
+- Created issues include the failure details, a link to the run, and a `Created by <client> via Testream MCP` line. Run-write actions record the client label for provenance.
+- `create-bug-from-failure` accepts a non-subtask `issueType` (default `Bug`), custom `summary`, and custom `description`.
+
+**Verify in Jira:** [Failure Inspection](../features/failure-inspection), [Test Run Details](../features/test-run-details), and [Release Management](../features/release-management).
 
 ## Review release readiness
 
