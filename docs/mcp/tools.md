@@ -70,7 +70,7 @@ Issue write tools reuse the same backend behavior as the Rovo BDD actions. They 
 
 ## Run Write Tools
 
-Run write tools act as the connected user and are available only when a Jira site administrator turns on **Run writes**. They also require **Edit issues** or **Administer projects** permission in the Jira project.
+Run write tools act as the connected user and are available only when a Jira site administrator turns on **Run writes**. They require **Edit issues** or **Administer projects** permission in the Jira project. `create-bug-from-failure` also requires Jira's separate **Create issues** permission, because it creates a new issue as the connected user; a user with **Edit issues** but not **Create issues** can use the link tools but gets `access_denied` when creating an issue.
 
 | Tool | What it does |
 | --- | --- |

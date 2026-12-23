@@ -54,7 +54,7 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#triage-a-fail
 
 `create-bug-from-failure` creates one Jira issue from a failed test result and links the result to it. It defaults to the `Bug` issue type and accepts a non-subtask `issueType`, plus custom `summary` and `description`. Calling it again for the same result returns the existing linked issue instead of creating a duplicate. `link-test-result-to-issue` links a result to an existing Jira issue, and `link-run-to-release` links the run to a Jira release (fix version). Link calls report a conflict instead of overwriting a different existing link unless you pass `replace: true`.
 
-**Note:** **Run writes** is off by default and must be enabled by a Jira site administrator. The connected user also needs **Edit issues** or **Administer projects** permission in the Jira project. Created Jira issues include the failure details, a link to the run, and a `Created by <client> via Testream MCP` line. MCP writes record the client label for provenance.
+**Note:** **Run writes** is off by default and must be enabled by a Jira site administrator. The connected user also needs **Edit issues** or **Administer projects** permission in the Jira project. Creating the Jira issue with `create-bug-from-failure` additionally requires Jira's **Create issues** permission. Created Jira issues include the failure details, a link to the run, and a `Created by <client> via Testream MCP` line. MCP writes record the client label for provenance.
 
 **Where to verify in Jira:** [Failure Inspection](../features/failure-inspection), [Test Run Details](../features/test-run-details), and [Release Management](../features/release-management).
 

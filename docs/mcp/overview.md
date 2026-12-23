@@ -47,7 +47,7 @@ See [Use Cases](./use-cases) for role-based examples and [Workflows and Prompts]
 | **Run writes** | Off | Create Jira issues from failed tests, link test results to issues, and link test runs to Jira releases. Created issues carry the client label. |
 | **Manual testing writes** | Off | Reserved group. No tools use this group yet. |
 
-Write tools run as the connected user and require **Edit issues** or **Administer projects** permission in the Jira project.
+Write tools run as the connected user and require **Edit issues** or **Administer projects** permission in the Jira project. Creating a Jira issue from a failure with `create-bug-from-failure` also requires Jira's **Create issues** permission.
 
 See [Tools and Capability Groups](./tools) for the full tool list and review boundaries.
 

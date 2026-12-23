@@ -41,7 +41,7 @@ Use this when a CI run is red and you want a quick summary of what failed.
 Use this to turn a failed test into a Jira issue and tie the run to the release under review.
 
 :::warning Run writes must be enabled
-A Jira site administrator must turn on **Run writes** in **Apps → Testream → Settings → AI agent access (MCP)**. It is off by default. The connected user also needs **Edit issues** or **Administer projects** permission in the Jira project.
+A Jira site administrator must turn on **Run writes** in **Apps → Testream → Settings → AI agent access (MCP)**. It is off by default. The connected user also needs **Edit issues** or **Administer projects** permission in the Jira project. Creating the issue with `create-bug-from-failure` additionally requires Jira's **Create issues** permission.
 :::
 
 **Prompt**
