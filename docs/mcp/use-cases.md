@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Use Cases
-description: See how developers, QA leads, reviewers, and product teams use Testream MCP to triage failures, review release readiness, check BDD evidence, and inspect quality trends in Jira.
+description: See how developers, QA leads, reviewers, and product teams use Testream MCP to triage failures, review releases, and check BDD evidence in Jira.
 keywords:
   - testream mcp use cases
   - ai test triage jira
