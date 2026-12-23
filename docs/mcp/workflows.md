@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Workflows and Prompts
-description: "Copy-ready Testream MCP prompts and tool flows: triage failures, review release readiness, check issue quality, and draft BDD specs."
+description: Copy-ready Testream MCP prompts and tool flows for real FORGE-APP and BACKEND-API runs covering triage, release readiness, issue quality, and BDD spec drafts.
 keywords:
   - testream mcp prompts
   - jira mcp workflow

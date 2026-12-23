@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Tools and Capability Groups
-description: Understand Testream MCP tool groups, the 14 read tools, the 4 issue-write tools, and how Jira permissions and site admin switches limit what an AI client can do.
+description: Understand Testream MCP tool groups, the 14 read tools, 4 issue-write tools, and how Jira permissions and site admin switches limit what an AI client can do.
 keywords:
   - testream mcp tools
   - jira mcp tool groups
