@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Testream MCP Overview
-description: Connect external AI clients to Testream for Jira to inspect test runs, failures, trends, BDD context, test cycles, and release readiness with Jira permissions applied.
+description: Connect AI clients to Testream for Jira to inspect test runs, failures, trends, BDD context, test cycles, and release readiness with Jira permissions.
 keywords:
   - testream mcp
   - jira mcp server
