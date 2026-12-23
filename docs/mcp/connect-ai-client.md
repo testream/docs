@@ -32,7 +32,8 @@ Open Jira and go to **Apps → Testream → Settings**. In the **AI agent access
 - **MCP server: On** — the server is enabled for this deployment.
 - **Read tools** — on by default, so AI clients can read test evidence.
 - **Issue writes** — off by default; a Jira site administrator can turn it on.
-- **Run writes** and **Manual testing writes** — reserved groups; no tools use them yet.
+- **Run writes** — off by default; a Jira site administrator can turn it on to create Jira issues from failed tests and link results to issues and runs to releases.
+- **Manual testing writes** — reserved group; no tools use it yet.
 
 ## 2. Copy the Server URL
 
@@ -127,7 +128,7 @@ Testream cannot read that Admin Hub setting itself. If tools stay hidden there, 
 
 ## 6. Verify the Connection
 
-Ask your client to run `list-runs` for a Jira project. Production exposes 19 tools with unsuffixed names; use the tool names your client shows if they differ. Confirm that a known Testream run appears in the result.
+Ask your client to run `list-runs` for a Jira project. Production exposes 22 tools with unsuffixed names; use the tool names your client shows if they differ. Confirm that a known Testream run appears in the result.
 
 ## Troubleshooting
 
@@ -146,7 +147,7 @@ Ask your client to run `list-runs` for a Jira project. Production exposes 19 too
 - It does not bypass Jira permissions; the connected user still sees only what they can access in Jira.
 - It does not store API keys in the client snippets.
 - It does not approve or reject coverage assessments; people review those in Jira.
-- It reads a Jira issue's summary and description through `get-jira-issue` only as the connected user; it does not edit Jira issues or read custom fields.
+- It reads a Jira issue's summary and description through `get-jira-issue` only as the connected user; it does not edit existing Jira issues or read custom fields. **Run writes** can create a new Jira issue from a failed test when enabled.
 - It does not work from a browser or SSE-only client without a bridge to the remote HTTP endpoint.
 
 ## Next Steps
