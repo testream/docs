@@ -33,7 +33,7 @@ Open Jira and go to **Apps → Testream → Settings**. In the **AI agent access
 - **Read tools** — on by default, so AI clients can read test evidence.
 - **Issue writes** — off by default; a Jira site administrator can turn it on.
 - **Run writes** — off by default; a Jira site administrator can turn it on to create Jira issues from failed tests and link results to issues and runs to releases.
-- **Manual testing writes** — reserved group; no tools use it yet.
+- **Manual testing writes** — off by default; a Jira site administrator can turn it on to record manual test cycle results and add notes to cycle items.
 
 ## 2. Copy the Server URL
 
@@ -128,7 +128,7 @@ Testream cannot read that Admin Hub setting itself. If tools stay hidden there, 
 
 ## 6. Verify the Connection
 
-Ask your client to run `list-runs` for a Jira project. Production exposes 22 tools with unsuffixed names; use the tool names your client shows if they differ. Confirm that a known Testream run appears in the result.
+Ask your client to run `list-runs` for a Jira project. Production exposes 24 tools with unsuffixed names; use the tool names your client shows if they differ. Confirm that a known Testream run appears in the result.
 
 ## Troubleshooting
 
@@ -148,6 +148,7 @@ Ask your client to run `list-runs` for a Jira project. Production exposes 22 too
 - It does not store API keys in the client snippets.
 - It does not approve or reject coverage assessments; people review those in Jira.
 - It reads a Jira issue's summary and description through `get-jira-issue` only as the connected user; it does not edit existing Jira issues or read custom fields. **Run writes** can create a new Jira issue from a failed test when enabled.
+- **Manual testing writes** can record results and add notes on existing cycle items; no MCP tool uploads manual evidence, edits or deletes notes or cycles, returns result history, or changes completed or archived cycles.
 - It does not work from a browser or SSE-only client without a bridge to the remote HTTP endpoint.
 
 ## Next Steps

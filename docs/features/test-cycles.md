@@ -129,6 +129,8 @@ The cycle summary updates as results are recorded, including:
 
 If a behavior has not been executed yet, the cycle detail shows **No manual result yet**.
 
+Recording a new result for an already executed behavior appends a new attempt instead of overwriting the earlier result. The latest result drives progress, counts, and [release readiness](./release-visibility), and the cycle item's earlier notes and evidence stay visible.
+
 ## Add or Remove Behaviors
 
 Cycles stay flexible while they are still editable.
@@ -153,7 +155,7 @@ After a behavior has a manual result, you can add supporting execution context:
 
 Use this to keep screenshots, logs, exports, or reviewer comments attached to the specific executed behavior rather than to a general release note.
 
-Notes and evidence are attached at the behavior result level, not at the cycle header level.
+Notes and evidence are attached to execution results, not to the cycle header. Notes and evidence from earlier attempts stay visible on the behavior after you record a new result, and new notes attach to the latest result.
 
 ## Link Cycles to Releases
 

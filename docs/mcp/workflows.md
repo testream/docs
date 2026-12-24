@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Workflows and Prompts
-description: Copy-ready Testream MCP prompts for real FORGE-APP and BACKEND-API runs covering triage, bug creation, release linking, release readiness, and BDD spec drafts.
+description: Copy-ready Testream MCP prompts for real FORGE-APP and BACKEND-API runs covering triage, bug creation, manual cycle writes, release readiness, and BDD drafts.
 keywords:
   - testream mcp prompts
   - jira mcp workflow
@@ -61,6 +61,32 @@ A Jira site administrator must turn on **Run writes** in **Apps → Testream →
 - `create-bug-from-failure` accepts a non-subtask `issueType` (default `Bug`), custom `summary`, and custom `description`.
 
 **Verify in Jira:** [Failure Inspection](../features/failure-inspection), [Test Run Details](../features/test-run-details), and [Release Management](../features/release-management).
+
+## Record a manual cycle result and add a note
+
+Use this when you executed a manual check in a test cycle and want the outcome and an observation recorded in Jira.
+
+:::warning Manual testing writes must be enabled
+A Jira site administrator must turn on **Manual testing writes** in **Apps → Testream → Settings → AI agent access (MCP)**. It is off by default. The connected user also needs **Edit issues** or **Administer projects** permission in the Jira project.
+:::
+
+**Prompt**
+
+> In project `<PROJECT_KEY>`, open cycle `<cycle name>`. Find the item for `<behavior>`, record it as `passed` in `<environment>`, then add a note about what you verified.
+
+**What the client does**
+
+1. Calls `list-test-cycles` and `get-test-cycle` to find the cycle item and read its current `resultId`.
+2. Calls `record-test-cycle-result` with `cycleId`, `cycleItemId`, `status`, and the `resultId` as `expectedResultId` (or `null` when the item has no result yet).
+3. Calls `add-test-cycle-note` with `cycleId`, `cycleItemId`, `body`, and a new `requestId` UUID to add the note to the latest result.
+
+- Each result write appends a new attempt; it does not overwrite earlier results. If the item's result changed since `get-test-cycle`, the call returns `result_conflict` with the current result summary. Call `get-test-cycle` again and retry with the new `expectedResultId`.
+- Retrying the same unchanged result returns `alreadyRecorded: true` without adding a duplicate. Reusing the same `requestId` with the same item and body returns the existing note with `alreadyRecorded: true`; using it for a different note returns `request_conflict`, so create a new UUID for each new note.
+- Notes attach to the latest result and require one (`result_required` otherwise). Earlier notes and evidence stay visible in the cycle item after a new result is recorded. Completed and archived cycles cannot be changed (`cycle_closed`).
+- MCP writes record the connected user and a client label such as `Claude Code via Testream MCP`. The note body is not echoed back.
+- No MCP tool uploads manual evidence, edits or deletes notes or cycles, or returns earlier result attempts; `get-test-cycle` returns the latest result per item.
+
+**Verify in Jira:** [Test Cycles](../features/test-cycles) and [Release Visibility](../features/release-visibility).
 
 ## Review release readiness
 
