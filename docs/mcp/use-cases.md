@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Use Cases
-description: See how developers, QA leads, reviewers, and product teams use Testream MCP to triage failures, create bugs, link runs, review releases, and check BDD evidence.
+description: See how developers, QA leads, reviewers, and product teams use Testream MCP to triage, create bugs, record manual cycle results, and check BDD evidence.
 keywords:
   - testream mcp use cases
   - ai test triage jira
@@ -19,6 +19,7 @@ Pick the situation closest to your work.
 | --- | --- | --- |
 | Developer | Triage a failed CI run | [Triage a failed run](#triage-a-failed-run) |
 | Developer | Create a bug from a failed test and link run evidence | [Create a bug from a failed test](#create-a-bug-from-a-failed-test) |
+| QA or test lead | Record a manual cycle result or add a note | [Record a manual cycle result or add a note](#record-a-manual-cycle-result-or-add-a-note) |
 | QA or test lead | Review release readiness | [Review release readiness](#review-release-readiness) |
 | Reviewer or product | Check issue quality and BDD evidence | [Check issue quality and BDD evidence](#check-issue-quality-and-bdd-evidence) |
 | Team | Monitor quality trends and recent run comparisons | [Monitor quality trends and recent run comparisons](#monitor-quality-trends-and-recent-run-comparisons) |
@@ -59,6 +60,24 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#triage-a-fail
 **Where to verify in Jira:** [Failure Inspection](../features/failure-inspection), [Test Run Details](../features/test-run-details), and [Release Management](../features/release-management).
 
 See the step-by-step recipe in [Workflows and Prompts](./workflows#create-a-bug-and-link-the-run-to-a-release).
+
+## Record a manual cycle result or add a note
+
+**For:** QA engineers and testers with **Manual testing writes** enabled.
+
+**Situation:** You ran a manual check in a test cycle and want an AI client to record the outcome or add an observation without opening the cycle in Jira.
+
+**What to ask:** "In project `<PROJECT_KEY>`, open cycle `<cycle name>`. Find the item for `<behavior>`, record it as `passed` in `<environment>`, then add a note about what you verified."
+
+**Tools used:** `list-test-cycles`, `get-test-cycle`, `record-test-cycle-result`, `add-test-cycle-note`.
+
+`get-test-cycle` returns each item's `cycleItemId`, current `resultId`, latest result, and result provenance. `record-test-cycle-result` appends a new result (`passed`, `failed`, `blocked`, or `skipped`) and uses `expectedResultId` to avoid overwriting a result recorded since the read. A stale write returns `result_conflict`; re-read with `get-test-cycle` and retry with the new `resultId`. `add-test-cycle-note` adds a plain-text note to the latest result using a `requestId` UUID so retries do not create duplicates. A note requires a recorded result (`result_required`), completed or archived cycles cannot be changed (`cycle_closed`), and earlier notes and evidence stay visible after a new result is recorded.
+
+**Note:** **Manual testing writes** is off by default and must be enabled by a Jira site administrator. The connected user also needs **Edit issues** or **Administer projects** permission in the Jira project. MCP writes record the connected user and a client label such as `Claude Code via Testream MCP`. Evidence uploads, note edits or deletes, cycle edits, and result history are not MCP tools.
+
+**Where to verify in Jira:** [Test Cycles](../features/test-cycles) and [Release Visibility](../features/release-visibility).
+
+See the step-by-step recipe in [Workflows and Prompts](./workflows#record-a-manual-cycle-result-and-add-a-note).
 
 ## Review release readiness
 
