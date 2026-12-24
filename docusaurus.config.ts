@@ -175,30 +175,60 @@ const config: Config = {
           label: 'GitHub',
           position: 'right',
         },
+        {
+          href: 'https://marketplace.atlassian.com/apps/3048460704/testream-automated-test-management-for-jira',
+          label: 'Install for Jira',
+          position: 'right',
+          className: 'navbar__install-cta',
+        },
       ],
     },
     footer: {
       style: 'dark',
       links: [
         {
+          title: 'Get started',
+          items: [
+            {
+              label: 'Install on Jira Marketplace',
+              href: 'https://marketplace.atlassian.com/apps/3048460704/testream-automated-test-management-for-jira',
+            },
+            {
+              label: 'Quick Start',
+              to: '/getting-started/quick-start',
+            },
+            {
+              label: 'Installation',
+              to: '/getting-started/installation',
+            },
+            {
+              label: 'Rovo Setup Agent',
+              to: '/features/rovo-setup-agent',
+            },
+          ],
+        },
+        {
           title: 'Documentation',
           items: [
             {
-              label: 'Getting Started',
+              label: 'Introduction',
               to: '/intro',
+            },
+            {
+              label: 'MCP & AI Agents',
+              to: '/mcp/overview',
             },
             {
               label: 'Reporters',
               to: '/reporters/playwright',
             },
-          ],
-        },
-        {
-          title: 'Resources',
-          items: [
             {
-              label: 'CLI Reporter',
-              to: '/reporters/cli',
+              label: 'Automated Evidence',
+              to: '/features/dashboard',
+            },
+            {
+              label: 'BDD, Manual QA & Releases',
+              to: '/features/bdd-gherkin-specs',
             },
             {
               label: 'Jira Integration',
@@ -207,10 +237,31 @@ const config: Config = {
           ],
         },
         {
-          title: 'More',
+          title: 'Popular guides',
           items: [
             {
-              label: 'Website',
+              label: 'BDD Coverage Agent',
+              to: '/features/bdd-coverage-agent',
+            },
+            {
+              label: 'Release Visibility',
+              to: '/features/release-visibility',
+            },
+            {
+              label: 'Test Cycles',
+              to: '/features/test-cycles',
+            },
+            {
+              label: 'Failure Inspection',
+              to: '/features/failure-inspection',
+            },
+          ],
+        },
+        {
+          title: 'Resources',
+          items: [
+            {
+              label: 'Testream website',
               href: 'https://testream.app',
             },
             {
@@ -218,8 +269,16 @@ const config: Config = {
               href: 'https://github.com/testream',
             },
             {
-              label: 'NPM',
+              label: 'npm packages',
               href: 'https://www.npmjs.com/org/testream',
+            },
+            {
+              label: 'llms.txt',
+              href: 'https://docs.testream.app/llms.txt',
+            },
+            {
+              label: 'Contact support',
+              href: 'mailto:contact@testream.app',
             },
           ],
         },

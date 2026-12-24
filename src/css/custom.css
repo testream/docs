@@ -72,6 +72,21 @@ html { scroll-behavior: smooth; }
 body { color: var(--testream-text-primary); }
 .navbar { border-bottom: 1px solid var(--testream-border); box-shadow: var(--testream-shadow-sm); }
 .navbar__title { font-weight: 700; letter-spacing: -0.02em; }
+.navbar__item.navbar__install-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--ifm-button-border-radius);
+  background: var(--ifm-color-primary);
+  color: var(--testream-on-accent);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.navbar__item.navbar__install-cta:hover {
+  background: var(--ifm-color-primary-dark);
+  color: var(--testream-on-accent);
+}
 .theme-doc-markdown h1, .theme-doc-markdown h2, .theme-doc-markdown h3 { letter-spacing: -0.025em; }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 pre { border: 1px solid var(--testream-border); border-radius: var(--ifm-global-radius); }
