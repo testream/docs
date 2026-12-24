@@ -43,7 +43,7 @@ Applies to the whole `testream/docs` repository: the public Docusaurus documenta
 
 ## Commands and verification
 
-- Node 18+ (CI uses Node 24), npm, and the committed `package-lock.json`.
+- Node 20.19+ (CI uses Node 24), npm, and the committed `package-lock.json`.
 - `npm ci` — install dependencies.
 - `npm run build` — production build; also runs the 404 noindex postbuild and fails on broken links.
 - `npm run test:indexnow` — IndexNow unit tests.
