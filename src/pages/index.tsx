@@ -99,6 +99,7 @@ function Hero() {
           <span>Keep tests in code</span>
           <span>Start with one Jira project</span>
           <span>Reviewer-controlled coverage</span>
+          <span>Project-based pricing</span>
           <span>MCP for AI agents</span>
         </div>
       </div>
