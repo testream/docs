@@ -26,17 +26,19 @@ The selected time range can also be opened directly with the `days` query parame
 
 ## Summary strip
 
-Above the cards, Insights shows the run count, latest pass rate, average pass rate, and suite size for the current scope.
+Above the cards, Insights shows the run count, latest pass rate, average pass rate, and suite size for the current scope. The Top flaky tests card counts flaky results against the selected scope's runs, and tests can be grouped across projects by test name.
 
 ## Cards
 
 | Card | What it answers |
 | --- | --- |
 | **Pass rate** | Daily pass rate over the selected time range. |
-| **Result mix** | The share of passed, failed, skipped, and flaky results in scope, with a **Runs by project** breakdown and run counts per project. |
+| **Result mix** | The share of passed, failed, skipped, and flaky results in scope, with a **Runs by project** breakdown and run counts per project. **Runs by project** appears only when **All test projects** is selected. Flaky is an overlapping signal, so legend percentages can add up to more than 100%. |
 | **Suite size** | How the automated suite size changed over time. |
-| **Average test duration** | How long the average test took on each day in range. |
-| **Top flaky tests** | The tests with the most flaky results in the selected scope. When none are found, it shows **No flaky tests detected in this scope.** |
+| **Average test duration** | Average whole-run duration per day. The card shows the most recent five days with data in the selected range (the footer says **Whole-run duration per day**). |
+| **Top flaky tests** | The tests with the most reporter-flagged flaky results in the selected scope. When none are found, it shows **No flaky tests detected in this scope.** |
+
+The **Average test duration** card plots average whole-run duration per day (not average duration per individual test) and shows the five most recent days with data. See the footer label **Whole-run duration per day** when data is present.
 
 ## Plan limits and empty states
 
@@ -50,3 +52,9 @@ When there is no automated run data in range, Insights shows **No automated run 
 - [Test Run Details](./test-run-details) — inspect one run that feeds these trends.
 - [Test Suite Changes](./test-suite-changes) — compare added, removed, and unchanged tests between runs.
 - [Testream MCP](../mcp/overview) — let an AI client read the same trends with `get-quality-trends`.
+
+## Next Steps
+
+- Review the [Overview](./overview) goal views for release readiness and coverage.
+- Open [Test Run Details](./test-run-details) to inspect runs behind a trend.
+- Use [Test Suite Changes](./test-suite-changes) to compare suite movement.

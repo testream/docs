@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: 'WebdriverIO Reporter'
-description: 'Send WebdriverIO test results from CI/CD into Jira with the Testream WebdriverIO Reporter and built-in upload support.'
+description: Send WebdriverIO test results from CI/CD into Jira with the Testream WebdriverIO Reporter, built-in upload support, run metadata, and failure evidence.
 keywords:
   - webdriverio jira reporter
   - wdio jira reporting
@@ -18,6 +18,10 @@ If your WebdriverIO suites include Cucumber and Gherkin workflows, also read [BD
 
 For CI context and pull-request comparison setup, see [CI context and pull-request comparisons](../features/ci-context).
 
+## Requirements
+
+Requires Node.js 20+ and `@wdio/reporter` 8+.
+
 ## Installation
 
 ```bash
@@ -29,6 +33,8 @@ npm install --save-dev @testream/webdriverio-reporter
 Add the reporter and launcher service to your `wdio.conf.ts`:
 
 ```typescript title="wdio.conf.ts"
+import type { Options } from "@wdio/types";
+
 const testreamConfig = {
   apiKey: process.env.TESTREAM_API_KEY || "",
   uploadEnabled: true,
@@ -42,6 +48,8 @@ export const config: Options.Testrunner = {
 
 The `services` entry registers a launcher service that automatically aggregates per-worker CTRF reports and uploads the merged result when the test run completes.
 
+The reporter reads `process.env.TESTREAM_API_KEY`. Load variables from a `.env` file with `node --env-file=.env`, dotenv, or your framework's env support; a `.env` file is not loaded automatically by every runner.
+
 ## Configuration Options
 
 | Option              | Type      | Default            | Description                       |
@@ -53,7 +61,7 @@ The `services` entry registers a launcher service that automatically aggregates 
 | `commitSha`         | `string`  | auto               | Git commit SHA                    |
 | `repositoryUrl`     | `string`  | auto               | Git repository URL                |
 | `outputDir`         | `string`  | `ctrf`             | CTRF output directory             |
-| `outputFile`        | `string`  | `ctrf-report.json` | CTRF report filename              |
+| `outputFile`        | `string`  | `ctrf-report.json` | Accepted for per-worker reports; the merged report is always written as `ctrf-report.json` |
 | `buildName`         | `string`  | -                  | Build name                        |
 | `buildNumber`       | `string`  | auto               | Build number                      |
 | `buildUrl`          | `string`  | auto               | Build URL                         |
@@ -65,6 +73,8 @@ The `services` entry registers a launcher service that automatically aggregates 
 ## Full Configuration Example
 
 ```typescript title="wdio.conf.ts"
+import type { Options } from "@wdio/types";
+
 const testreamConfig = {
   apiKey: process.env.TESTREAM_API_KEY || "",
   uploadEnabled: true,

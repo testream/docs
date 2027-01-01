@@ -17,6 +17,8 @@ Every call uses the connected user's Jira permissions, so an AI client sees only
 
 ![Testream Settings showing the five AI agent access groups and the Connect an AI client card](/img/product/testream-mcp-connect-card.png)
 
+*Example shown with all MCP write groups enabled; write groups are off by default unless a Jira site administrator turns them on.*
+
 ## What You Can Ask Your AI Client
 
 - Triage a failed CI run, inspect test results and diagnostics, and summarize baseline changes and test history.
@@ -63,7 +65,7 @@ See [Tools and Capability Groups](./tools) for the full tool list, key inputs, a
 An AI client can execute a manual test cycle item with a browser tool such as browse, Playwright MCP, or Chrome DevTools MCP. A browser tool is optional and only needed for agent-executed manual cycle items; other Testream MCP workflows do not need one. See [Browser Tool Setup](./browser-tool-setup).
 
 - `get-test-cycle` returns the item's full Gherkin, latest result, review status, and evidence metadata. Use `list-test-cycle-notes` and `list-test-cycle-results` for history.
-- `record-test-cycle-result` records an agent result as **unreviewed**. In Jira it shows as **Agent-executed · Unreviewed** with the client label and the acting Jira user, shown as `<client> as <display name>`.
+- `record-test-cycle-result` records an agent result as **unreviewed**. In Jira the cycle item shows **Executed by** `<client label as display name>` with **Awaiting approval** until a person confirms it, then shows **Approved by** `<display name>`.
 - `request-evidence-upload` returns a short-lived, single-use upload token and upload URL for one file on the latest result. The AI client uploads the file from the tester's machine with a local `curl` command using the exact reserved size and content type.
 - `request-evidence-report` generates a PDF evidence report for a cycle or result, or retries a failed one. Poll `get-evidence-report` for status; reports are viewed and downloaded in Jira, never from MCP.
 - A person reviews and confirms evidence in Jira's cycle workspace. There is no MCP confirm tool. Unreviewed agent evidence counts in release readiness and is flagged; if a confirmed result's evidence changes later, it returns to **Unreviewed**.
@@ -72,9 +74,9 @@ An AI client can execute a manual test cycle item with a browser tool such as br
 
 - It does not bypass Jira permissions or Jira site administrator tool-group switches.
 - It does not confirm manual results, approve or reject coverage assessments, or mark BDD specs ready.
-- It does not return signed report URLs, evidence download URLs, or API keys. Report tools return status and timestamps only; people view and download reports in Jira.
+- It does not return signed report URLs, evidence download URLs, or API keys. Report tools return report status, timestamps, and related run/report metadata, never a report URL; people view and download reports in Jira.
 - It does not download, edit, or delete manual evidence, delete a whole test cycle, or edit or transition existing Jira issues. Write tools act only through the documented issue, link, release, cycle, spec, and library actions.
-- It does not use MCP to confirm issue links or linked automation evidence. Those are reviewed through their existing Jira review flows.
+- It does not use MCP to confirm issue links or linked automation evidence. Those links remain flagged unreviewed; only agent-executed manual results have a **Confirm evidence** action in the Jira cycle workspace. Replace or remove a link through the normal Jira issue/behavior workflow when it needs to change.
 - It does not run automated tests, replace human review, or make release decisions. Testream-computed verdicts are passed through as given.
 
 ## Next Steps

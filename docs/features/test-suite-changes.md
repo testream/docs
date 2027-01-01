@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Test Suite Changes
-description: Compare automated test runs on the same branch to track added, removed, and unchanged tests with net suite movement in Jira — before release and quality decisions.
+description: Compare automated test runs with the resolved baseline to track added, removed, and unchanged tests and net suite size movement in Jira before release.
 keywords:
   - test suite changes jira
   - compare test runs jira
@@ -13,16 +13,25 @@ keywords:
 
 Track how your suite evolves between runs directly from Test Run Details.
 
-![Test suite changes summary card comparing the current run with the previous run on the same branch](/img/product/testream-test-suite-diff.png)
+![Test suite changes summary card comparing the current run with its comparison baseline](/img/product/testream-test-suite-diff.png)
 
 ## What It Compares
 
-Testream compares the current run against the previous run on the same branch and shows:
+Testream compares the current run against the resolved baseline and shows:
 
-- Tests added since the previous run
-- Tests removed since the previous run
-- Net and percentage change in suite size
+- Tests added since the baseline
+- Tests removed since the baseline
+- Net change in suite size
 - Count of tests that are unchanged
+
+Baseline precedence is:
+
+1. The latest trunk (`main`/`master`) run for same-branch (trunk) comparisons
+2. An exact merge-base trunk run when available for a feature or pull-request branch
+3. An execution-time trunk fallback run
+4. No baseline when none of those exist
+
+The card labels the comparison mode (`Exact merge-base`, `Trunk fallback`, `Previous same-branch run`, or `No baseline`) and the baseline branch/commit. The API returns `percentageChange`, but the card and modal do not display a percentage; they show added, removed, unchanged, and net change counts only.
 
 ## Summary States
 
@@ -36,13 +45,12 @@ The summary card adapts based on available data:
 
 Select **View diff** on the **Test suite changes** card, or use the **Explore changes** action in the run detail header, to open the **Test Suite Changes** modal and inspect:
 
-- Run-to-run comparison context (run IDs and branch)
-- Counts and list for **Added (N)**
-- Counts and list for **Removed (N)**
-- Counts and list for **Unchanged (N)**
-- A search field and Previous/Next paging for changed tests
+- Run-to-run comparison context (branch and commit for the current run and baseline)
+- Count and list for **Added (N)** and **Removed (N)**
+- Count and message for **Unchanged (N)**; individual unchanged tests are not stored or listed
+- A search field and Previous/Next paging for Added and Removed tests only
 
-![Test suite changes details modal listing added, removed, and unchanged tests between two runs](/img/jira/Test-Suite-Changes-Details.png)
+![Test Suite Changes modal showing comparison context, Added/Removed/Unchanged tabs, and search](/img/jira/Test-Suite-Changes-Details.png)
 
 Use this view to quickly validate suite refactors, identify accidental test removals, and track planned coverage growth.
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: 'Jest Reporter'
-description: 'Send Jest test results from CI/CD into Jira with the Testream Jest Reporter and review failures and trends in Testream.'
+description: Send Jest test results from CI/CD into Jira with the Testream Jest Reporter, source locations, failure details, run metadata, and quality trends across runs.
 keywords:
   - jest jira reporter
   - jest test reporting jira
@@ -18,6 +18,10 @@ If you are deciding between reporter-level setup and the broader upload path, co
 
 For CI context and pull-request comparison setup, see [CI context and pull-request comparisons](../features/ci-context).
 
+## Requirements
+
+Requires Node.js 18+ and Jest 27+ (`@jest/reporters`, `@jest/test-result`, and `jest-environment-node`).
+
 ## Installation
 
 ```bash
@@ -30,6 +34,7 @@ Add the reporter to your `jest.config.js`:
 
 ```javascript title="jest.config.js"
 module.exports = {
+  testLocationInResults: true,
   reporters: [
     "default",
     [
@@ -43,6 +48,8 @@ module.exports = {
 };
 ```
 
+`testLocationInResults: true` is strongly recommended because it gives the reporter exact line metadata for source locations and snippets. Without it, the reporter still attempts to infer source context from the test file, but the fallback is less reliable.
+
 Then run your tests normally:
 
 ```bash
@@ -50,6 +57,8 @@ jest
 ```
 
 The reporter will automatically upload results after each test run.
+
+The reporter reads `process.env.TESTREAM_API_KEY`. Load variables from a `.env` file with `node --env-file=.env`, dotenv, or your framework's env support; a `.env` file is not loaded automatically by every runner.
 
 ## Configuration Options
 

@@ -42,6 +42,8 @@ const config: Config = {
         docs: {
           routeBasePath: '/', // Serve docs at baseUrl root (/)
           sidebarPath: './sidebars.ts',
+          // Keep local internal plans/specs in docs/superpowers out of the built site.
+          exclude: ['**/superpowers/**'],
           showLastUpdateTime: true,
           breadcrumbs: true,
           // Please change this to your repo.
@@ -85,18 +87,27 @@ const config: Config = {
                 } else if (pathname.startsWith('/mcp/')) {
                   priority = 0.6;
                  } else if (
-                   [
-                     '/features/bdd-coverage-agent',
-                     '/features/bdd-library',
-                     '/features/failure-inspection',
-                     '/features/release-visibility',
-                     '/features/release-management',
-                     '/features/test-cycles',
-                     '/features/test-run-summaries-in-jira-issues',
-                     '/features/overview',
-                     '/features/insights',
-                     '/features/rovo-setup-agent',
-                   ].includes(pathname)
+                  [
+                    '/features/bdd-coverage-agent',
+                    '/features/bdd-gherkin-specs',
+                    '/features/bdd-library',
+                    '/features/ci-context',
+                    '/features/failure-inspection',
+                    '/features/insights',
+                    '/features/issue-creation',
+                    '/features/overview',
+                    '/features/pdf-reports',
+                    '/features/release-management',
+                    '/features/release-visibility',
+                    '/features/test-cycle-execution',
+                    '/features/test-cycle-review',
+                    '/features/test-cycles',
+                    '/features/test-run-details',
+                    '/features/test-run-summaries-in-jira-issues',
+                    '/features/test-suite-changes',
+                    '/features/testream-setup-agent',
+                    '/features/artifact-storage',
+                  ].includes(pathname)
                  ) {
                   priority = 0.6;
                 }
@@ -134,6 +145,7 @@ const config: Config = {
         redirects: [
           {from: '/features/dashboard', to: '/features/overview'},
           {from: '/features/trends-analytics', to: '/features/insights'},
+          {from: '/features/rovo-setup-agent', to: '/features/testream-setup-agent'},
         ],
       },
     ],
@@ -215,8 +227,8 @@ const config: Config = {
               to: '/getting-started/installation',
             },
             {
-              label: 'Rovo Setup Agent',
-              to: '/features/rovo-setup-agent',
+              label: 'Testream Setup Agent',
+              to: '/features/testream-setup-agent',
             },
           ],
         },

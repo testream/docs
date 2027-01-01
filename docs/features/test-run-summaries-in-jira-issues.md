@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Test Run Summaries in Jira Issues
-description: Show linked run status, branch, commit, and suite-change highlights directly inside Jira issues with the Test Run Summary panel.
+description: Show linked run status, branch, commit, match, and suite-change highlights directly inside Jira issues with the compact Test Run Summary panel on the issue.
 keywords:
   - jira issue test run summary
   - test results in jira issues
@@ -19,8 +19,8 @@ Testream brings test context into your Jira workflow with a compact **Test Run S
 
 The issue panel summarizes the linked test runs across all your projects:
 
-- Run status badge (Passed or Failed)
-- Project identifier
+- Run status badge (Passed when the run status is `passed`; otherwise Failed)
+- Project name
 - Branch name
 - Execution timestamp
 - Commit SHA with link

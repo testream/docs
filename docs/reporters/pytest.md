@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 title: 'Pytest Reporter'
-description: 'Send Pytest and JUnit-based Python test results from CI/CD into Jira with the Testream Pytest Reporter.'
+description: Send Pytest and JUnit-based Python test results from CI/CD into Jira with the Testream Pytest Reporter, run metadata, failure details, and source context.
 keywords:
   - pytest jira reporter
   - python pytest jira
@@ -18,6 +18,10 @@ Looking for the commercial overview first? Read the website page for [Pytest Jir
 If you are comparing Pytest-specific setup with the broader upload path, see [CI/CD test results in Jira](https://testream.app/ci-test-results-jira).
 
 For CI context and pull-request comparison setup, see [CI context and pull-request comparisons](../features/ci-context).
+
+## Requirements
+
+Requires Node.js 20+, Python, and `pytest`.
 
 ## Installation
 
@@ -49,7 +53,7 @@ For a full end-to-end repository example (project layout, intentional failures, 
 | -------------------------- | --------- | ----------------------------------- | ------------------------------------------------------------ |
 | `-k, --api-key <key>`      | `string`  | -                                   | **Required** Testream API key (unless `--no-upload` is used) |
 | `--project <path>`         | `string`  | current dir                         | Path to Pytest project directory                             |
-| `--python <path>`          | `string`  | auto (`python`, fallback `python3`) | Python executable used to run tests                          |
+| `--python <path>`          | `string`  | auto (`python`, fallback `python3`; `py` on Windows) | Python executable used to run tests                          |
 | `--junit-path <path/glob>` | `string`  | -                                   | Ingest existing JUnit XML and skip running Pytest            |
 | `--branch <name>`          | `string`  | auto (CI)                           | Git branch name                                              |
 | `--commit-sha <sha>`       | `string`  | auto (CI)                           | Git commit SHA                                               |

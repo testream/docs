@@ -120,7 +120,7 @@ function ProofSection() {
           <span><strong>Inspect the run</strong> across projects, failures, artifacts, and trends.</span>
         </Link>
         <Link className={styles.proofCard} to="/features/bdd-coverage-agent">
-          <ProductScreenshot src="/img/product/testream-bdd-specs.png" alt="BDD Specs panel showing a saved scenario and assessment details" width={905} height={760} />
+          <ProductScreenshot src="/img/product/testream-bdd-specs.png" alt="BDD Specs panel showing a saved scenario and assessment details" width={1600} height={1686} />
           <span><strong>Check behavior coverage</strong> against captured test evidence.</span>
         </Link>
         <Link className={styles.proofCard} to="/features/release-visibility">
@@ -211,13 +211,13 @@ function FinalCTA() {
 
 export default function Home() {
   return (
-            <Layout title="Testream Documentation" description="Publish automated runs, inspect failures, map BDD behavior, connect AI clients with Testream MCP, and review what each Jira release still needs.">
+            <Layout title="Testream Documentation" description="Publish automated runs, inspect failures, map BDD behavior, connect AI clients with Testream MCP, and review what each Jira release still needs to ship.">
       <Head>
         <meta name="keywords" content="Testream documentation, Jira test reporting, Jira MCP server, Testream MCP, AI agents for Jira, BDD coverage" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@testream" />
         <meta name="twitter:title" content="Testream Documentation | Release evidence for Jira" />
-        <meta name="twitter:description" content="Publish automated runs, inspect failures, map BDD behavior, connect AI clients with Testream MCP, and review what each Jira release still needs." />
+        <meta name="twitter:description" content="Publish automated runs, inspect failures, map BDD behavior, connect AI clients with Testream MCP, and review what each Jira release still needs to ship." />
         <link rel="canonical" href="https://docs.testream.app/" />
         <script type="application/ld+json">
           {JSON.stringify({

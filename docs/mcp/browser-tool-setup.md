@@ -107,7 +107,7 @@ The skill name is `testream-execute-manual-cycle-item`.
 1. In Jira, open a Test Cycle item, for example `get-test-cycle` from your AI client.
 2. Ask your client to call `get-manual-execution-guide` and check that it returns the playbook and browser tool recipes.
 3. Ask the client to check its tool list for `browse` tools, `browser_*` (Playwright MCP), or the Chrome DevTools tools.
-4. Run one item and check that the agent result is visible in the Jira cycle workspace as **Agent-executed · Unreviewed** with the client label and the acting Jira user.
+4. Run one item and check that the agent result is visible in the Jira cycle workspace with **Executed by** `<client label as display name>` and **Awaiting approval**.
 5. Confirm the evidence in Jira if you are satisfied with it.
 
 ## Next Steps

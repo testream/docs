@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: '.NET Reporter'
-description: 'Send xUnit, NUnit, MSTest, and TRX-based test results from CI/CD into Jira with the Testream .NET Reporter.'
+description: Send xUnit, NUnit, MSTest, and TRX-based test results from CI/CD into Jira with the Testream .NET Reporter, metadata, failure details, logs, and stack traces.
 keywords:
   - dotnet jira reporter
   - xunit jira reporting
@@ -12,11 +12,15 @@ keywords:
 
 # .NET Reporter
 
-Use the Testream .NET Reporter to send xUnit, NUnit, MSTest, and TRX-based test results from CI/CD into Testream and Jira.
+Use the Testream .NET Reporter to send xUnit, NUnit, MSTest, and TRX-based test results from CI/CD into Testream and Jira. It enriches TRX results with bounded source locations and snippets where source files are available.
 
 Looking for the higher-level product fit first? Read the website page for [.NET Jira integration](https://testream.app/dotnet-jira-integration).
 
 For CI context and pull-request comparison setup, see [CI context and pull-request comparisons](../features/ci-context).
+
+## Requirements
+
+Requires Node.js 20+ and the .NET SDK.
 
 ## Installation
 
@@ -39,6 +43,8 @@ This single command will:
 1. Run `dotnet test`
 2. Convert the results automatically
 3. Upload to Testream (project key inferred from API key)
+
+Failed `dotnet test` runs keep their non-zero exit code after conversion and upload, so CI reports the failed suite accurately.
 
 ## CLI Options
 
@@ -84,8 +90,10 @@ npx @testream/dotnet-reporter -k $TESTREAM_API_KEY -- --filter "Category=Unit"
 ### Use existing TRX files
 
 ```bash
-npx @testream/dotnet-reporter -k $TESTREAM_API_KEY --trx-path TestResults/*.trx
+npx @testream/dotnet-reporter -k $TESTREAM_API_KEY --trx-path "TestResults/*.trx"
 ```
+
+Quote the glob so the reporter’s own glob handling sees it; an unquoted shell expansion can pass a different argument list.
 
 ## Full Configuration Example
 

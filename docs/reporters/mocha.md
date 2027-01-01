@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: "Mocha Reporter"
-description: "Send Mocha test results from Node.js CI/CD pipelines into Jira with the Testream Mocha Reporter — built-in upload, run metadata, failure evidence, and trend context included."
+description: Send Mocha test results from Node.js CI/CD pipelines into Jira with the Testream Mocha Reporter, built-in upload, run metadata, and useful failure evidence.
 keywords:
   - mocha jira reporter
   - mocha test reporting jira
@@ -15,6 +15,10 @@ Use the Testream Mocha Reporter to send Mocha test results from CI/CD into Testr
 Looking for the commercial overview first? Read the website page for [Mocha Jira integration](https://testream.app/mocha-jira-integration).
 
 For CI context and pull-request comparison setup, see [CI context and pull-request comparisons](../features/ci-context).
+
+## Requirements
+
+Requires Node.js 18+ and Mocha 8+.
 
 ## Installation
 
@@ -35,6 +39,8 @@ module.exports = {
   ],
 };
 ```
+
+The reporter reads `process.env.TESTREAM_API_KEY`. Load variables from a `.env` file with `node --env-file=.env`, dotenv, or your framework's env support; a `.env` file is not loaded automatically by every runner.
 
 ## Configuration Options
 

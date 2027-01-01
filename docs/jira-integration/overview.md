@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: What Testream Adds to Jira
-description: See how Testream brings automated evidence, reusable BDD behaviors, focused Test Cycles, failures, trends, and release context from CI into Jira.
+description: See how Testream brings automated evidence, reusable BDD behaviors, focused Test Cycles, failures, trends, and release context from CI into Jira and issues.
 keywords:
   - jira test reporting overview
   - automated test evidence in jira
@@ -20,7 +20,7 @@ Testream is a Jira-native release evidence system. Once a reporter publishes a r
 - **BDD workflows without duplication** - [BDD Specs](../features/bdd-gherkin-specs), [BDD Library](../features/bdd-library), and [Test Cycles](../features/test-cycles) help teams draft, reuse, execute, and evidence behaviors inside Jira.
 - **Run history and release context** - [Test Suite Changes](../features/test-suite-changes), [Insights](../features/insights), [Release Management](../features/release-management), and [Release Visibility](../features/release-visibility) show how the suite, runs, cycles, and coverage gaps change across releases.
 - **Actionable follow-up** - [Issue Creation](../features/issue-creation) turns failed tests into Jira issues with pre-filled context, while [PDF Reports](../features/pdf-reports) provide portable summaries for release reviews.
-- **Rovo where it removes friction** - The [Rovo Setup Agent](../features/rovo-setup-agent) helps teams complete setup, and the [BDD Coverage Agent](../features/bdd-coverage-agent) assesses Jira scenarios against captured evidence while reviewers retain control.
+- **Rovo where it removes friction** - The [Testream Setup Agent](../features/testream-setup-agent) helps teams complete setup, and the [BDD Coverage Agent](../features/bdd-coverage-agent) assesses Jira scenarios against captured evidence while reviewers retain control.
 - **AI client access with Testream MCP** - [Testream MCP](../mcp/overview) exposes 50 tools in 5 capability groups to Claude Code, OpenCode, Cursor, VS Code, and other remote HTTP MCP clients, with Jira permissions and site-admin controls.
 
 ## Who Uses It

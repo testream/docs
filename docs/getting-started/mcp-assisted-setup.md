@@ -18,6 +18,8 @@ If you prefer guided setup inside Jira with Atlassian Rovo, use [AI-Assisted Set
 
 ![Testream Settings, AI agents (MCP) tab showing the five capability groups and the Connect an AI client card](/img/product/testream-mcp-connect-card.png)
 
+*Example shown with all MCP write groups enabled; write groups are off by default unless a Jira site administrator turns them on.*
+
 :::warning Verify AI outputs
 AI clients can make mistakes or suggest configuration that does not match your repository, CI provider, permissions, or Testream project. Review every install command, workflow snippet, reporter option, and API-key instruction before applying it. Treat AI guidance as a setup accelerator, not as a replacement for your own validation.
 :::
@@ -61,7 +63,7 @@ Paste this prompt into your connected AI client:
 Use get-setup-guide for Playwright with GitHub Actions. Give me the reporter package, install command, CI secret name, workflow example, checklist, and API key steps.
 ```
 
-Replace `Playwright` with your framework, for example `Cypress`, `Jest`, `Vitest`, `pytest`, `java-junit`, `dotnet`, `go`, `jasmine`, `mocha`, `webdriverio`, or `cli`.
+Replace `Playwright` with a framework name or alias such as `Cypress`, `Jest`, `Vitest`, `pytest`, `java-junit`, `dotnet`, `go`, `jasmine`, `mocha`, or `webdriverio`.
 
 `get-setup-guide` returns:
 
@@ -79,10 +81,9 @@ If the framework is not recognised, it returns `matched: false` with `supportedF
 If you have not created a Testream project yet:
 
 1. Open [testream.app/projects](https://testream.app/projects).
-2. Create a new project or select an existing one.
-3. Copy the one-time API key.
-4. Return to Jira, open the **Testream** project page, then **Settings → Projects & API keys**.
-5. Select **Add API key**, paste the key, select **Validate API Key**, then select **Add Key**.
+2. Create a new project and copy the one-time API key. The full key is shown only once when the project is created.
+3. To use an existing project, select **Regenerate key** on its card or table row on the Projects page and copy the new one-time key from the dialog. The previous key stops working immediately.
+4. Have a Jira project administrator return to the **Testream** project page, then open **Settings → Projects & API keys** and select **Add API key**, paste the key, select **Validate API Key**, then select **Add Key**.
 
 ![Add API key dialog in Testream Settings with the key field, Validate API Key, and Add Key actions](/img/product/testream-add-api-key.png)
 
@@ -130,10 +131,10 @@ More copy-ready prompts are in [Workflows and Prompts](../mcp/workflows) and rol
 
 | Symptom | Cause and fix |
 | --- | --- |
-| `matched: false` from `get-setup-guide` | The framework name was not recognised. Pick a name or alias from `supportedFrameworks` in the response. |
+| `matched: false` from `get-setup-guide` | The framework name was not recognised. Pick an `id` or `label` from `supportedFrameworks` in the response; aliases are accepted but only ids and labels are listed. |
 | No server or no tools | Check Admin Hub exposure, then reconnect the AI client. |
 | `not_configured` or `project_required` from `verify-setup` | Connect a Testream project to the Jira project, or name the `testreamProject` when several are connected. |
-| `credential_invalid` | The stored API key is invalid. Remove it in **Settings → Projects & API keys** and add a valid key with **Add API key**. |
+| `credential_invalid` | The stored API key is invalid. A Jira project administrator can remove it in **Settings → Projects & API keys**, select **Regenerate key** for the project in the Testream web app at [testream.app/projects](https://testream.app/projects) to copy a new key, then add it with **Add API key**. |
 | `waiting_for_first_run` | Run the reporter with `TESTREAM_API_KEY` set, then call `verify-setup` again. |
 
 ## Next Steps

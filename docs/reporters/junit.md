@@ -1,7 +1,7 @@
 ---
 sidebar_position: 7
 title: "JUnit Reporter"
-description: "Upload JUnit XML results from Java CI/CD pipelines into Jira with the Testream JUnit Reporter — run metadata, failure context, artifacts, and release visibility included."
+description: Convert and upload JUnit XML results from Java and other JUnit producers into Jira with the Testream JUnit Reporter, run metadata, and failure context.
 keywords:
   - junit jira reporter
   - java junit jira
@@ -11,13 +11,17 @@ keywords:
 
 # JUnit Reporter
 
-Use the Testream JUnit Reporter to convert JUnit XML output from CI/CD and send Java test results into Testream and Jira.
+Use the Testream JUnit Reporter to convert JUnit XML output from CI/CD and send results from Java or any other JUnit XML producer into Testream and Jira.
 
 Looking for the commercial overview first? Read the website page for [JUnit Jira integration](https://testream.app/junit-jira-integration).
 
 If you are comparing direct JUnit ingestion with the broader CI/CD upload path, see [CI/CD test results in Jira](https://testream.app/ci-test-results-jira).
 
 For CI context and pull-request comparison setup, see [CI context and pull-request comparisons](../features/ci-context).
+
+## Requirements
+
+Requires Node.js 20+ and a tool that produces JUnit XML output.
 
 ## Installation
 
@@ -55,7 +59,7 @@ npx @testream/junit-reporter \
 
 | Option                         | Type      | Default                              | Description                                    |
 | ------------------------------ | --------- | ------------------------------------ | ---------------------------------------------- |
-| `-k, --api-key <key>`          | `string`  | -                                    | **Required** Testream API key                  |
+| `-k, --api-key <key>`          | `string`  | -                                    | **Required** Testream API key (unless `--no-upload` is used) |
 | `-j, --junit-path <path/glob>` | `string`  | `target/surefire-reports/TEST-*.xml` | Path or glob to JUnit XML file(s)              |
 | `--output-dir <dir>`           | `string`  | `ctrf`                               | Output directory for CTRF report               |
 | `--output-file <file>`         | `string`  | `ctrf-report.json`                   | CTRF file name                                 |

@@ -1,15 +1,16 @@
 ---
 sidebar_position: 10
-title: Rovo Setup Agent
-description: Use the Testream Setup Agent in Jira to choose a reporter, shape CI guidance, and verify the first automated Testream run.
+title: Testream Setup Agent
+description: Use the Testream Setup Agent in Jira to choose a reporter, shape CI guidance, and verify that the first automated Testream run arrives successfully in Jira.
 keywords:
+  - testream setup agent jira
   - rovo setup agent jira
   - ai test reporting setup
   - testream reporter setup
   - jira ci test setup
 ---
 
-# Rovo Setup Agent
+# Testream Setup Agent
 
 The **Testream Setup Agent** guides the first connection between an existing test project, its CI provider, and Testream for Jira. It can recommend a reporter, provide a starting CI workflow, link to the relevant guide, and help verify that the first run arrived.
 
@@ -31,7 +32,7 @@ In your Jira project, open the **Testream** project page, then open **Settings â
 
 ![Testream setup dialog for choosing a framework and CI provider](/img/product/testream-rovo-setup-dialog.png)
 
-The setup flow supports the Testream reporter paths for Playwright, Cypress, Jest, Jasmine, Vitest, WebdriverIO, Mocha, Go, pytest, JUnit XML, .NET, and CLI-based CTRF uploads.
+The setup flow supports the Testream reporter paths for Playwright, Cypress (including Cypress Component Testing), Jest, Jasmine, Vitest, WebdriverIO, Mocha, Go, pytest, JUnit XML, Java/JUnit, and .NET (including xUnit, NUnit, and MSTest variants). The CLI Reporter is documented separately in the [CLI Reporter guide](../reporters/cli).
 
 ![Set up Testream with Rovo dialog with Playwright and GitHub Actions selected](/img/product/testream-rovo-setup-selection.png)
 
@@ -49,9 +50,9 @@ Use `TESTREAM_API_KEY` as the secret name in examples. Store the real key in you
 
 ### 3. Verify the first ingestion
 
-Run the same test command your team already uses. Then open **Overview** or **Runs** in the Testream project page in Jira and check for a run with status, framework metadata, and any available branch, commit, or artifact context.
+Run the test or reporter command from the recommendation. Plugin reporters such as Playwright, Jest, Vitest, Jasmine, Mocha, WebdriverIO, and Cypress use your existing test command; wrapper reporters such as .NET, pytest, Go, JUnit, and the CLI run through the Testream wrapper command. Then open **Overview** or **Runs** in the Testream project page in Jira and check for a run with status, framework metadata, and any available branch, commit, or artifact context.
 
-![Testream Runs page after the first automated run](/img/product/testream-test-runs.png)
+![Testream Runs page with imported automated test runs](/img/product/testream-test-runs.png)
 
 If no run appears, check the API-key environment, reporter configuration, selected Testream project, and CI logs. The [Quick Start](../getting-started/quick-start) has a framework-neutral verification checklist.
 
@@ -62,7 +63,7 @@ If no run appears, check the API-key environment, reporter configuration, select
 - It does not replace the framework-specific reporter documentation.
 - It does not make release decisions or assess BDD coverage; use the [BDD Coverage Agent](./bdd-coverage-agent) for evidence review with Rovo.
 
-## Next steps
+## Next Steps
 
 - [AI-Assisted Setup procedure](../getting-started/ai-assisted-setup) - follow the full Jira setup flow.
 - [Installation](../getting-started/installation) - compare all reporter paths.

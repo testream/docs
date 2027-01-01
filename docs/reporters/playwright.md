@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: 'Playwright Reporter'
-description: 'Send Playwright test results, traces, screenshots, and videos into Jira with the Testream Playwright Reporter.'
+description: Send Playwright test results, traces, screenshots, and videos from CI/CD into Jira with the Testream Playwright Reporter, upload support, and run metadata.
 keywords:
   - playwright jira reporter
   - playwright test reporting jira
@@ -17,6 +17,10 @@ Looking for the commercial overview first? Read the website page for [Playwright
 If you are deciding between framework-specific setup and the broader upload workflow, compare this guide with [CI/CD test results in Jira](https://testream.app/ci-test-results-jira).
 
 For CI context and pull-request comparison setup, see [CI context and pull-request comparisons](../features/ci-context).
+
+## Requirements
+
+Requires Node.js 18+ and `@playwright/test` 1.40+.
 
 ## Installation
 
@@ -44,6 +48,8 @@ export default defineConfig({
   ],
 });
 ```
+
+The reporter reads `process.env.TESTREAM_API_KEY`. Load variables from a `.env` file with `node --env-file=.env`, dotenv, or your framework's env support; a `.env` file is not loaded automatically by every runner.
 
 ## Configuration Options
 

@@ -70,7 +70,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'features/bdd-gherkin-specs',
         'features/bdd-coverage-agent',
-        'features/rovo-setup-agent',
+        'features/testream-setup-agent',
         'features/bdd-library',
         'features/test-cycles',
         'features/test-cycle-execution',

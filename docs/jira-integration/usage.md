@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Use Testream in Jira
-description: Review automated test runs, failures, BDD behaviors, test cycles, release links, and PDF reports inside Jira after Testream receives a run from CI or local execution.
+description: Review automated runs, failures, BDD behaviors, Test Cycles, release links, and PDF reports inside Jira after Testream receives a run from CI or local tests.
 keywords:
   - use testream in jira
   - review test results in jira
@@ -60,7 +60,7 @@ For the broader release-readiness product overview, read [Jira release test mana
 
 Testream MCP exposes the same evidence to an external AI client. Connect Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP client by following [Connect an AI Client](../mcp/connect-ai-client). Read tools cover runs, results, test history, quality trends, behaviors, test cycles, issue quality, Jira issue context, and release readiness. Write groups (Issue writes, Run writes, Manual testing writes, Library writes) are off by default and can be enabled only by a Jira site administrator in **Settings → AI agents (MCP)**.
 
-Agent-executed manual results, notes, and evidence are recorded as unreviewed and shown with the client label and acting Jira user. A person confirms them in the Test Cycle's **Review** tab; there is no MCP confirm tool. See [Tools and Capability Groups](../mcp/tools) for the full contract.
+Agent-executed manual results are recorded as unreviewed and shown with the client label and acting Jira user; notes and evidence carry the same attribution, and changing evidence clears a confirmed result's approval. A person confirms results in the Test Cycle's **Review** tab; there is no MCP confirm tool. See [Tools and Capability Groups](../mcp/tools) for the full contract.
 
 ## Permissions
 
@@ -78,7 +78,7 @@ If you encounter issues or have questions:
 
 - Publish a first run with the [Quick Start](../getting-started/quick-start).
 - Choose a reporter from the [Installation guide](../getting-started/installation#reporters).
-- Use the [Rovo Setup Agent](../features/rovo-setup-agent) if your Jira workspace has Rovo enabled.
+- Use the [Testream Setup Agent](../features/testream-setup-agent) if your Jira workspace has Rovo enabled.
 - Build reusable scenarios in [BDD Library](../features/bdd-library).
 - Execute linked manual coverage with [Test Cycles](../features/test-cycles).
 - Review [Jira test reporting](https://testream.app/jira-test-reporting) for the commercial overview.

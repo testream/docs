@@ -57,6 +57,8 @@ claude mcp add --transport http testream <MCP_URL_FROM_SETTINGS>
 
 ![Testream Settings, AI agents (MCP) tab showing the five capability groups and the Connect an AI client card](/img/product/testream-mcp-connect-card.png)
 
+*Example shown with all MCP write groups enabled; write groups are off by default unless a Jira site administrator turns them on.*
+
 - [Connect an AI Client](./mcp/connect-ai-client) — copy the server URL, add the client, and complete OAuth.
 - [Tools and Capability Groups](./mcp/tools) — all 50 tools across 5 capability groups.
 - [MCP-Assisted Setup](./getting-started/mcp-assisted-setup) — use `get-setup-guide` and `verify-setup` to set up a project from an AI client.
@@ -127,6 +129,13 @@ The fastest proof is one real automated run in Jira:
 - [**AI-Assisted Setup with Rovo**](./getting-started/ai-assisted-setup) - Let the Testream Setup Agent guide reporter and CI setup in Jira.
 - [**Connect an AI Client**](./mcp/connect-ai-client) - Use Testream MCP with Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP client.
 - [**CLI Reporter**](./reporters/cli) - Upload CTRF or converted reports from any test tool.
+
+## Next Steps
+
+- [Quick Start](./getting-started/quick-start) to publish your first run.
+- [Testream MCP Overview](./mcp/overview) to connect an AI client to the same evidence.
+- [BDD Library](./features/bdd-library) and [Test Cycles](./features/test-cycles) to build reusable behavior and manual execution.
+- [Release Visibility](./features/release-visibility) to review evidence and gaps before the release review.
 
 ## Need Help?
 

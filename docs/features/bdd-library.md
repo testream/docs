@@ -71,7 +71,7 @@ Select **New Behavior** to open the **New behavior** dialog. The subtitle is `Gh
 - **Format** re-indents the Gherkin without rewriting step wording: `Given`, `When`, `Then`, `And`, and `But` lines get two spaces, table rows get four spaces, blank lines collapse, and docstring bodies are preserved.
 - Live validation chips show the scenario count (`0 scenarios`, `1 scenario`, ...) and `Given`, `When`, `Then`. The helper says `One Scenario or Scenario Outline with at least one Given, When and Then step.` When valid, it shows `Looks good — one Scenario with Given, When and Then.`
 - Validation errors include `Gherkin is required.`, `Start with one Scenario: line, e.g. Scenario: Guest can pay with saved card.`, `Keep exactly one Scenario: or Scenario Outline: line.`, and `Add at least one Given step to describe the starting context.` (with matching When/Then messages).
-- **Save** is disabled until the title and Gherkin are non-empty. A duplicate scenario returns `A behavior item already exists for this Gherkin scenario.` with the conflicting item.
+- **Save** is disabled until the title and Gherkin are non-empty. A duplicate scenario returns `A behavior item already exists for this Gherkin scenario.`
 
 ![Templates menu open in the New behavior dialog showing Scenario, Scenario Outline + Examples, and Add @checkout tag](/img/product/testream-bdd-new-behavior-templates.png)
 

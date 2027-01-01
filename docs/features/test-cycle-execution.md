@@ -27,7 +27,7 @@ The **Cycle behaviors (N)** section lists every behavior in the cycle. For each 
 - The result is saved with the item's current `resultId` as `expectedResultId`; if the item had no result yet, the expected result is `null`.
 - If a person or another agent recorded a result after you opened the page, the save fails with `The cycle item's result changed since it was read.` Reload the cycle and record again against the new result.
 - Recording a new result appends a new attempt; it does not overwrite earlier results. The latest result drives progress, counts, and [release readiness](./release-visibility), and earlier notes and evidence stay visible on the cycle item.
-- Completed and archived cycles reject new results (`Completed cycles cannot accept new manual results.` / `Archived cycles cannot be modified.`).
+- Completed and archived cycles reject new results, notes, evidence uploads, and adding behaviors. Completed cycles still allow metadata/state updates and item removal; archived cycles reject those too. Restoring an archived cycle means updating only `state` to `active`.
 
 ### What each item shows
 
@@ -64,9 +64,8 @@ Notes can be edited inline (**Edit note** → **Save** / **Cancel**) and deleted
 
 ### Upload evidence
 
-1. Select **Attach files** or use the drop zone labeled **Drop files to attach or browse**.
-2. Choose one file per upload.
-3. Wait for the upload to finish and confirm it appears with its file name and size.
+1. Select **Attach files** and choose one file.
+2. Wait for the upload to finish and confirm it appears with its file name and size.
 
 Evidence appears as image thumbnails for images, or file icons with file name and `<Kind> · <N> KB` for other artifacts. Delete it with the item's delete icon, which opens a **Delete evidence** confirmation (`Permanent deletion`).
 
@@ -120,7 +119,7 @@ Generate a report, poll or refresh its status, then view it:
 
 Reports are generated asynchronously. The **View report** action opens the PDF from Jira. AI clients can request a report with `request-evidence-report` and poll it with `get-evidence-report`; MCP returns status and timestamps only, never a signed report URL. Generating a report does not confirm any result.
 
-Plan limits: PDF reports are unavailable on the Free plan (`Upgrade to Generate` / `Not available on your plan`) and have a per-project in-flight report queue on paid plans. A report becomes **Stale** when behaviors, results, evidence, notes, behavior titles, Gherkin, or status change after generation.
+Plan limits: PDF reports are unavailable on the Free plan (`Upgrade to Generate` / `Not available on your plan`) and have a per-project in-flight report queue on paid plans. A report becomes **Stale** when cycle metadata (name, description, state, environment, linked release), issue links, result confirmation/review fields, assigned display name, sort order, behaviors, results, evidence, notes, behavior titles, Gherkin, or status change after generation.
 
 ## Related Pages
 

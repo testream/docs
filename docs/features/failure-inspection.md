@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Failure Inspection
-description: Review error messages, stack traces, screenshots, traces, videos, and other artifacts for a failed automated test inside Jira.
+description: Review error messages, stack traces, screenshots, traces, videos, logs, and other artifacts for a failed automated test inside the Jira run details page.
 keywords:
   - failure inspection jira
   - debug failed test jira
@@ -13,9 +13,11 @@ keywords:
 
 Debug test failures with the diagnostic information captured for each failed test: error messages, stack traces, and visual artifacts. Failure inspection lives in the **Failed tests** card of the run detail page (**Testream → Runs → run**).
 
-![Failed test details view showing the error message, stack trace, and debugging artifacts](/img/product/testream-failure-inspection.png)
+![Failed test row showing the error message and source location before expanding details](/img/product/testream-failure-inspection.png)
 
 ## Error Messages
+
+The collapsed failed-test row shows the error message preview and lets you open **View failure** for full detail.
 
 Clear, formatted error output explaining why the test failed.
 

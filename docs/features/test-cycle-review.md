@@ -64,7 +64,7 @@ Requirements and behavior:
 
 Agent-authored results, notes, and evidence show both the client label and the acting Jira user:
 
-- Format in the UI: `<clientLabel> as <display name>`, for example `Claude Code as Jane Doe` or `OpenCode via Testream MCP as Jane Doe`.
+- Format in the UI: `Executed by <client label as display name>` with **Awaiting approval** before confirmation (for example `Claude Code via Testream MCP as Jane Doe`), and `Approved by <display name> · <date>` after confirmation. Specs show provenance as `Jane Doe · Claude Code via Testream MCP`; assessments show `Assessed by Claude Code via Testream MCP`.
 - The client label is composed as `<client name> via Testream MCP`; the fallback is `AI agent via Testream MCP`.
 - The acting user comes from the Forge context and the Jira `/myself` display name.
 - If the display name is missing, the label falls back to the client label only.
@@ -80,13 +80,12 @@ Unreviewed agent evidence can come from three paths:
 3. Linked automation evidence created or linked through MCP, such as `link-run-evidence-to-spec`.
 
 All three are surfaced with the client label and acting Jira user.
-On the release detail board, **Awaiting review** lists affected issue-scoped behaviors with attribution such as `Recorded by OpenCode via Testream MCP as Jane Doe`, and states: `Unreviewed agent evidence still counts toward readiness; the release verdict is unchanged.`
+On the release detail board, **Awaiting review** lists cycle review items from linked cycles and affected issue-scoped behaviors, with attribution such as `Recorded by OpenCode via Testream MCP as Jane Doe`, and states: `Unreviewed agent evidence still counts toward readiness; the release verdict is unchanged.` Cycle-only unreviewed results are listed on the Jira board from linked cycles; `get-release-readiness` reports cycle-only results only as a count under `cycleOnlyResults.agentUnreviewed`.
 
-`get-release-readiness` returns `summary.agentUnreviewed`, `cycleOnlyResults.agentUnreviewed`, per-behavior review fields under `issueDetails`, and a bounded `unreviewedAgentResults` list (up to 20 issue-scoped items with `issueKey`, `behaviorTitle`, `manualStatus`, `clientLabel`, `executedBy`, `cycleName`, `total`, and `truncated`).
+`get-release-readiness` returns `summary.agentUnreviewed`, `cycleOnlyResults.agentUnreviewed`, per-behavior review fields under `issueDetails`, and a bounded `unreviewedAgentResults` list (up to 20 issue-scoped items with `issueKey`, `behaviorTitle`, `manualStatus`, `clientLabel`, `executedBy`, `cycleName`, optional issue-link provenance fields, `total`, and `truncated`).
 
 Confirming a manual result clears the manual review flag.
-Issue links and automation links are reviewed through their existing Jira review flows; confirming a manual result does not confirm them.
-Skipped results are still not evidence, regardless of review state.
+Issue links and automation links stay unreviewed; there is no confirm action for them in Jira or MCP. Confirming a manual result does not confirm them. Skipped results are still not evidence by themselves, regardless of review state.
 
 ## MCP Tools Used in the Review Loop
 

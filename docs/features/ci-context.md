@@ -1,7 +1,12 @@
 ---
 sidebar_position: 3
-title: CI Context and PR Comparisons
-description: Attach CI context to Testream runs and compare pull-request test changes with the correct trunk baseline.
+title: CI Context and Pull-Request Comparisons
+description: Attach CI branch, commit, build, and repository context to Testream runs and compare pull-request test changes with the right trunk baseline or fallback.
+keywords:
+  - ci context jira test results
+  - pull request test comparison
+  - merge base test reporting
+  - ci test metadata jira
 ---
 
 # CI Context and Pull-Request Comparisons
@@ -42,3 +47,9 @@ TESTREAM_MERGE_BASE_SHA="$BASE_SHA" npx @testream/cli \
 For custom CI systems, set `TESTREAM_BASE_BRANCH` when the target branch already exists in the checkout.
 
 → [View test-suite changes](./test-suite-changes)
+
+## Next Steps
+
+- [Test Suite Changes](./test-suite-changes) to compare pull-request runs with the right baseline.
+- [Test Run Details](./test-run-details) to inspect branch, commit, and build context on a run.
+- [Reporter guides](../getting-started/installation#reporters) to configure CI context detection.

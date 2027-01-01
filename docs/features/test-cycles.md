@@ -31,7 +31,7 @@ BDD Library and Test Cycles together let a team manage releases from expected be
 A few rules make the release view trustworthy:
 
 - Only the **latest result per behavior** drives progress and release readiness.
-- **Skipped is not evidence.** A behavior whose latest manual result is skipped is treated as having no evidence yet.
+- **Skipped is not evidence.** A behavior whose latest manual result is skipped counts as having no evidence only when it also has no linked automation evidence. Failed or blocked results in a linked cycle still count.
 - **Passed results count toward release evidence coverage only for behaviors mapped to a release issue.**
 - **Failed or blocked results in a cycle linked to the release always count** toward the release verdict, even when that behavior is not mapped to a release issue.
 - **Archiving a cycle** keeps evidence for behaviors mapped to release issues and stops failed or blocked results on unmapped behaviors from holding the release.
@@ -75,9 +75,9 @@ The dialog creates the cycle in **Draft** state and opens its workspace. In the 
 | **Completed** | Execution is finished and the cycle is read-only for execution changes |
 | **Archived** | The cycle is closed and no longer active |
 
-Draft and Active cycles can still be edited and executed. Completed and archived cycles cannot be modified through execution changes, notes, or evidence uploads. Evidence review and confirmation in the **Review** tab stay available for completed and archived cycles.
+Draft and Active cycles can still be edited and executed. Completed and archived cycles reject new results, notes, and evidence uploads; completed cycles still allow metadata/state updates and item removal, while archived cycles reject those too. Evidence review and confirmation in the **Review** tab stay available for completed and archived cycles.
 
-Use **Cycle actions → Edit cycle** to change the name, release, environment, description, or state (Draft, Active, Completed). **Archive cycle** / **Unarchive cycle** is a separate action. Restoring an archived cycle with MCP is done by updating only `state` to `active`.
+Use **Cycle actions → Edit cycle** to change the name, release, environment, description, or state (Draft, Active, Completed). **Archive cycle** / **Unarchive cycle** is a separate action. MCP `update-test-cycle` can also set `state` to `draft`, `active`, `completed`, or `archived`; restoring an archived cycle means updating only `state` to `active`.
 
 ## Find and Filter Cycles
 
@@ -127,7 +127,7 @@ When a Jira site administrator turns on **Manual testing writes** in **Settings 
 - `create-test-cycle`, `update-test-cycle`, `add-test-cycle-items`, `delete-test-cycle-item` to author the cycle and its items.
 - `record-test-cycle-result`, `add-test-cycle-note`, `delete-test-cycle-note` to record results and notes.
 - `request-evidence-upload` to upload proof from the tester's machine.
-- `request-evidence-report` and `get-evidence-report` to generate and poll a manual evidence report.
+- `request-evidence-report` and `get-evidence-report` to generate and poll a manual evidence report. Reading status with `get-evidence-report` needs only the default-on Read tools group.
 
 See [Tools and Capability Groups](../mcp/tools) and [Workflows and Prompts](../mcp/workflows) for the exact contracts and prompts.
 

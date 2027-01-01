@@ -29,7 +29,7 @@ If you are still comparing the broader workflow first, see [Jira test reporting]
 1. Log in to Jira as an admin.
 2. Open **Apps → Explore new apps**.
 3. Search for **Testream – Test Management for Jira with MCP & Rovo** (if the listing still shows the previous name, search for **Testream**).
-4. Open the app listing and select **Get app**.
+4. Open the app listing and select **Get it now**.
 5. Follow the Jira installation prompts until the app is installed.
 
 :::info Admin Permissions Required
@@ -51,6 +51,8 @@ If you want Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP AI cl
 You can use an external AI client connected to Testream MCP to guide setup instead of reading every reporter page yourself.
 
 ![Testream Settings, AI agents (MCP) tab showing the five capability groups and the Connect an AI client card](/img/product/testream-mcp-connect-card.png)
+
+*Example shown with all MCP write groups enabled; write groups are off by default unless a Jira site administrator turns them on.*
 
 1. Install Testream for Jira and connect an AI client as described in [Connect an AI Client](../mcp/connect-ai-client).
 2. Ask the client to call `get-setup-guide` for your framework and CI provider. Paste this prompt:
@@ -77,6 +79,23 @@ The full walkthrough, prompts, and troubleshooting are in [MCP-Assisted Setup](.
 ## Reporters
 
 Pick the reporter that matches the test output your team already produces. Each reporter page includes the install command, minimal configuration, CI notes, and a sample project link.
+
+### Reporter prerequisites
+
+| Reporter / tool | Node.js | Test framework or tool |
+| --- | --- | --- |
+| Playwright | 18+ | `@playwright/test` 1.40+ |
+| Jest | 18+ | Jest 27+ (`@jest/reporters`, `@jest/test-result`, `jest-environment-node`) |
+| Vitest | 18+ | Vitest 3+ |
+| Mocha | 18+ | Mocha 8+ |
+| Jasmine | 20.19+ | Jasmine 5+ and `@types/jasmine` 5+ |
+| Cypress | 20+ | Cypress project |
+| WebdriverIO | 20+ | `@wdio/reporter` 8+ |
+| JUnit XML | 20+ | A tool that produces JUnit XML (Maven, Gradle, or another JUnit XML producer) |
+| Pytest | 20+ | Python and `pytest` (the wrapper runs `python`/`python3`, or `py` on Windows) |
+| .NET | 20+ | .NET SDK |
+| Go | 20+ | Go toolchain |
+| CLI | 20+ | A tool that produces CTRF JSON |
 
 :::tip Rovo-enabled Jira workspace?
 If your Jira workspace has Rovo enabled, use the **Testream Setup Agent** to finish setup with guided reporter recommendations, CI snippets, and first-run checks. In the Testream project page open **Settings → Projects & API keys → Get started with Rovo**, or follow the [AI-assisted setup guide](./ai-assisted-setup).

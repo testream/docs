@@ -59,13 +59,15 @@ From a run detail page:
 If the run is already linked, the action is **Manage link** and the button is **Update**.
 
 After saving, the run appears under that release on the Releases page and in the release's **Linked runs** section.
-You can also link a run from an AI client with the MCP tool `link-run-to-release`.
+You can also link a run from an AI client with the MCP tool `link-run-to-release`. That tool links the run for listing/filtering and the release's linked runs; behavior-level release readiness still uses linked spec/behavior evidence.
+
+To unlink a run, open **Manage link** and select **Remove**, then **Confirm remove**. Unlinking does not remove the release from an existing release issue's Fix versions; update that issue in Jira if needed.
 
 ## Link and create issue
 
 When a run is not already linked, the **Link Test Run to Release** modal can create a release issue in the same step.
 
-![Link test run to release modal with the release picker and issue creation option](/img/jira/Releases-Create-Issue-Screenshot.png)
+![Link Test Run to Release modal showing the release picker and issue creation option](/img/product/testream-release-link.png)
 
 1. Select a **Release**.
 2. Set **Also create a Jira issue for this release** to **Yes**.
@@ -77,13 +79,13 @@ If the issue creation step fails after linking, use **Retry Issue Creation**.
 
 ## Filter runs by release
 
-On the **Runs** page, open a release from the Releases page or use the release filter to scope the run list to one release.
-A release chip appears in the Runs filter bar and can be cleared with its `×` control.
-The run filters are Search runs, Test project, Status, Test type, Branch, and the release chip.
+The Runs page has no release picker. Open a release from the Releases page (for example **View all linked runs →**) or use a deep link with the `?release=<versionId>` query parameter to scope the run list to one release.
+A release chip appears in the Runs filter bar when a release scope is active and can be cleared with its `×` control.
+The other run filters are Search run, branch, commit, or build; Test project; Status; Test type; and Branch.
 
 ## Linked cycles from releases
 
-If your team uses [Test Cycles](./test-cycles), any cycle linked to a release appears on the release detail board under **Linked cycles**, with its pass rate and an **Open cycle** action.
+If your team uses [Test Cycles](./test-cycles), any cycle linked to a release appears on the release detail board under **Linked cycles**, with its pass rate and an **Open cycle** action. Linked-cycle rows show the cycle name, state, execution summary, pass rate, and review count; they do not show a separate last-updated timestamp.
 This lets you move from release readiness into the exact manual execution batch that still needs attention.
 
 ## Next Steps

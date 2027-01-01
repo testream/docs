@@ -15,6 +15,8 @@ Connect a remote HTTP AI client to Testream for Jira so it can call Testream too
 
 ![Connect an AI client section in Testream Settings showing the server URL, readiness badges, and the first setup steps](/img/product/testream-mcp-connect-section.png)
 
+*Example shown with all MCP write groups enabled; write groups are off by default unless a Jira site administrator turns them on.*
+
 ## Before You Start
 
 You need:
@@ -177,11 +179,12 @@ The manual execution playbook is also available as a portable skill:
 | `capability_off` | A Jira admin switched off that tool group in Settings. Turn the group on to use those tools. |
 | `not_configured` | No Testream project is connected to that Jira project. Connect one in Testream first. |
 | `project_required` | More than one Testream project is connected; pass `testreamProject` or select the project in Testream. |
-| `credential_invalid` | The stored API key for this project is invalid. In Jira open **Settings → Projects & API keys**, remove the invalid key, then add a valid key with **Add API key**. |
+| `credential_invalid` | The stored API key for this project is invalid. In Jira open **Settings → Projects & API keys**, remove the invalid key, select **Regenerate key** for the project in the Testream web app at [testream.app/projects](https://testream.app/projects) and copy the new key, then add it with **Add API key**. Adding or removing keys requires Jira project admin permission. |
 | `evidence_too_large` | The file is larger than the plan allows. Check `maxSizeBytes`, resize or crop the file, and retry. |
+| `evidence_limit` | The result already has the maximum number of evidence files allowed by the plan. Remove or replace evidence, or use a plan that allows more files per result. |
 | `plan_limit` | The request is beyond the project's Testream plan (for example a longer trend or history lookback). The response names the allowed limit. |
 | `result_conflict` | Another person or agent recorded a result after you read the cycle item. Re-read with `get-test-cycle` and retry with the current `resultId` as `expectedResultId`. |
-| `cycle_closed` | The Test Cycle is completed or archived and cannot be changed. |
+| `cycle_closed` | The Test Cycle cannot accept this change. Completed cycles reject results, notes, evidence uploads, and adding items; archived cycles reject all changes except restoring state to `active`. |
 
 ## What This Setup Does Not Do
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Issue Creation
-description: Create Jira issues directly from failed tests with pre-filled failure, environment, and run context from Testream.
+description: Create Jira issues directly from failed tests with pre-filled failure details, environment, run context, and custom fields from Testream in your project.
 keywords:
   - create jira issue from failed test
   - failed test issue creation jira

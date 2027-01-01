@@ -11,7 +11,7 @@ keywords:
 
 # AI-Assisted Setup with Rovo
 
-Use the **Testream Setup Agent** in Jira to choose a reporter, shape CI guidance, and verify that Testream receives your first test run. For the product overview and boundaries, see the dedicated [Rovo Setup Agent](../features/rovo-setup-agent) page.
+Use the **Testream Setup Agent** in Jira to choose a reporter, shape CI guidance, and verify that Testream receives your first test run. For the product overview and boundaries, see the dedicated [Testream Setup Agent](../features/testream-setup-agent) page.
 
 This page is for teams that want guided setup inside Jira with Rovo. If you want an external AI client to guide setup through Testream MCP (`get-setup-guide`, `verify-setup`), use [MCP-Assisted Setup](./mcp-assisted-setup). If you already know your framework and just want to prove the first run, use the [Quick Start](./quick-start).
 
@@ -76,26 +76,26 @@ Verify and follow the recommendation to update your reporter config or CI workfl
 If you have not created a Testream project yet:
 
 1. Open [testream.app/projects](https://testream.app/projects).
-2. Create a new project or select an existing one.
-3. Copy the one-time API key.
+2. Create a new project and copy the one-time API key. The full key is shown only once when the project is created.
+3. To use an existing project, select **Regenerate key** on its card or table row on the Projects page and copy the new one-time key from the dialog. The previous key stops working immediately.
 4. Add it locally for a proof run, or store it in CI as `TESTREAM_API_KEY`.
 
-Then return to the Jira Testream project page and open **Settings → Projects & API keys**. Select **Add API key**, paste the key, select **Validate API Key**, and then select **Add Key**.
+Then have a Jira project administrator return to the Jira Testream project page and open **Settings → Projects & API keys**. Select **Add API key**, paste the key, select **Validate API Key**, and then select **Add Key**.
 
 ![Add API key dialog in Testream Settings with the key field, Validate API Key, and Add Key actions](/img/product/testream-add-api-key.png)
 
 ## 5. Run Tests Once
 
-Run your tests locally or from CI. The reporter should upload results when `TESTREAM_API_KEY` is available.
+Run your tests through the path from the recommendation. Plugin reporters use your normal test command; wrapper reporters (.NET, pytest, Go, JUnit, and CLI) run through the Testream wrapper command. The reporter should upload results when `TESTREAM_API_KEY` is available.
 
 After the run finishes, tell Rovo that the tests have run. The setup agent can check whether Testream received a run for the Jira project and return the next step:
 
 - If a run was received, open **Overview** or **Runs** and review the results.
 - If no run was received, check the reporter command, CI secret name, project key, and workflow logs.
 
-![Testream Runs page confirming that Testream received and displayed the first automated run](/img/product/testream-test-runs.png)
+![Testream Runs page with imported automated test runs](/img/product/testream-test-runs.png)
 
-## What Rovo Setup Agent Does Not Do
+## What the Testream Setup Agent Does Not Do
 
 - It does not store generated CI snippets as a Testream object.
 - It does not ask you to paste raw API keys into source files.

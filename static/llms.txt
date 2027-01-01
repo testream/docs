@@ -2,9 +2,9 @@
 > Practical guides for publishing automated runs, mapping BDD behavior, running focused Test Cycles, reviewing release evidence in Jira, and connecting external AI clients with Testream MCP.
 
 ## Product context
+- [Introduction](https://docs.testream.app/intro): Overview of automated CI evidence, BDD Specs and Library, Test Cycles, Release Visibility, and Testream MCP in Jira.
 - [Atlassian Marketplace listing](https://marketplace.atlassian.com/apps/3048460704): Testream – Test Management for Jira with MCP & Rovo.
 - [Testream website](https://testream.app/): Product positioning, capabilities, and installation entry point.
-- [Testream MCP & AI Agents](https://docs.testream.app/mcp/overview): Connect external AI clients to Testream tools with Jira permissions and admin-controlled capability groups.
 - Testream keeps reviewers in control: Rovo can accelerate setup and BDD evidence review, but generated guidance and coverage assessments must be checked against the repository and captured evidence.
 
 ## Getting started
@@ -12,8 +12,9 @@
 - [Installation](https://docs.testream.app/getting-started/installation): Choose the correct reporter path, or set up with an AI client over MCP.
 - [AI-Assisted Setup with Rovo](https://docs.testream.app/getting-started/ai-assisted-setup): Use the Testream Setup Agent in Jira to choose a reporter, shape CI guidance, and verify first ingestion.
 - [MCP-Assisted Setup](https://docs.testream.app/getting-started/mcp-assisted-setup): Use an external AI client with Testream MCP setup tools (`get-setup-guide`, `verify-setup`, `get-manual-execution-guide`) to set up workflows and verify the first run.
-- [Rovo Setup Agent](https://docs.testream.app/features/rovo-setup-agent): Use guided setup to choose a reporter, shape CI guidance, and verify first ingestion.
+- [Testream Setup Agent](https://docs.testream.app/features/testream-setup-agent): Use guided setup to choose a reporter, shape CI guidance, and verify first ingestion.
 - [Jira Integration](https://docs.testream.app/jira-integration/overview): Understand where Testream evidence appears in Jira.
+- [Use Testream in Jira](https://docs.testream.app/jira-integration/usage): Follow the in-product workflow for runs, failures, BDD, releases, reports, and MCP.
 
 ## Jira workflows
 - [BDD Specs](https://docs.testream.app/features/bdd-gherkin-specs): Draft or refine issue-level Gherkin and assess it against automated evidence.
@@ -25,10 +26,15 @@
 - [Overview](https://docs.testream.app/features/overview): Review goal views, release readiness, review queue, latest run, manual cycles, flaky tests, behavior coverage, and quality trend.
 - [Insights](https://docs.testream.app/features/insights): Review pass rate, result mix, suite size, average test duration, and top flaky tests for a project and time range.
 - [Failure Inspection](https://docs.testream.app/features/failure-inspection): Inspect errors, stack traces, screenshots, videos, traces, logs, and metadata.
+- [Issue Creation](https://docs.testream.app/features/issue-creation): Create Jira issues from failed tests with failure, environment, and run context attached.
 - [Test Suite Changes](https://docs.testream.app/features/test-suite-changes): Compare added, removed, and unchanged tests between runs.
 - [Release Management](https://docs.testream.app/features/release-management): Link runs to Jira releases and review release-scoped linked runs.
 - [Release Visibility](https://docs.testream.app/features/release-visibility): Review linked cycles, issue coverage gaps, evidence mix, and what still needs validation before the release review.
-- [Test Run Details](https://docs.testream.app/features/test-run-details): Inspect run metadata, release links, and linked cycles.
+- [Test Run Details](https://docs.testream.app/features/test-run-details): Inspect run metadata, release links, linked cycles, failures, and reports.
+- [Test Run Summaries in Jira Issues](https://docs.testream.app/features/test-run-summaries-in-jira-issues): See linked run status, branch, commit, and suite changes on Jira issues.
+- [Artifact Storage](https://docs.testream.app/features/artifact-storage): Keep test artifacts private with Testream-managed storage or a customer-owned bucket.
+- [PDF Reports](https://docs.testream.app/features/pdf-reports): Generate downloadable PDF summaries of test runs.
+- [CI Context and PR Comparisons](https://docs.testream.app/features/ci-context): Attach CI context to runs and compare pull-request changes with the right trunk baseline.
 
 ## MCP & AI Agents
 - [Testream MCP Overview](https://docs.testream.app/mcp/overview): Connect external AI clients to Testream for Jira with Jira permissions applied.
@@ -43,10 +49,10 @@
 - [Cypress Reporter](https://docs.testream.app/reporters/cypress): Configure Cypress reporting for end-to-end and component-test runs.
 - [.NET Reporter](https://docs.testream.app/reporters/dotnet): Configure xUnit, NUnit, MSTest, and TRX-based reporting.
 - [Jest Reporter](https://docs.testream.app/reporters/jest): Configure Jest reporting for unit and integration test runs.
-- [JUnit Reporter](https://docs.testream.app/reporters/junit): Upload JUnit XML results from Java CI/CD pipelines.
+- [JUnit Reporter](https://docs.testream.app/reporters/junit): Convert and upload JUnit XML results from JUnit producers.
 - [WebdriverIO Reporter](https://docs.testream.app/reporters/webdriverio): Configure WebdriverIO reporting and launcher-service uploads.
 - [Mocha Reporter](https://docs.testream.app/reporters/mocha): Configure Mocha reporter options and CI/CD uploads.
-- [Pytest Reporter](https://docs.testream.app/reporters/pytest): Configure Pytest reporting and JUnit-ingestion workflows.
+- [Pytest Reporter](https://docs.testream.app/reporters/pytest): Configure Pytest reporting and upload workflows.
 - [Vitest Reporter](https://docs.testream.app/reporters/vitest): Configure Vitest reporting and CI/CD uploads.
 - [Go Reporter](https://docs.testream.app/reporters/go): Run Go tests, generate CTRF results, and upload source locations plus CI context.
 - [Jasmine Reporter](https://docs.testream.app/reporters/jasmine): Configure Jasmine 5 reporting, source locations, CTRF output, and CI metadata.

@@ -22,9 +22,10 @@ These steps work for every supported framework. Use the reporter guide for your 
 | Your situation | Recommended path |
 | --- | --- |
 | You know your framework | Choose its [reporter guide](./installation#reporters). |
-| You have CTRF or JUnit output already | Use the [CLI Reporter](../reporters/cli). |
+| You have CTRF JSON output already | Use the [CLI Reporter](../reporters/cli). |
+| You have JUnit XML output | Use the [JUnit Reporter](../reporters/junit). |
 | You want an AI client to guide setup | Use the [MCP-powered setup](#set-up-with-an-ai-client-mcp) below or the full [MCP-Assisted Setup](./mcp-assisted-setup) page. |
-| You are unsure about the reporter or CI configuration | Use the [Rovo Setup Agent](./ai-assisted-setup). |
+| You are unsure about the reporter or CI configuration | Use the [Testream Setup Agent](./ai-assisted-setup). |
 
 ## Before You Start
 
@@ -33,12 +34,13 @@ You need:
 - [Testream for Jira installed](./installation) in your Jira workspace.
 - A codebase with automated tests.
 - Permission to create a Testream project or access an existing project API key.
+- A Jira project administrator to add or remove API keys in the Testream project page **Settings → Projects & API keys**.
 
 ## 1. Create a Testream Project and Connect Its API Key
 
 1. Sign up at [testream.app](https://testream.app) and open [testream.app/projects](https://testream.app/projects).
-2. Create a project or open an existing one.
-3. Copy the API key. Keep this key secret; it is shown once, and you can generate a new key later if needed.
+2. Create a project and copy the one-time API key. The full key is shown only once when a project is created.
+3. To use an existing project, select **Regenerate key** on its card or table row on the [Projects page](https://testream.app/projects) and copy the new one-time key from the dialog. The previous key stops working immediately.
 4. In Jira, open your project, select **Testream** in the project navigation, then open **Settings → Projects & API keys**.
 5. Select **Add API key**, paste the key, select **Validate API Key**, then select **Add Key**.
 
@@ -48,19 +50,19 @@ For more detail on the Settings tabs, see [Connect an AI Client](../mcp/connect-
 
 ## 2. Choose Your Reporter
 
-Open the [reporter table](./installation#reporters), choose the guide for your stack, and add the minimal configuration. If your tool already produces CTRF or another report format, use the [CLI Reporter](../reporters/cli).
+Open the [reporter table](./installation#reporters), choose the guide for your stack, and add the minimal configuration. If your tool already produces CTRF JSON, use the [CLI Reporter](../reporters/cli); if it produces JUnit XML, use the [JUnit Reporter](../reporters/junit). Other formats need a reporter or converter that emits CTRF.
 
 ## 3. Set `TESTREAM_API_KEY`
 
 Set your Testream API key locally for the first proof, or store it in your CI secret manager.
 
-**Locally** - add to a `.env` file in your project root, but do not commit it:
+**Locally** - export it in the shell that runs the tests. A `.env` file alone is not loaded by most reporters (Playwright, Jest, Cypress, Mocha, Jasmine, and WebdriverIO do not load it automatically). Use `export TESTREAM_API_KEY=...`, run with `node --env-file=.env ...`, or load dotenv in your reporter config. Do not commit the key:
 
-```
-TESTREAM_API_KEY=your_api_key_here
+```bash
+export TESTREAM_API_KEY=your_api_key_here
 ```
 
-**In CI (GitHub Actions)** - add `TESTREAM_API_KEY` as a repository secret (**Settings → Secrets → Actions → New repository secret**), then reference it in your workflow:
+**In CI (GitHub Actions)** - add `TESTREAM_API_KEY` as a repository secret (**Settings → Secrets and variables → Actions → New repository secret**), then reference it in your workflow:
 
 ```yaml
 env:
@@ -69,9 +71,9 @@ env:
 
 ## 4. Run Your Tests
 
-Run the same test command your team already uses. The reporter uploads results to Testream when `TESTREAM_API_KEY` is present.
+Run your tests through the path described in your reporter guide. Plugin reporters (Playwright, Cypress, Jest, Jasmine, Vitest, WebdriverIO, and Mocha) use your normal test command once configured. Wrapper reporters (.NET, pytest, Go, JUnit, and CLI) run the tests or report conversion through the Testream command instead of running plain `dotnet test`, `pytest`, `go test`, or manual conversion separately.
 
-Examples:
+Examples for plugin reporters:
 
 ```bash
 npx playwright test
@@ -81,15 +83,17 @@ npx playwright test
 npm test
 ```
 
+Example for a wrapper reporter:
+
 ```bash
-dotnet test
+npx @testream/dotnet-reporter -k $TESTREAM_API_KEY
 ```
 
 ## 5. Confirm the Run in Jira
 
 Open your Jira project where Testream is installed, select **Testream**, and open **Runs** in the top navigation.
 
-![Testream Runs page showing imported automated runs with status, pass rate, and run metadata](/img/product/testream-test-runs.png)
+![Testream Runs page showing imported automated runs with project, branch, status, test counts, and timestamps](/img/product/testream-test-runs.png)
 
 A successful first proof should show:
 
@@ -106,6 +110,8 @@ If no run appears, check that `TESTREAM_API_KEY` is available to the test proces
 If you use Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP MCP client, you can ask the client to shape the setup for you.
 
 ![Testream Settings, AI agents (MCP) tab showing the five capability groups and the Connect an AI client card](/img/product/testream-mcp-connect-card.png)
+
+*Example shown with all MCP write groups enabled; write groups are off by default unless a Jira site administrator turns them on.*
 
 1. Connect the client as described in [Connect an AI Client](../mcp/connect-ai-client).
 
@@ -131,7 +137,7 @@ See [MCP-Assisted Setup](./mcp-assisted-setup) for the full walkthrough, prompts
 
 ### Let Rovo guide setup
 
-If you want help choosing the right reporter or shaping your CI workflow, open **Testream → Settings → Projects & API keys → Get started with Rovo** in Jira. The **Testream Setup Agent** can recommend a reporter, sample project, CI snippet, and first-run checklist.
+If you want help choosing the right reporter or shaping your CI workflow, open your Jira project, select **Testream**, then open **Settings → Projects & API keys → Get started with Rovo**. The **Testream Setup Agent** can recommend a reporter, sample project, CI snippet, and first-run checklist.
 
 → [Use AI-assisted setup](./ai-assisted-setup)
 

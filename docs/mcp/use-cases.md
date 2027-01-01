@@ -65,13 +65,13 @@ Find the latest failed `BACKEND-API` run in my project and summarize the failed 
 
 **Tools used:** `list-runs`, `get-run`, `list-test-results`, `get-test-result`, `get-quality-trends`.
 
-`get-run` returns run counts, a failed-test preview, comparison summary counts, and the Jira run link. `list-test-results` lists results in the run (defaults to failed). `get-test-result` returns the message, stack trace, steps, artifacts metadata, and run details for one result without returning storage links.
+`get-run` returns run counts, a failed-test preview, comparison summary counts and baseline metadata, up to 10 added/removed test previews with truncation flags, and status-change counts/previews. `list-test-results` lists results in the run (defaults to failed). `get-test-result` returns the message, stack trace, steps, artifacts metadata, and run details for one result without returning storage links.
 
 **Where to verify in Jira:** [Test Run Details](../features/test-run-details), [Failure Inspection](../features/failure-inspection), and [Test Suite Changes](../features/test-suite-changes).
 
 See the step-by-step recipe in [Workflows and Prompts](./workflows#triage-a-failed-run).
 
-![Testream run summary in Jira for a FORGE-APP example run](/img/product/testream-mcp-run-summary.png)
+![Run detail for the failed PYTEST-LOCAL example run showing results, failed tests, and suite changes](/img/product/testream-run-details-overview.png)
 
 ## Inspect one test result and its history
 
@@ -103,7 +103,7 @@ Find the latest failed `BACKEND-API` run, create a Jira bug from the first faile
 
 **Tools used:** `list-runs`, `get-run`, `list-test-results`, `create-bug-from-failure`, `link-test-result-to-issue`, `link-run-to-release`, `request-run-report` / `get-run-report`.
 
-`create-bug-from-failure` creates one Jira issue from a failed test result and links the result to it. It defaults to the `Bug` issue type and accepts a non-subtask `issueType`, plus custom `summary` and `description`. Calling it again for the same result returns the existing linked issue instead of creating a duplicate. `link-test-result-to-issue` links a result to an existing Jira issue, and `link-run-to-release` links the run to a Jira release (fix version). Link calls report a conflict instead of overwriting a different existing link unless you pass `replace: true`. `request-run-report` queues the PDF report and `get-run-report` returns its status; the report itself is opened and downloaded in Jira.
+`create-bug-from-failure` creates one Jira issue from a failed test result and links the result to it. It defaults to the `Bug` issue type and accepts a non-subtask `issueType`, plus custom `summary` and `description`. Calling it again for the same result returns the existing linked issue instead of creating a duplicate. `link-test-result-to-issue` links a result to an existing Jira issue, and `link-run-to-release` links the run to a Jira release (fix version) for run listing/filtering and the release's linked runs; behavior-level release readiness still uses linked spec/behavior evidence. Link calls report a conflict instead of overwriting a different existing link unless you pass `replace: true`. `request-run-report` queues the PDF report and `get-run-report` returns its status; the report itself is opened and downloaded in Jira.
 
 **Note:** **Run writes** is off by default and must be enabled by a Jira site administrator. The connected user also needs **Edit issues** or **Administer projects** permission in the Jira project. Creating the Jira issue with `create-bug-from-failure` additionally requires Jira's **Create issues** permission. Created Jira issues include the failure details, a link to the run, and a `Created by <client> via Testream MCP` line.
 
@@ -145,9 +145,9 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#record-a-manu
 Create a draft Test Cycle named `Checkout regression` linked to release `<release>`, then add the behaviors for checkout and payment. Show me the item IDs afterwards.
 ```
 
-**Tools used:** `list-behaviors`, `save-behavior-folder`, `create-test-cycle`, `add-test-cycle-items`, `update-test-cycle`, `delete-test-cycle-item`, `get-test-cycle`.
+**Tools used:** `list-releases`, `list-behaviors`, `create-test-cycle`, `add-test-cycle-items`, `update-test-cycle`, `delete-test-cycle-item`, `get-test-cycle`.
 
-`create-test-cycle` creates a draft with 0–50 behaviors. `add-test-cycle-items` adds 1–50 behaviors. `update-test-cycle` updates the name, description, environment, release, or state (restoring an archived cycle means updating only `state` to `active`). `delete-test-cycle-item` removes one behavior from the cycle without deleting the library behavior. There is no MCP tool to delete a whole cycle.
+`create-test-cycle` creates a draft with 0–50 behaviors. `add-test-cycle-items` adds 1–50 behaviors. `update-test-cycle` updates the name, description, environment, release, or state (`draft`, `active`, `completed`, or `archived`); restoring an archived cycle means updating only `state` to `active`. `delete-test-cycle-item` removes one behavior from the cycle without deleting the library behavior; completed cycles still allow removal, while archived cycles reject changes. There is no MCP tool to delete a whole cycle.
 
 ## Execute a manual cycle item with an AI agent
 
@@ -165,7 +165,7 @@ Use the Testream manual execution guide. In cycle `<cycle name>`, execute the it
 
 The agent checks for a browser tool, reads the item and full Gherkin, executes the behavior, records the result (which is stored unreviewed), requests an upload token for each file, uploads it from your machine with `curl`, adds a note, and stops for your review. A browser tool is optional and only needed for this workflow; see [Browser Tool Setup](./browser-tool-setup).
 
-**How review works:** In Jira, the cycle item shows **Agent-executed · Unreviewed** with the client label and the acting Jira user, for example `Claude Code as Jane Doe`. You review the proof in the **Review** tab and select **Confirm evidence**. Unreviewed agent evidence still counts toward readiness and is flagged; if evidence changes after confirmation, the result returns to **Unreviewed**.
+**How review works:** In Jira, the cycle item shows **Executed by** `<client label as Jira display name>` with **Awaiting approval** until confirmed (for example `Claude Code via Testream MCP as Jane Doe`), then shows **Approved by** `<display name>`. You review the proof in the **Review** tab and select **Confirm evidence**. Unreviewed agent evidence still counts toward readiness and is flagged; if evidence changes after confirmation, the result returns to **Unreviewed**.
 
 **Where to verify in Jira:** [Test Cycles](../features/test-cycles).
 
@@ -241,7 +241,7 @@ Show the quality trends for the last 14 days, including the flakiest tests and l
 
 **Tools used:** `get-quality-trends`, `list-runs`, `get-run`.
 
-`get-quality-trends` returns pass-rate trends, duration trends, suite size, and the flakiest tests, with plan-limit handling for longer ranges. `get-run` returns comparison summary counts and baseline metadata. Detailed added or removed test names are in Jira's [Test Suite Changes](../features/test-suite-changes) view.
+`get-quality-trends` returns pass-rate trends, duration trends, suite size, and the flakiest tests, with plan-limit handling for longer ranges. `get-run` returns comparison summary counts, baseline metadata, up to 10 added/removed test previews, and status-change counts/previews; the complete lists are in Jira's [Test Suite Changes](../features/test-suite-changes) view.
 
 **Where to verify in Jira:** [Insights](../features/insights) and [Test Suite Changes](../features/test-suite-changes).
 

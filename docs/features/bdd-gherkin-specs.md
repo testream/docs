@@ -77,17 +77,17 @@ Use **Improve with Rovo** when the current scenario is too broad, unclear, or no
 
 Select **Assess with Rovo** or **Re-assess with Rovo**. Testream sends Rovo bounded evidence for the Jira issue so it can compare the saved Gherkin with matching automated test results. Continue to the [BDD Coverage Agent review workflow](./bdd-coverage-agent) for the evidence, confidence, provenance, and reviewer controls behind the assessment.
 
-When **Issue writes** is enabled in **Settings → AI agents (MCP)**, an external AI client can also draft or update a draft spec, validate it, and start or submit a coverage assessment through Testream MCP (`save-issue-spec`, `update-issue-spec`, `validate-gherkin`, `start-coverage-assessment`, `submit-coverage-assessment`). Both paths keep the spec in draft and the assessment as not reviewed until a person acts in Jira.
+When **Issue writes** is enabled in **Settings → AI agents (MCP)**, an external AI client can also draft or update a draft spec, start or submit a coverage assessment, and link run evidence (`save-issue-spec`, `update-issue-spec`, `start-coverage-assessment`, `submit-coverage-assessment`, `link-run-evidence-to-spec`); `validate-gherkin` is a read tool available with the default-on Read tools group. MCP-written specs are always stored as drafts and assessments as not reviewed until a person acts in Jira. Rovo's save/update actions accept a caller-supplied `draft` or `ready` status, while the Rovo panel defaults to draft.
 
 ### 6. Review the assessment
 
 Rovo returns a coverage decision, confidence score, rationale, and best matching evidence. The result can be:
 
-- **Confirmed** - candidate tests align with the scenario and the source mapping supports the expected behavior.
-- **Likely** - evidence is relevant, but the match is inferred or not strong enough to confirm.
-- **Not covered** - no meaningful automated evidence is available yet.
-- **Insufficient evidence** - one or more required clauses lack clear supporting evidence.
-- **Conflicting evidence** - the available evidence supports and contradicts required clauses.
+- **Confirmed** (`confirmed`) - candidate tests align with the scenario and the source mapping supports the expected behavior.
+- **Likely** (`likely`) - evidence is relevant, but the match is inferred or not strong enough to confirm.
+- **Not covered** (`not covered`) - no meaningful automated evidence is available yet.
+- **Insufficient evidence** (`insufficient_evidence`) - one or more required clauses lack clear supporting evidence.
+- **Conflicting evidence** (`conflicting_evidence`) - the available evidence supports and contradicts required clauses.
 
 ### 7. Link evidence manually when needed
 
@@ -95,7 +95,7 @@ If a relevant run was not linked automatically, use **Link test evidence**. In t
 
 ### 8. Approve or reject the assessment
 
-After reviewing the assessment, use **Approve assessment** when the team accepts the coverage decision or **Reject assessment** when the scenario needs more work or the evidence is not convincing. A person makes this decision in Jira; it is never an MCP tool.
+After reviewing the assessment, use **Approve assessment** when the team accepts the coverage decision or **Reject assessment** when the scenario needs more work or the evidence is not convincing. A person makes this decision in Jira; it is never an MCP tool. Approve/Reject are hidden while an assessment is **Stale** (for example after the spec or linked runs change); edit and reassess first.
 
 ## What Rovo Reviews
 

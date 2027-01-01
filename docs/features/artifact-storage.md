@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: Artifact Storage
-description: Keep automated test artifacts private in Testream with managed storage or your own bucket while still making them accessible from Jira.
+description: Keep automated test artifacts private in Testream with managed storage or your own S3-compatible bucket while keeping them accessible from Jira and CI reports.
 keywords:
   - private test artifact storage jira
   - testream artifact storage
@@ -18,7 +18,7 @@ Testream supports two private storage modes:
 - **Testream-managed storage** - the simplest option, with private storage handled by Testream.
 - **Customer-owned bucket storage** - connect your own bucket when your team needs to control where artifacts live.
 
-![Artifact Storage page showing Testream-managed storage and customer-owned bucket options](/img/product/testream-artifact-storage-overview.png)
+![Artifact Storage page showing the Bucket connections management view](/img/product/testream-artifact-storage-overview.png)
 
 ## Storage Options
 
@@ -39,7 +39,7 @@ Use this option when your team wants the simplest path from test runs to private
 
 From Jira, open the **Testream** project page, then open **Settings → Projects & API keys** and select **Manage storage ↗** in the **Private artifact storage** section. This opens Artifact Storage in the Testream web app at `testream.app/storage`.
 
-From the **Projects** page in the Testream web app, you can also use the **Manage** button in the **Storage** column to open a project’s storage settings.
+From the **Projects** page in the Testream web app, use the **Manage** button in the **Storage** column to open a project’s storage settings. On that page you can see the current mode, available connections, and the actions for testing, editing a base prefix, or disabling customer-owned storage.
 
 This is the quickest way to review the active storage mode, attach a bucket connection, or switch a project back to managed storage.
 
@@ -65,7 +65,6 @@ On a project’s storage page, you can:
 - edit the base prefix
 - disable customer-owned storage for the project
 
-![Project storage attachment screen for linking a bucket connection to a Testream project](/img/product/testream-artifact-storage-attach.png)
 
 ## What Happens When a Connection Is Deleted
 

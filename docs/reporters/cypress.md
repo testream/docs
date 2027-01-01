@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: 'Cypress Reporter'
-description: 'Send Cypress test results, screenshots, videos, and end-to-end artifacts into Jira with the Testream Cypress Reporter.'
+description: Send Cypress test results, screenshots, videos, and end-to-end artifacts from CI/CD into Jira with the Testream Cypress Reporter and detailed run metadata.
 keywords:
   - cypress jira reporter
   - cypress test reporting jira
@@ -18,6 +18,10 @@ If you are deciding between Cypress-specific setup and the broader upload workfl
 
 For CI context and pull-request comparison setup, see [CI context and pull-request comparisons](../features/ci-context).
 
+## Requirements
+
+Requires Node.js 20+ and a Cypress project.
+
 ## Installation
 
 ```bash
@@ -28,17 +32,37 @@ npm install --save-dev @testream/cypress-reporter
 
 ### Option 1: CLI (Recommended)
 
-The easiest way to get started is using the CLI:
+The CLI runs `cypress run`, reads `ctrf/ctrf-report.json`, and uploads it. It does not configure Cypress for you: `cypress.config.ts` must first register a reporter that writes CTRF. To avoid uploading twice, register `TestreamReporter` with `uploadEnabled: false` (no API key needed) and let the CLI upload:
+
+```typescript title="cypress.config.ts"
+import { defineConfig } from "cypress";
+import { TestreamReporter } from "@testream/cypress-reporter";
+
+export default defineConfig({
+  e2e: {
+    setupNodeEvents(on, config) {
+      new TestreamReporter({
+        on,
+        uploadEnabled: false,
+      });
+    },
+  },
+});
+```
+
+Then run:
 
 ```bash
 npx @testream/cypress-reporter -k $TESTREAM_API_KEY
 ```
 
-This single command will:
+This command will:
 
 1. Run your Cypress tests
-2. Prepare uploadable results automatically
+2. Read the generated `ctrf/ctrf-report.json`
 3. Upload results to Testream (project key inferred from API key)
+
+If you already use programmatic `TestreamReporter` with `uploadEnabled: true`, run `npx cypress run` instead; the reporter uploads automatically and running the wrapper CLI afterward would attempt a second upload.
 
 ### Option 2: Programmatic Configuration
 
@@ -67,13 +91,15 @@ Then run your tests normally:
 cypress run
 ```
 
+The reporter reads `process.env.TESTREAM_API_KEY`. Load variables from a `.env` file with `node --env-file=.env`, dotenv, or your framework's env support; a `.env` file is not loaded automatically by every runner.
+
 ## CLI Options
 
 | Option                     | Type      | Default     | Description                                         |
 | -------------------------- | --------- | ----------- | --------------------------------------------------- |
 | `-k, --api-key`            | `string`  | -           | **Required** API key (unless `--no-upload` is used) |
 | `--project <path>`         | `string`  | current dir | Path to Cypress project                             |
-| `--results-path <path>`    | `string`  | -           | Use existing CTRF file(s) instead of running tests  |
+| `--results-path <path>`    | `string`  | -           | Use one existing CTRF file instead of running tests |
 | `--branch <name>`          | `string`  | auto (CI)   | Git branch name                                     |
 | `--commit-sha <sha>`       | `string`  | auto (CI)   | Git commit SHA                                      |
 | `--repository-url <url>`   | `string`  | auto (CI)   | Git repository URL                                  |
@@ -83,7 +109,7 @@ cypress run
 | `--test-environment <env>` | `string`  | -           | Test environment (e.g., `ci`, `staging`)            |
 | `--app-name <name>`        | `string`  | -           | Application name                                    |
 | `--app-version <ver>`      | `string`  | -           | Application version                                 |
-| `--test-type <type>`       | `string`  | -           | Test type (e.g., `e2e`, `integration`)              |
+| `--test-type <type>`       | `string`  | `e2e`       | Test type (e.g., `e2e`, `integration`)              |
 | `--no-upload`              | `boolean` | `false`     | Skip uploading (validate + summarize only)          |
 | `--fail-on-error`          | `boolean` | `false`     | Exit with non-zero code if upload fails             |
 | `-- <args>`                | -         | -           | Additional arguments passed to `cypress run`        |
@@ -102,14 +128,13 @@ When using programmatic configuration, these options are available:
 | `outputFile`        | `string`       | `ctrf-report.json` | CTRF report filename                      |
 | `screenshot`        | `boolean`      | `true`             | Include screenshots in report             |
 | `minimal`           | `boolean`      | `false`            | Generate minimal report                   |
-| `annotations`       | `boolean`      | `false`            | Include Cypress annotations               |
 | `testType`          | `string`       | `e2e`              | Test type (e.g., `e2e`, `integration`)    |
 | `appName`           | `string`       | -                  | Application name                          |
 | `appVersion`        | `string`       | -                  | Application version                       |
 | `branchName`        | `string`       | auto               | Git branch name                           |
 | `commitSha`         | `string`       | auto               | Git commit SHA                            |
 | `repositoryUrl`     | `string`       | auto               | Git repository URL                        |
-| `repositoryName`    | `string`       | auto               | Git repository name                       |
+| `repositoryName`    | `string`       | -                  | Git repository name (optional; not auto-detected) |
 | `buildName`         | `string`       | -                  | Build name                                |
 | `buildNumber`       | `string`       | auto               | Build number                              |
 | `buildUrl`          | `string`       | auto               | Build URL                                 |
@@ -137,7 +162,7 @@ npx @testream/cypress-reporter -k $TESTREAM_API_KEY -- --spec "cypress/e2e/**/*.
 
 ### Use existing CTRF results
 
-If you've already run your tests and have CTRF reports:
+If you've already run your tests and have one CTRF report file:
 
 ```bash
 npx @testream/cypress-reporter -k $TESTREAM_API_KEY --results-path ctrf/ctrf-report.json
@@ -201,6 +226,8 @@ export default defineConfig({
 ```
 
 ## GitHub Actions Example
+
+The workflow uses the CLI wrapper, so configure the Testream Cypress plugin with `uploadEnabled: false` in `cypress.config.ts` first. Cypress test failures exit non-zero through the wrapper so CI does not report a failed suite as passing.
 
 ```yaml title=".github/workflows/cypress-tests.yml"
 name: Cypress Tests

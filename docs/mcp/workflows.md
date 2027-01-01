@@ -11,7 +11,7 @@ keywords:
 
 # Workflows and Prompts
 
-These recipes show how to ask an AI client to use Testream MCP for common team tasks. Examples use the real Testream sample projects `FORGE-APP` and `BACKEND-API`. Replace `<PROJECT_KEY>`, `<KEY>`, `<cycle name>`, and `<release name>` with your own values.
+These recipes show how to ask an AI client to use Testream MCP for common team tasks. Examples use the real Testream sample projects `FORGE-APP` and `BACKEND-API`. Replace `<PROJECT_KEY>`, `<KEY>`, `<cycle name>`, and `<release name>` with your own values. All MCP write tools also require `jiraProjectKey`; the steps below name the main tool-specific inputs.
 
 AI clients choose which tools to call. Always verify the answer against the linked surface in Jira.
 
@@ -20,7 +20,7 @@ AI clients choose which tools to call. Always verify the answer against the link
 **Prompt**
 
 ```text
-Use `get-setup-guide` for Playwright with GitHub Actions. Show me the install command, the CI secret name, the workflow example, the checklist, and the API key creation steps. I will run the tests after that, then you can call `verify-setup` for the `FORGE-APP` project.
+Use `get-setup-guide` for Playwright with GitHub Actions. Show me the install command, the CI secret name, the workflow example, the checklist, and the API key creation steps. I will run the tests after that, then you can call `verify-setup` for project `<PROJECT_KEY>` and the `FORGE-APP` Testream project.
 ```
 
 **What the client does**
@@ -49,11 +49,11 @@ Find the latest failed BACKEND-API run in project `<PROJECT_KEY>` and summarize 
 4. Calls `list-test-results` for more failing test details and `get-test-result` for diagnostics (message, stack trace, steps, artifacts metadata).
 5. Optionally calls `get-test-history` for the selected result to check earlier runs and flakiness.
 
-`get-run` returns counts, a failed-test preview, and comparison summary counts with baseline metadata. It does not return added/removed test names or a new-failure classification. Open [Test Suite Changes](../features/test-suite-changes) in Jira for individual test names.
+`get-run` returns counts, a failed-test preview, and comparison summary counts with baseline metadata, up to 10 added/removed test previews with truncation flags, and status-change counts/previews. The full changed-test lists are in [Test Suite Changes](../features/test-suite-changes).
 
 **Verify in Jira:** [Test Run Details](../features/test-run-details), [Failure Inspection](../features/failure-inspection), and [Test Suite Changes](../features/test-suite-changes).
 
-![Run detail for the failed BACKEND-API run showing results summary and suite changes](/img/product/testream-mcp-failed-run.png)
+![Run detail for the failed PYTEST-LOCAL example run showing results, failed tests, and suite changes](/img/product/testream-run-details-overview.png)
 
 ## Create a bug, link the run to a release, and request a report
 
@@ -133,7 +133,7 @@ Create a draft Test Cycle named `Checkout regression` linked to release `<releas
 3. Calls `add-test-cycle-items` to add more behaviors later (1–50), `update-test-cycle` for metadata or state changes, `delete-test-cycle-item` to remove one item, and `get-test-cycle` to read item IDs.
 
 - There is no MCP tool to delete a whole Test Cycle.
-- A completed or archived cycle rejects writes (`cycle_closed`). Restore an archived cycle by updating only `state` to `active`.
+- Completed cycles reject results, notes, evidence uploads, and adding behaviors (`cycle_closed`), but metadata/state updates and item removal still work; archived cycles reject all changes except restoring only `state` to `active`.
 
 ## Execute a manual cycle item with an AI agent and proof
 
@@ -165,7 +165,7 @@ curl -sS -X POST "<uploadUrl>" \
 5. Calls `add-test-cycle-note` with a fresh `requestId` UUID.
 6. Stops and tells the tester that confirmation is needed in the Jira cycle workspace.
 
-**Review in Jira:** open the cycle in Jira, open the **Review** tab, check the proof, and select **Confirm evidence**. In Jira the item shows **Agent-executed · Unreviewed** with `<client> as <Jira display name>`. Unreviewed agent evidence counts toward readiness and is flagged. If evidence changes later, the result returns to **Unreviewed**.
+**Review in Jira:** open the cycle in Jira, open the **Review** tab, check the proof, and select **Confirm evidence**. In Jira the item shows **Executed by** `<client label as Jira display name>` and **Awaiting approval** until confirmed (for example `Claude Code via Testream MCP as Jane Doe`). Unreviewed agent evidence counts toward readiness and is flagged. If evidence changes later, the result returns to **Unreviewed**.
 
 ## Request a manual evidence report
 
@@ -250,7 +250,7 @@ Review issue `<KEY>` and write a draft Gherkin spec covering its acceptance crit
 1. Calls `get-jira-issue` to read the issue summary and description, including acceptance criteria when they are written there.
 2. Calls `get-issue-quality` to read the issue's existing specs and context.
 3. Calls `validate-gherkin` to validate the draft and get ranked step suggestions.
-4. Calls `save-issue-spec` for a new draft, or `update-issue-spec` to change an existing spec (default `fork_for_issue`, or `mode: update_shared`). Specs are always saved as `draft`.
+4. Calls `save-issue-spec` for a new draft, or `update-issue-spec` to change an existing spec (default `fork_for_issue`, or `mode: update_shared`, which updates the shared spec on all linked issues and resets it to draft). Specs are always saved as `draft`.
 5. Optionally calls `attach-behaviors-to-issue` (1–50 behaviors, flagged unreviewed) and `link-run-evidence-to-spec` (run linked as unreviewed evidence).
 6. Calls `start-coverage-assessment` to start an assessment from the saved Gherkin and frozen evidence candidates, then `submit-coverage-assessment` with the structured clause analysis.
 
@@ -258,7 +258,7 @@ Review issue `<KEY>` and write a draft Gherkin spec covering its acceptance crit
 - `delete-issue-spec` can delete an unedited MCP draft spec that the same caller created and last edited.
 - If `start-coverage-assessment` returns `no_evidence`, the issue has no linked runs to assess yet.
 - `get-jira-issue` reads only Jira summary and description as the connected user; it does not read custom fields or edit Jira issues.
-- MCP-written specs and assessments show the client label plus the acting Jira user, such as `Claude Code via Testream MCP as Jane Doe`.
+- MCP-written specs save provenance such as `Jane Doe · Claude Code via Testream MCP`, and assessments show `Assessed by Claude Code via Testream MCP`.
 
 **Verify in Jira:** [BDD Specs](../features/bdd-gherkin-specs) and [BDD Coverage Agent](../features/bdd-coverage-agent).
 
@@ -283,7 +283,7 @@ In project `<PROJECT_KEY>`, create a BDD Library folder named `Checkout` and add
 3. Calls `save-behavior` with `title`, `gherkin`, `folderId`, and `status: "ready"` (default is `draft`).
 4. Optionally calls `list-behaviors` to verify the saved behavior.
 
-- `save-behavior` creates a new behavior when `behaviorId` is omitted and fully replaces one when `behaviorId` is passed. One Scenario with Given/When/Then is required; `status` is `draft` (default) or `ready`; `gherkin` is capped at 30,000 characters.
+- `save-behavior` creates a new behavior when `behaviorId` is omitted and fully replaces one when `behaviorId` is passed. One Scenario or Scenario Outline with Given/When/Then is required; `status` is `draft` (default) or `ready`; `gherkin` is capped at 30,000 characters.
 - `delete-behavior-folder` deletes only an empty folder. `delete-behavior` deletes only an unreferenced behavior (`referenced` otherwise). There is no archive state.
 - Saving a behavior does not approve coverage for linked issues.
 
