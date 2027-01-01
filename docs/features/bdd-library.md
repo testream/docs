@@ -43,12 +43,15 @@ You can:
 
 From **BDD Library → Behaviors**:
 
-1. Select **New Behavior**
-2. Enter a short behavior title
-3. Choose a folder or leave it unfiled
-4. Set the authored status to **Draft** or **Ready**
-5. Add the Gherkin body
-6. Save the behavior
+1. Select **New Behavior** (use **New Folder** to create a folder first if needed).
+2. Enter a short behavior title.
+3. Choose a folder or leave it unfiled.
+4. Set the authored status to **Draft** or **Ready**.
+5. Write the Gherkin body in the editor. The hybrid editor has **Write** and **Preview** tabs, **Templates** (Scenario, Scenario Outline + Examples, Add @checkout tag), a **Format** action, and a **+ Add a step** composer. You can pick a **Step from this library** or write a new step and choose its **Keyword** (Given, When, Then, And, But).
+6. The editor validates as you type and shows chips such as `N scenario(s)`, `Given`, `When`, `Then`, with errors like `Gherkin is required.` and `Add at least one Given step to describe the starting context.`
+7. Select **Save**.
+
+The modal subtitle is `Gherkin stays the source of truth — the composer only adds lines.`
 
 BDD Library expects one focused scenario per behavior. In practice, that means:
 
@@ -79,11 +82,15 @@ Keep the status focused on authoring quality, not execution outcome.
 
 The Behaviors tab lets you:
 
-- Search behavior titles and Gherkin text
+- Search behavior titles and Gherkin text (`Search behavior titles and Gherkin`)
 - Filter by folder
 - Page through large libraries
 - Review issue link count
 - Review last updated time
+- Select rows and use **Create cycle from selection** to start a Test Cycle from the chosen behaviors
+- Edit or delete behaviors from the row actions
+
+The **Test cycles** tab has **New cycle**, **Search cycles**, **Release**, and **State** filters, and lists cycles with **Cycle**, **Release**, **State**, **Progress**, **Updated**, and **Actions** columns.
 
 Status badges also help you understand whether a behavior already has supporting evidence:
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Quick Start
-description: Publish your first automated test run into Jira in about five minutes with your existing framework, a Testream reporter path, and a Testream API key.
+description: Publish your first automated test run into Jira in about five minutes with your existing framework, a Testream reporter path, or AI-assisted MCP setup.
 keywords:
   - quick start jira test reporting
   - first automated test run jira
@@ -15,7 +15,7 @@ Publish your first automated test run into Jira in about five minutes. By the en
 
 If you are still evaluating the product path rather than the exact setup flow, start with [Jira test reporting](https://testream.app/jira-test-reporting) or [CI/CD test results in Jira](https://testream.app/ci-test-results-jira).
 
-These steps work for every supported framework. Use the reporter guide for your stack when you need framework-specific configuration, or use the [Rovo Setup Agent](../features/rovo-setup-agent) when you want guided setup in Jira.
+These steps work for every supported framework. Use the reporter guide for your stack when you need framework-specific configuration, or let an AI client guide you with `get-setup-guide` as described below.
 
 ## Choose your starting point
 
@@ -23,7 +23,8 @@ These steps work for every supported framework. Use the reporter guide for your 
 | --- | --- |
 | You know your framework | Choose its [reporter guide](./installation#reporters). |
 | You have CTRF or JUnit output already | Use the [CLI Reporter](../reporters/cli). |
-| You are unsure about the reporter or CI configuration | Use the [Rovo Setup Agent](../features/rovo-setup-agent). |
+| You want an AI client to guide setup | Use the [MCP-powered setup](#set-up-with-an-ai-client-mcp) below. |
+| You are unsure about the reporter or CI configuration | Use the [Rovo Setup Agent](./ai-assisted-setup). |
 
 ## Before You Start
 
@@ -33,15 +34,17 @@ You need:
 - A codebase with automated tests.
 - Permission to create a Testream project or access an existing project API key.
 
-## 1. Create or Select a Testream Project
+## 1. Create a Testream Project and Connect Its API Key
 
-1. Sign up at [testream.app](https://testream.app)
-2. Open **Dashboard → [Projects](https://testream.app/projects)**
-   ![Testream projects page showing available projects and where to create or open a project for API key access](/img/product/testream-dashboard-overview.png)
-3. Create a project or open an existing one.
-4. Copy the API key.
+1. Sign up at [testream.app](https://testream.app) and open [testream.app/projects](https://testream.app/projects).
+2. Create a project or open an existing one.
+3. Copy the API key. Keep this key secret; it is shown once, and you can generate a new key later if needed.
+4. In Jira, open your project, select **Testream** in the project navigation, then open **Settings → Projects & API keys**.
+5. Select **Add API key**, paste the key, select **Validate API Key**, then select **Add Key**.
 
-Keep this key secret. It is shown once, and you can generate a new key later if needed.
+![Testream Settings showing the Projects and API keys tab](/img/product/testream-projects-api-keys.png)
+
+For more detail on the Settings tabs, see [Connect an AI Client](../mcp/connect-ai-client).
 
 ## 2. Choose Your Reporter
 
@@ -84,9 +87,9 @@ dotnet test
 
 ## 5. Confirm the Run in Jira
 
-Open your Jira project where Testream is installed and check **Test Runs**.
+Open your Jira project where Testream is installed, select **Testream**, and open **Runs** in the top navigation.
 
-![Jira Test Runs view showing imported automated runs with status, pass rate, and run metadata](/img/product/testream-test-runs.png)
+![Testream Runs page showing imported automated runs with status, pass rate, and run metadata](/img/product/testream-test-runs.png)
 
 A successful first proof should show:
 
@@ -96,13 +99,24 @@ A successful first proof should show:
 - Branch, commit, or CI context when provided
 - Artifacts such as screenshots, traces, videos, or logs when your reporter uploads them
 
-If no run appears, check that `TESTREAM_API_KEY` is available to the test process and that the reporter is configured for your framework.
+If no run appears, check that `TESTREAM_API_KEY` is available to the test process, that the key is connected in **Settings → Projects & API keys**, and that the reporter is configured for your framework.
+
+## Set up with an AI client (MCP)
+
+If you use Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP MCP client, you can ask the client to shape the setup for you:
+
+1. Connect the client as described in [Connect an AI Client](../mcp/connect-ai-client).
+2. Ask: "Use `get-setup-guide` for my framework and CI provider, then give me the install command, CI snippet, checklist, and API key steps."
+3. Apply the recommendation, run the tests, and ask: "Call `verify-setup` for my Testream project and tell me whether a run arrived."
+4. `verify-setup` returns `status: "ready"` with `latestRunAt` when the run is there, or `status: "waiting_for_first_run"` when it is not.
+
+The MCP setup tools return guidance and verification status only. They never create a Jira project or API key, and they never read or change CI secrets. Review the guidance against your repository before applying it.
 
 ## Optional Paths
 
 ### Let Rovo guide setup
 
-If you want help choosing the right reporter or shaping your CI workflow, open **Testream → Settings → Get Started with Rovo** in Jira. The **Testream Setup Agent** can recommend a reporter, sample project, CI snippet, and first-run checklist.
+If you want help choosing the right reporter or shaping your CI workflow, open **Testream → Settings → Projects & API keys → Get started with Rovo** in Jira. The **Testream Setup Agent** can recommend a reporter, sample project, CI snippet, and first-run checklist.
 
 → [Use AI-assisted setup](./ai-assisted-setup)
 

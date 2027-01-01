@@ -69,6 +69,10 @@
 .ctaButton { color: var(--testream-home-final-bg); background: var(--testream-home-cta-bg); box-shadow: none; }
 .ctaButton:hover { color: var(--testream-home-final-bg); background: var(--testream-home-cta-hover); }
 
+.mcpPanel { max-width: 900px; margin: 0 auto; padding: 1.5rem; background: var(--ifm-background-surface-color); border: 1px solid var(--testream-border); border-radius: 0.9rem; text-align: center; }
+.mcpCode { margin: 0 0 1rem; padding: 0.9rem 1rem; overflow-x: auto; background: var(--testream-surface-muted); border: 1px solid var(--testream-border); border-radius: 0.55rem; text-align: left; }
+.mcpCode code { white-space: pre; }
+
 @media (max-width: 900px) {
   .proofGrid, .reporterGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

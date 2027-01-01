@@ -11,73 +11,89 @@ keywords:
 
 # Release Management
 
-Link test runs to Jira releases, then review the run history, linked cycles, and coverage context for each version.
+Link test runs to Jira releases, then review the readiness, linked cycles, linked runs, and coverage gaps for each version.
 
 Looking for the broader product overview first? Read [Jira release test management](https://testream.app/jira-release-test-management).
 
-![Releases page showing the Jira release filter, linked runs, and release-level quality context](/img/product/testream-release-list.png)
+![Releases page showing the release readiness table across connected test projects](/img/product/testream-release-list.png)
 
-## Release Filter And Linked Runs
+## Releases page
 
-Use the Releases page to select a Jira version and review the runs linked to that release.
+Open **Testream → Releases** in your Jira project. The subtitle is `Readiness for every Jira version. Each release spans all connected test projects.`
 
-The page combines:
+Use the **Show** filter to switch between **All**, **Unreleased**, and **Released**. The table lists every Jira release with:
 
-- A Jira release filter
-- Linked test runs for the selected version
-- BDD-aware release visibility when that version is selected
+- **Release** — the version name and status (`Released`, `Unreleased`, release date, `archived` when archived).
+- **Verdict** — `Ready`, `Needs attention`, `Blocked`, or `Insufficient evidence` (with loading, not connected, and unavailable states).
+- **Evidence coverage** — `N%` and `N of M behaviors`.
+- **Issue gaps** — issues without evidence and how many release issues have evidence.
+- **Cycles** — active cycles and linked cycles.
+- **Agent review** — `N to review` or `0`.
+- **Open release →** to open the release detail board.
 
-## Linking Test Runs to Releases
+Releases span all connected test projects.
+Each release row links to the release detail board described above.
 
-From any test run detail page:
+## Release detail board
 
-1. Open the **Release** section.
-2. Click **Manage link**.
-3. Use the **Link Test Run to Release** modal.
-4. Select a Jira release version.
-5. Save the change.
+Opening a release shows the release name and verdict, with the breadcrumb `Releases / <release name>` and an **Open in Jira ↗** action.
+The board contains:
 
-After saving, the run appears under that release filter on the Releases page.
-
-This gives the release review a traceable link back to the run and its Jira version.
-
-## Link And Create Issue
-
-When a run is not already linked, you can also create a Jira issue in the same release-linking flow.
-
-![Link test run to release modal with issue creation option](/img/jira/Releases-Create-Issue-Screenshot.png)
-
-From the **Link Test Run to Release** modal:
-
-1. Select a **Release version**.
-2. Set **Also create a Jira issue for this release** to **Yes**.
-3. Choose an **Issue type**.
-4. Click **Link & Create Issue**.
-
-This creates the Jira issue and links the test run to the selected release in a single step.
-
-## Filter By Release
-
-Use the release filter bar on the Releases page to switch between Jira versions and review only the runs linked to the selected release.
-
-This makes it easier to compare release-specific quality without leaving the page.
-
-## BDD Release Visibility
-
-When a release is selected, Testream can also show a BDD-aware release board with:
-
-- Linked test cycles
-- Behavior evidence coverage
-- Issue coverage gaps
-- Release-readiness callouts such as **Needs mapping**, **Needs evidence**, or **Ready**
-
-Use this when automated runs alone are not enough to explain whether a release is fully covered.
+- **Readiness** — verdict (`Ready`, `Needs attention`, `Blocked`, `Insufficient evidence`), the readiness message, **Evidence mix** (`Automated`, `Manual pass`, `Manual fail`, `Blocked`, `No evidence`), mapped behavior count, and `N of M mapped behaviors have evidence`.
+- **Issue coverage** — `X of Y issues have evidence`, with buckets for **Issues with evidence**, **Mapped, no evidence**, and **Unmapped issues**.
+- **Linked cycles** — cycles linked to the release, with pass rate and review counts.
+- **Awaiting review** — unreviewed agent evidence; it still counts toward readiness and the release verdict is unchanged.
+- **Linked runs** — runs linked to the release, with project, branch, status, test count, and started time.
 
 See the dedicated guide: [Release Visibility](./release-visibility).
 
-## Linked Cycles From Releases
+## Linking test runs to releases
 
-If your team uses [Test Cycles](./test-cycles), any cycle linked to the selected Jira release can appear directly in the release workflow. This makes it easier to move from release health into the exact manual execution batch that still needs attention.
+From a run detail page:
+
+1.
+Open the **Release and report** section and find **Evidence actions**.
+2.
+In **Linked release**, select **Link release**.
+3.
+In the **Link Test Run to Release** modal, choose the **Release**.
+4.
+Optionally set **Also create a Jira issue for this release** to **Yes** and choose the **Issue type**.
+5.
+Select **Link** (or **Link & Create Issue** when also creating an issue).
+If the run is already linked, the action is **Manage link** and the button is **Update**.
+
+After saving, the run appears under that release on the Releases page and in the release's **Linked runs** section.
+You can also link a run from an AI client with the MCP tool `link-run-to-release`.
+
+## Link and create issue
+
+When a run is not already linked, the **Link Test Run to Release** modal can create a release issue in the same step.
+
+![Link test run to release modal with the release picker and issue creation option](/img/jira/Releases-Create-Issue-Screenshot.png)
+
+1.
+Select a **Release**.
+2.
+Set **Also create a Jira issue for this release** to **Yes**.
+3.
+Choose an **Issue type**.
+4.
+Select **Link & Create Issue**.
+
+The modal shows `Linked Release:` and `Existing Release Issue:` context when those already exist.
+If the issue creation step fails after linking, use **Retry Issue Creation**.
+
+## Filter runs by release
+
+On the **Runs** page, open a release from the Releases page or use the release filter to scope the run list to one release.
+A release chip appears in the Runs filter bar and can be cleared with its `×` control.
+The run filters are Search runs, Test project, Status, Test type, Branch, and the release chip.
+
+## Linked cycles from releases
+
+If your team uses [Test Cycles](./test-cycles), any cycle linked to a release appears on the release detail board under **Linked cycles**, with its pass rate and an **Open cycle** action.
+This lets you move from release readiness into the exact manual execution batch that still needs attention.
 
 ## Next Steps
 

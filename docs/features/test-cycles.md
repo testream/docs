@@ -19,161 +19,169 @@ Test cycles are not a separate test-case authoring system. They are execution ba
 
 ## What Test Cycles Are For
 
-Use test cycles when your team wants to:
+Use Test Cycles when your team wants to:
 
-- Group behaviors for a release or milestone
-- Execute manual checks without rewriting acceptance criteria
-- Capture pass, fail, blocked, or skipped outcomes per behavior
-- Add notes and evidence to each executed result
-- Track progress across a shared execution batch
+- Group behaviors for a release or milestone.
+- Execute manual checks without rewriting acceptance criteria.
+- Capture passed, failed, blocked, or skipped outcomes per behavior.
+- Add notes and evidence to each executed result.
+- Let an AI client execute an item, record an unreviewed result, and upload proof for a person to confirm.
+- Track progress across a shared execution batch.
 
-When a cycle is linked to a release, it becomes part of the broader release workflow for the Jira issues in that version. That is especially useful when those issues already have BDD specs created manually or with Rovo, because those release-scoped specs are part of the cycle context as well instead of forcing a separate manual test inventory.
+When a cycle is linked to a release, it becomes part of the broader release workflow for the Jira issues in that version.
 
 ## Create a Cycle
 
-You can create a cycle in two ways:
+You can create a cycle in two ways.
 
 ### Create from selected behaviors
 
-1. Open **BDD Library → Behaviors**
-2. Select one or more behaviors
-3. Choose **Create cycle from selection**
-4. Name the cycle
-5. Optionally link a Jira release
-6. Optionally set an environment name
-7. Save the cycle
+1. Open **BDD Library → Behaviors**.
+2. Select one or more behaviors.
+3. Choose **Create cycle from selection**.
+4. Fill in the cycle details and save.
 
-This path creates the cycle with those selected behaviors already attached.
+### Create from the Test cycles tab
 
-### Create an empty cycle
+1. Open **BDD Library → Test cycles**.
+2. Select **New cycle**.
+3. In the **New cycle** dialog (`Choose cycle details and the behaviors to run.`), enter:
+   - **Cycle name**
+   - **Release** (optional)
+   - **Environment** (optional)
+   - **Description** (optional)
+   - **Behaviors** — optionally pick behaviors from the library in the same dialog.
+4. Select **Save**.
 
-1. Open **BDD Library → Test cycles**
-2. Select **New empty cycle**
-3. Enter the cycle name
-4. Optionally link a Jira release
-5. Optionally set an environment name
-6. Save the cycle
+Then open the cycle to review its items. You can add more behaviors later with **Add behaviors**.
 
-Then:
-
-1. Open the new cycle
-2. Select **Add behaviors** in cycle detail
-3. Search the library and select the behaviors to add
-
-Empty cycles are useful when you want to define the shell first and then fill it from cycle detail. The add-behaviors flow searches the library directly, so you do not need to depend on a previous selection from the Behaviors tab.
+An AI client can also create or update a cycle with `create-test-cycle`, `update-test-cycle`, `add-test-cycle-items`, and `delete-test-cycle-item` when **Manual testing writes** is enabled. See [Tools and Capability Groups](../mcp/tools).
 
 ## Cycle States
 
-| State         | Meaning                                          |
-| ------------- | ------------------------------------------------ |
-| **Draft**     | The cycle is being prepared                      |
-| **Active**    | The cycle is being executed                      |
-| **Completed** | Execution is finished and the cycle is read-only |
-| **Archived**  | The cycle is closed and no longer active         |
+| State | Meaning |
+| --- | --- |
+| **Draft** | The cycle is being prepared |
+| **Active** | The cycle is being executed |
+| **Completed** | Execution is finished and the cycle is closed for edits |
+| **Archived** | The cycle is closed and no longer active |
 
-Completed and archived cycles are read-only for execution changes, notes, and evidence updates.
-
-In practice:
-
-- **Draft** and **Active** cycles can still be updated
-- **Completed** and **Archived** cycles cannot be modified
-- The edit flow allows changing the cycle state up to **Completed**
-- Archiving is handled as a separate closeout action
+Completed and archived cycles cannot be modified through execution changes, notes, or evidence uploads. Evidence confirmation in the **Review** tab is still possible on completed or archived cycles.
 
 ## Filter and Find Cycles
 
-The Test Cycles list supports:
+The Test cycles tab supports:
 
-- Search by cycle name
-- Filter by linked release
-- Filter by state
-- Pagination for larger cycle lists
+- **Search cycles** by cycle name
+- **Release** filter
+- **State** filter (`All states`, `Draft`, `Active`, `Completed`, `Archived`)
+- Paging for larger cycle lists
 
-Each cycle row shows:
-
-- Cycle name
-- Linked release
-- State
-- Progress percentage
-- Total behavior count
-- Last updated time
+Each cycle row shows **Cycle**, **Release**, **State**, **Progress**, **Updated**, and **Actions** (edit, archive, or unarchive).
 
 ## Execute Cycle Behaviors
 
-Open a cycle to enter the cycle details and execute the behaviors in that batch.
+Open a cycle to enter the cycle workspace. The page title is the cycle name with a state lozenge, the breadcrumb is `BDD Library › Test cycles › <cycle name>`, and the subtitle shows the linked release (or **No linked release**), environment, and last updated time.
 
-![Test cycle detail view showing cycle metrics, linked release context, behavior rows, and result actions](/img/product/testream-test-cycle-details.png)
+![Cycle detail view showing cycle metrics, linked release context, behavior rows, and result actions](/img/product/testream-test-cycle-details.png)
 
-For each behavior in the cycle, you can record one of these manual execution statuses:
+The metrics strip shows:
 
+- **Progress**
 - **Passed**
 - **Failed**
 - **Blocked**
 - **Skipped**
+- **Not run**
+- **Needs review** (with a **Review** action when count > 0)
 
-Each cycle item also carries the same authored and evidence badges that appear in BDD Library:
+The workspace has two tabs: **Execute** and **Review** `<count>`. The URL reflects the mode (`?mode=review`) and selected item (`?item=<cycleItemId>`).
 
-- **Draft** or **Ready** authored status
-- **Automation** badge when automation is linked
-- **Result** badge when a manual result exists
-- **Evidence** badge when manual evidence has been uploaded
+In **Execute**, each cycle behavior shows:
 
-The cycle summary updates as results are recorded, including:
+- **Passed**, **Failed**, **Blocked**, and **Skipped** result buttons
+- **No manual result yet** when the item has no result
+- **Show scenario** / **Hide scenario** for the Gherkin
+- **Open behavior ↗**
+- **Remove from cycle** from the item action menu
+- **Proof & activity (N)**
+- The approval strip: **Awaiting approval** with **Review & confirm →** for an unreviewed agent result, or **Approved by `<name>` · `<date>`** after confirmation
 
-- Progress
-- Passed
-- Failed
-- Blocked
-- Skipped
-- Not run
-
-If a behavior has not been executed yet, the cycle detail shows **No manual result yet**.
+The cycle summary updates as results are recorded. If a behavior has not been executed yet, the cycle detail shows **No manual result yet**.
 
 Recording a new result for an already executed behavior appends a new attempt instead of overwriting the earlier result. The latest result drives progress, counts, and [release readiness](./release-visibility), and the cycle item's earlier notes and evidence stay visible.
 
+### Evidence actions and reports
+
+Each cycle item and the cycle itself have evidence report actions:
+
+- **Result evidence report** (`PDF roll-up of this result and its proof items.`)
+- **Cycle evidence report** (`PDF roll-up of every cycle result, proof item, and note.`)
+- Actions: **Generate evidence report**, **Regenerate evidence report**, **View report**, **Retry**
+- Statuses: **Ready**, **Stale**, **Queued**, **Generating...**, **Failed**, **Retrying...**, **Not available on your plan**, **Queue full — try again later**
+
+Reports open and download in Jira. AI clients request them with `request-evidence-report` and check them with `get-evidence-report`; MCP never returns a signed report URL.
+
+## Agent-Executed Results and Review
+
+An external AI client (Claude Code, OpenCode, Cursor, VS Code, or another MCP client) can execute a manual cycle item in a browser, record the result, and upload evidence. That flow needs the **Manual testing writes** group, which is off by default.
+
+A result recorded through MCP appears as **Agent-executed · Unreviewed** with the client label and the acting Jira user, for example `Claude Code as Jane Doe`. Unreviewed agent evidence still counts in progress and release readiness and is flagged.
+
+In the **Review** tab:
+
+- **Review queue** lists agent-executed results waiting for confirmation.
+- Each card shows the behavior, scenario, proof, and **Confirm evidence**.
+- The caption says: `Confirms this result and the evidence shown. If evidence changes later, the result returns to Unreviewed.`
+- **Next unreviewed →** moves through the queue; **Recently reviewed (N)** shows past confirmations.
+- Confirmation records who confirmed it and when. A person confirms in Jira; there is no MCP confirm tool.
+- Evidence uploaded to or deleted from a confirmed result clears the confirmation and returns the result to **Unreviewed**. Adding, editing, or deleting notes does not clear confirmation.
+
+See [Browser Tool Setup](../mcp/browser-tool-setup) for setting up browse, Playwright MCP, or Chrome DevTools MCP, and [Workflows and Prompts](../mcp/workflows) for a copy-ready agent execution prompt.
+
 ## Add or Remove Behaviors
 
-Cycles stay flexible while they are still editable.
+Cycles stay flexible while they are editable.
 
 From cycle detail you can:
 
-- Add more behaviors from the library
+- Add more behaviors from the library (**Add behaviors**)
 - Remove behaviors that no longer belong in the execution batch
 
-This makes it easy to start with a small set and expand the cycle only when needed.
+This makes it easy to start with a small set and expand the cycle only when needed. Completed and archived cycles cannot be changed; `cycle_closed` is returned by MCP writes in that case.
 
 ## Notes and Evidence
 
-After a behavior has a manual result, you can add supporting execution context:
+After a behavior has a manual result, you can add supporting execution context in **Proof & activity**:
 
-- Notes for what was tested, observed, or deferred
-- Uploaded evidence files
+- Notes for what was tested, observed, or deferred (`Add a note`, placeholder `Add a note or observation...`)
+- Uploaded evidence files (**Attach files** or the drop zone `Drop files to attach or browse`)
 - Image thumbnails for visual proof
-- File links for non-image artifacts
+- File links and metadata for non-image artifacts
+- Delete actions for notes and evidence
 
 ![Test cycle behavior details showing behavior status, notes, and uploaded manual evidence](/img/product/testream-test-cycle-behavior.png)
 
-Use this to keep screenshots, logs, exports, or reviewer comments attached to the specific executed behavior rather than to a general release note.
+Notes and evidence attach to execution results, not to the cycle header. Earlier notes and evidence stay visible on the behavior after you record a new result, and new notes attach to the latest result.
 
-Notes and evidence are attached to execution results, not to the cycle header. Notes and evidence from earlier attempts stay visible on the behavior after you record a new result, and new notes attach to the latest result.
+AI clients can upload evidence with `request-evidence-upload` using a short-lived, single-use token and a local `curl` command. Allowed evidence kinds are `screenshot`, `video`, `network`, `console`, `report`, and `other`.
 
 ## Link Cycles to Releases
 
 Cycles can be linked to Jira releases. When they are linked:
 
-- They appear in release-level readiness workflows
-- They show up in the Releases page and in linked release evidence views
-- Their progress contributes context for release decision-making
-- A failed or blocked result in the cycle sets the release to **Action needed**, whether or not that behavior is mapped to an issue in the release
+- They appear in release-level readiness workflows.
+- They show up in **Releases → Open release** and in linked release evidence views.
+- Their progress contributes context for release decision-making.
+- A failed or blocked result in the cycle sets the release to **Action needed**, whether or not that behavior is mapped to an issue in the release.
 
 Passed results count toward the release's evidence coverage only for behaviors mapped to an issue in that release. A skipped result is not evidence. Archiving a cycle keeps the evidence for behaviors mapped to release issues, and stops failed or blocked results on unmapped behaviors from holding the release. See [Release Visibility](./release-visibility#what-counts-toward-the-state) for the full rules.
-
-Release-linked cycles are useful when your Jira issues for that version already carry BDD specs created manually or with Rovo. Once the cycle is attached to that release, those release-scoped specs are also part of the cycle context, and the cycle provides the manual execution and evidence layer around that same release scope.
 
 ## Best Practices
 
 - Build cycles from reusable behaviors instead of rewriting scenarios.
 - Keep each cycle narrow enough for one release, environment, or execution window.
+- Review and confirm agent-executed evidence in the **Review** tab before using it for a release decision.
 - Move cycles to **Completed** only when manual execution is finished.
 - Archive cycles when they should no longer be actively managed.
 - Attach evidence at the behavior result level so later reviewers can see what actually happened.
@@ -184,6 +192,8 @@ Release-linked cycles are useful when your Jira issues for that version already 
 - [BDD Library](./bdd-library)
 - [Release Visibility](./release-visibility)
 - [Test Run Details](./test-run-details)
+- [Browser Tool Setup](../mcp/browser-tool-setup)
+- [Testream MCP](../mcp/overview)
 
 ## Next Steps
 

@@ -11,9 +11,9 @@ keywords:
 
 # Failure Inspection
 
-Debug test failures efficiently with rich diagnostic information including error messages, stack traces, and visual artifacts.
+Debug test failures with the diagnostic information captured for each failed test: error messages, stack traces, and visual artifacts. Failure inspection lives in the **Failed tests** card of the run detail page (**Testream → Runs → run**).
 
-![Failed test details view showing the error message, stack trace, and debugging artifacts inside Jira](/img/product/testream-failure-inspection.png)
+![Failed test details view showing the error message, stack trace, and debugging artifacts](/img/product/testream-failure-inspection.png)
 
 ## Error Messages
 
@@ -21,24 +21,38 @@ Clear, formatted error output explaining why the test failed.
 
 ## Stack Traces
 
-Expandable stack trace sections showing:
+Expandable stack traces with **Show stack trace** / **Hide stack trace** actions showing:
 
 - File paths with line numbers
 - Function call hierarchy
 - Error propagation
 
+When no stack trace was captured, the row says `No stack trace captured.`
+
 ## Artifacts
 
 Visual debugging aids captured during test execution:
 
-- **Screenshots** - Visual state at failure point
+- **Screenshots** - Visual state at the failure point
 - **Videos** - Recording of test execution
 - **Trace Files** - Detailed execution traces (Playwright trace viewer compatible)
+- Other attached evidence such as logs or network captures
 
-Artifacts appear as thumbnail previews that you can click to view full-size or download.
+Artifacts appear as thumbnails you can click to view full-size or download. The card header shows `Artifacts (N)`.
+
+## Controls on Each Failed Test
+
+- **View failure** / **Hide failure** — expand or collapse the error and diagnostics.
+- **Artifacts (N)** — the captured evidence for that failure.
+- **Stack trace** / **Show stack trace** / **Hide stack trace**.
+- **Create issue** — open the failure-to-issue form with the run context pre-filled.
+- **Expand all** / **Collapse all** in the card header.
+
+The same diagnostics are available to AI clients through `get-test-result` and `get-run` in [Testream MCP](../mcp/overview).
 
 ## Next Steps
 
 - [Issue Creation](./issue-creation) to open a Jira issue with the failure context attached.
 - [Test Run Details](./test-run-details) to review the full run around the failure.
+- [Testream MCP](../mcp/overview) to read failures and diagnostics through an AI client.
 - [Jira test reporting](https://testream.app/jira-test-reporting) for the product overview behind this workflow.

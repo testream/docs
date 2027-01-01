@@ -13,7 +13,7 @@ keywords:
 
 The **Testream Setup Agent** guides the first connection between an existing test project, its CI provider, and Testream for Jira. It can recommend a reporter, provide a starting CI workflow, link to the relevant guide, and help verify that the first run arrived.
 
-![Testream Rovo Setup Agent recommending a reporter and CI setup](/img/product/testream-rovo-setup-agent.png)
+![Testream Settings showing the Set up Testream with Rovo callout](/img/product/testream-projects-api-keys.png)
 
 :::warning Review every recommendation
 Rovo is a setup accelerator. Check every command, package, workflow snippet, permission, and API-key instruction against your repository and CI provider before applying it.
@@ -27,13 +27,13 @@ Use the Setup Agent when you are unsure which reporter matches your framework, w
 
 ### 1. Choose your stack
 
-Open **Apps → Testream → Settings → Get Started with Rovo** in Jira. Select the project or test framework you use and your CI provider. If you are unsure, choose **I'm not sure** and use the recommendation as a starting point.
+In your Jira project, open the **Testream** project page, then open **Settings → Projects & API keys**. In the **Set up Testream with Rovo** section, select **Get started with Rovo**. Select the project or test framework you use and your CI provider. If you are unsure, choose **I'm not sure** and use the recommendation as a starting point.
 
 ![Testream setup dialog for choosing a framework and CI provider](/img/product/testream-rovo-setup-dialog.png)
 
 The setup flow supports the Testream reporter paths for Playwright, Cypress, Jest, Jasmine, Vitest, WebdriverIO, Mocha, Go, pytest, JUnit XML, .NET, and CLI-based CTRF uploads.
 
-![Testream setup screen for selecting the test stack](/img/product/testream-rovo-setup-selection.png)
+![Set up Testream with Rovo dialog with Playwright and GitHub Actions selected](/img/product/testream-rovo-setup-selection.png)
 
 ### 2. Apply the recommendation carefully
 
@@ -49,9 +49,9 @@ Use `TESTREAM_API_KEY` as the secret name in examples. Store the real key in you
 
 ### 3. Verify the first ingestion
 
-Run the same test command your team already uses. Then open the Testream dashboard or **Test Runs** in Jira and check for a run with status, framework metadata, and any available branch, commit, or artifact context.
+Run the same test command your team already uses. Then open **Overview** or **Runs** in the Testream project page in Jira and check for a run with status, framework metadata, and any available branch, commit, or artifact context.
 
-![Testream Setup Agent showing the path from configuration to first-run verification](/img/product/testream-rovo-setup-agent.png)
+![Testream Runs page after the first automated run](/img/product/testream-test-runs.png)
 
 If no run appears, check the API-key environment, reporter configuration, selected Testream project, and CI logs. The [Quick Start](../getting-started/quick-start) has a framework-neutral verification checklist.
 

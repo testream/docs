@@ -37,7 +37,9 @@ Use this option when your team wants the simplest path from test runs to private
 
 ## Open Storage From Projects
 
-From the **Projects** page, use the **Manage** button in the **Storage** column to open a project’s storage settings.
+From Jira, open the **Testream** project page, then open **Settings → Projects & API keys** and select **Manage storage ↗** in the **Private artifact storage** section. This opens Artifact Storage in the Testream web app at `testream.app/storage`.
+
+From the **Projects** page in the Testream web app, you can also use the **Manage** button in the **Storage** column to open a project’s storage settings.
 
 This is the quickest way to review the active storage mode, attach a bucket connection, or switch a project back to managed storage.
 

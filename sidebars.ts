@@ -18,6 +18,7 @@ const sidebars: SidebarsConfig = {
           items: [
             'mcp/overview',
             'mcp/connect-ai-client',
+            'mcp/browser-tool-setup',
             'mcp/tools',
             'mcp/use-cases',
             'mcp/workflows',
@@ -49,13 +50,13 @@ const sidebars: SidebarsConfig = {
       label: 'Automated Evidence',
       collapsed: false,
       items: [
-        'features/dashboard',
+        'features/overview',
         'features/test-run-details',
         'features/test-run-summaries-in-jira-issues',
         'features/test-suite-changes',
         'features/failure-inspection',
         'features/issue-creation',
-        'features/trends-analytics',
+        'features/insights',
         'features/artifact-storage',
         'features/pdf-reports',
         'features/ci-context',

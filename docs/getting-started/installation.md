@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Installation
-description: Install Testream for Jira, choose the right reporter for your test stack, and start sending automated CI/CD test results into Jira.
+description: Install Testream for Jira, choose the right reporter for your test stack, and start sending automated CI/CD test results into Jira or set up with an AI client.
 keywords:
   - install testream jira
   - jira test reporting setup
@@ -27,7 +27,7 @@ If you are still comparing the broader workflow first, see [Jira test reporting]
 
 1. Log in to Jira as an admin.
 2. Open **Apps → Explore new apps**.
-3. Search for **Testream – Automated Test Management for Jira**.
+3. Search for **Testream – Test Management for Jira with MCP & Rovo** (if the listing still shows the previous name, search for **Testream**).
 4. Open the app listing and select **Get app**.
 5. Follow the Jira installation prompts until the app is installed.
 
@@ -37,22 +37,35 @@ Only Jira admins can install Marketplace apps directly. If you are not an admin,
 
 ## 2. Open Testream in Jira
 
-After installation, open **Apps → Testream** from the Jira navigation bar. If your Jira workspace has many apps installed, Testream may appear under **More**.
+After installation, open your Jira project and select **Testream** in the project navigation. The project page has five main sections in the top navigation: **Overview**, **Releases**, **Runs**, **BDD Library**, and **Insights**, with **Settings** on the right.
 
-![Jira Apps menu in the top navigation bar showing the Testream app entry](/img/jira/Example-Jira-Navigation-Bar.png)
-
-From here, you can open the Testream dashboard, settings, and project-level test run views.
+From here, you can open the **Overview** page, **Runs**, **Releases**, **BDD Library**, **Insights**, and **Settings** (tabs **Projects & API keys** and **AI agents (MCP)**).
 
 :::tip Using an external AI client?
-If you want Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP AI client to read Testream evidence, follow [Connect an AI client](../mcp/connect-ai-client).
+If you want Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP AI client to work with Testream evidence, follow [Connect an AI client](../mcp/connect-ai-client).
 :::
+
+## Set up with an AI client (MCP)
+
+You can use an external AI client connected to Testream MCP to guide setup instead of reading every reporter page yourself:
+
+1. Install Testream for Jira and connect an AI client as described in [Connect an AI Client](../mcp/connect-ai-client).
+2. Ask the client to call `get-setup-guide` for your framework and CI provider, for example: "Use `get-setup-guide` for Playwright with GitHub Actions. Give me the reporter install command, CI secret name, workflow example, checklist, and API key steps."
+3. `get-setup-guide` returns the reporter package, install command, CI secret name (`apiKeySecretName`), CI workflow guidance, a GitHub Actions example, a setup checklist, API key creation steps, configuration options, and docs links. It never returns an API key.
+4. Run your tests after applying the reporter configuration.
+5. Ask the client to call `verify-setup` for your Testream project. It returns `status: "ready"` with `latestRunAt` when Testream has received a run, or `status: "waiting_for_first_run"` when it has not.
+6. For manual Test Cycle work, ask the client to call `get-manual-execution-guide` for the playbook, or read [Browser Tool Setup](../mcp/browser-tool-setup).
+
+The AI client does not hold your CI secret. Check its guidance against your repository and CI provider before applying it.
+
+See [Use Cases](../mcp/use-cases) for more MCP workflows.
 
 ## Reporters
 
 Pick the reporter that matches the test output your team already produces. Each reporter page includes the install command, minimal configuration, CI notes, and a sample project link.
 
 :::tip Rovo-enabled Jira workspace?
-If your Jira workspace has Rovo enabled, use the **Testream Setup Agent** to finish setup with guided reporter recommendations, CI snippets, and first-run checks. Open **Testream → Settings → Get Started with Rovo** in Jira, or follow the [AI-assisted setup guide](./ai-assisted-setup).
+If your Jira workspace has Rovo enabled, use the **Testream Setup Agent** to finish setup with guided reporter recommendations, CI snippets, and first-run checks. In the Testream project page open **Settings → Projects & API keys → Get started with Rovo**, or follow the [AI-assisted setup guide](./ai-assisted-setup).
 :::
 
 | Test stack      | Reporter docs                                    | Best first proof                    |

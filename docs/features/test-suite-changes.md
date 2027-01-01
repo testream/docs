@@ -34,14 +34,15 @@ The summary card adapts based on available data:
 
 ## Detailed Diff View
 
-Select **View Details** to open the Test Suite Changes modal and inspect:
+Select **View diff** on the **Test suite changes** card, or use the **Explore changes** action in the run detail header, to open the **Test Suite Changes** modal and inspect:
 
-- Run-to-run comparison context (commit/branch)
-- Added test list
-- Removed test list
-- Aggregate chips for Added, Removed, Common, and Change
+- Run-to-run comparison context (run IDs and branch)
+- Counts and list for **Added (N)**
+- Counts and list for **Removed (N)**
+- Counts and list for **Unchanged (N)**
+- A search field and Previous/Next paging for changed tests
 
-![Test suite changes details modal listing added and removed tests between two runs](/img/jira/Test-Suite-Changes-Details.png)
+![Test suite changes details modal listing added, removed, and unchanged tests between two runs](/img/jira/Test-Suite-Changes-Details.png)
 
 Use this view to quickly validate suite refactors, identify accidental test removals, and track planned coverage growth.
 
@@ -52,5 +53,5 @@ Use this view to quickly validate suite refactors, identify accidental test remo
 ## Next Steps
 
 - [Test Run Details](./test-run-details) to review the run that produced this diff.
-- [Trends & Analytics](./trends-analytics) to track longer-term quality movement.
+- [Insights](./insights) to track longer-term quality movement.
 - [CI/CD test results in Jira](https://testream.app/ci-test-results-jira) for the product overview.

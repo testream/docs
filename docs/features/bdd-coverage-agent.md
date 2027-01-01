@@ -16,7 +16,7 @@ Testream's **BDD Coverage Agent for Jira** assesses whether captured automated t
 
 This is an evidence-review workflow, not a claim that a passing test automatically proves a behavior is covered.
 
-![BDD Coverage Agent assessing a Jira scenario against Testream evidence](/img/product/testream-bdd-coverage-agent.jpeg)
+![BDD Specs panel in Jira showing a saved scenario and assessment details](/img/product/testream-bdd-specs.png)
 
 ## What does the agent assess?
 
@@ -116,7 +116,7 @@ No. Rovo accelerates comparison and explanation. A reviewer must approve or reje
 
 ### What should I do when no useful evidence is available?
 
-Ingest a run that references the issue or scenario behavior, improve the test's names or metadata, or link reviewer-selected evidence by Test Run ID. Reassess after the new evidence is available.
+Ingest a run that references the issue or scenario behavior, improve the test's names or metadata, or link reviewer-selected evidence with **Link test evidence** (entering the run reference in **Test run reference**). Reassess after the new evidence is available. An external AI client can use Testream MCP (`start-coverage-assessment` and `submit-coverage-assessment`) when **Issue writes** is enabled, but a person still approves or rejects the result.
 
 ## Related workflows
 

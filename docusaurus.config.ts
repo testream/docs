@@ -93,7 +93,8 @@ const config: Config = {
                      '/features/release-management',
                      '/features/test-cycles',
                      '/features/test-run-summaries-in-jira-issues',
-                     '/features/trends-analytics',
+                     '/features/overview',
+                     '/features/insights',
                      '/features/rovo-setup-agent',
                    ].includes(pathname)
                  ) {
@@ -123,6 +124,18 @@ const config: Config = {
           customCss: './src/css/custom.css',
         },
       } satisfies Preset.Options,
+    ],
+  ],
+
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {from: '/features/dashboard', to: '/features/overview'},
+          {from: '/features/trends-analytics', to: '/features/insights'},
+        ],
+      },
     ],
   ],
 
@@ -176,7 +189,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://marketplace.atlassian.com/apps/3048460704/testream-automated-test-management-for-jira',
+          href: 'https://marketplace.atlassian.com/apps/3048460704',
           label: 'Install for Jira',
           position: 'right',
           className: 'navbar__install-cta',
@@ -191,7 +204,7 @@ const config: Config = {
           items: [
             {
               label: 'Install on Jira Marketplace',
-              href: 'https://marketplace.atlassian.com/apps/3048460704/testream-automated-test-management-for-jira',
+              href: 'https://marketplace.atlassian.com/apps/3048460704',
             },
             {
               label: 'Quick Start',
@@ -224,7 +237,7 @@ const config: Config = {
             },
             {
               label: 'Automated Evidence',
-              to: '/features/dashboard',
+              to: '/features/overview',
             },
             {
               label: 'BDD, Manual QA & Releases',

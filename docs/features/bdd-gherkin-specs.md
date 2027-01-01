@@ -57,17 +57,16 @@ Choose the path that matches the work:
 - Select **Draft with Rovo** to turn rough acceptance criteria into a focused Gherkin scenario. Rovo asks you to approve the exact text before saving it.
 - Select **Link existing behavior** to search the reusable [BDD Library](./bdd-library) and attach one or more behaviors that are not yet linked to this issue.
 
-![Rovo dialog for drafting or improving a BDD Gherkin spec from Jira issue context](/img/product/testream-bdd-rovo-dialog.png)
-
 ### 3. Link existing behavior from the library
 
-Use **Link existing behavior** when the behavior already exists in BDD Library and should be reused on this issue rather than rewritten.
+Use **Link existing behavior** when the behavior already exists in BDD Library and should be reused on this issue rather than rewritten. The **Link existing behaviors** modal searches the library for behaviors not yet linked to this issue.
 
 From the link flow you can:
 
 - Search behaviors not yet attached to the current issue
 - Review authored status before linking
-- Select multiple behaviors in one action
+- Select multiple behaviors in one action with **Select**
+- Link them with **Link N behavior(s)**
 - Reuse shared behaviors across related Jira work
 
 ### 4. Improve an existing spec
@@ -90,11 +89,11 @@ Rovo returns a coverage decision, confidence score, rationale, and best matching
 
 ### 7. Link evidence manually when needed
 
-If a relevant run was not linked automatically, use **Link evidence by Test Run ID**. Manual links guide the next assessment, but you should still review the matched tests and rationale before approving the result.
+If a relevant run was not linked automatically, use **Link test evidence**. In the **Link test evidence** modal, enter the run reference or ID in **Test run reference** and select **Link evidence**. Manual links guide the next assessment, but you should still review the matched tests and rationale before approving the result. An AI client can do the same with `link-run-evidence-to-spec` when **Issue writes** is enabled.
 
 ### 8. Approve or reject the assessment
 
-After reviewing the assessment, approve it when the team accepts the coverage decision or reject it when the scenario needs more work or the evidence is not convincing.
+After reviewing the assessment, use **Approve assessment** when the team accepts the coverage decision or **Reject assessment** when the scenario needs more work or the evidence is not convincing. A person makes this decision in Jira; it is never an MCP tool.
 
 ## What Rovo Reviews
 

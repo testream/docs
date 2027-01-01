@@ -16,7 +16,7 @@ If you are evaluating the product path first, start with the website page for [C
 
 ## What you need
 
-- **Testream API key** (from testream.app → Settings → API Keys)
+- **Testream API key** (create or open the Testream project at [testream.app/projects](https://testream.app/projects), then add the key in the Jira Testream project page under **Settings → Projects & API keys → Add API key**)
 - A **CTRF report** that you want to upload. Check out https://ctrf.io/ for generating CTRF reports from your test runs.
 
 ## GitHub Actions

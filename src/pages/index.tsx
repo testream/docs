@@ -5,7 +5,7 @@ import {useState, type MouseEvent} from 'react';
 import ProductScreenshot from '../components/ProductScreenshot';
 import styles from './index.module.css';
 
-const MARKETPLACE_URL = 'https://marketplace.atlassian.com/apps/3048460704/testream-automated-test-management-for-jira';
+const MARKETPLACE_URL = 'https://marketplace.atlassian.com/apps/3048460704';
 
 const reporters = [
   {name: 'Playwright', packageName: '@testream/playwright-reporter', link: '/reporters/playwright', icon: 'https://ctrf.io/img/playwright.svg'},
@@ -27,7 +27,7 @@ const capabilities = [
     eyebrow: 'Automated evidence',
     title: 'Make every run useful in Jira',
     text: 'Bring pass rates, failures, branch and commit context, artifacts, and suite changes into the issues and releases your team already owns.',
-    link: '/features/dashboard',
+    link: '/features/overview',
     linkLabel: 'Explore automated evidence',
   },
   {
@@ -99,7 +99,7 @@ function Hero() {
           <span>Keep tests in code</span>
           <span>Start with one Jira project</span>
           <span>Reviewer-controlled coverage</span>
-          <span>Project-based pricing</span>
+          <span>MCP for AI agents</span>
         </div>
       </div>
     </section>
@@ -115,18 +115,37 @@ function ProofSection() {
         <p>Start with the results your CI already produces, then add the Jira workflows your team needs as coverage grows.</p>
       </div>
       <div className={styles.proofGrid}>
-        <Link className={styles.proofCard} to="/features/dashboard">
-          <ProductScreenshot src="/img/product/testream-dashboard-overview.png" alt="Testream dashboard showing run evidence and quality trends" width={2812} height={1754} priority />
+        <Link className={styles.proofCard} to="/features/overview">
+          <ProductScreenshot src="/img/product/testream-dashboard-overview.png" alt="Testream Overview showing release readiness, review queue, latest run, and quality trend" width={1600} height={1314} priority />
           <span><strong>Inspect the run</strong> across projects, failures, artifacts, and trends.</span>
         </Link>
         <Link className={styles.proofCard} to="/features/bdd-coverage-agent">
-          <ProductScreenshot src="/img/product/testream-bdd-coverage-agent.jpeg" alt="BDD Coverage Agent assessing a Jira scenario against Testream evidence" width={1600} height={900} />
+          <ProductScreenshot src="/img/product/testream-bdd-specs.png" alt="BDD Specs panel showing a saved scenario and assessment details" width={905} height={760} />
           <span><strong>Check behavior coverage</strong> against captured test evidence.</span>
         </Link>
         <Link className={styles.proofCard} to="/features/release-visibility">
-          <ProductScreenshot src="/img/product/testream-release-visibility.png" alt="Testream release visibility showing linked evidence and issue coverage" width={3430} height={1764} />
+          <ProductScreenshot src="/img/product/testream-release-visibility.png" alt="Testream Release detail showing readiness, issue coverage, linked cycles, and unreviewed agent evidence" width={1600} height={1257} />
           <span><strong>Review the gaps</strong> before the release review.</span>
         </Link>
+      </div>
+    </section>
+  );
+}
+
+function McpSection() {
+  return (
+    <section className={styles.capabilitySection} aria-labelledby="mcp-heading">
+      <div className={styles.sectionIntro}>
+        <p className={styles.eyebrow}>MCP & AI agents</p>
+        <h2 id="mcp-heading">Bring your AI client into the evidence loop.</h2>
+        <p>Connect Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP MCP client to Testream. Production exposes 50 tools across 5 capability groups with Jira permissions applied underneath.</p>
+      </div>
+      <div className={styles.mcpPanel}>
+        <pre className={styles.mcpCode}><code>claude mcp add --transport http testream &lt;MCP_URL_FROM_SETTINGS&gt;</code></pre>
+        <div className={styles.heroActions}>
+          <Link className={styles.primaryButton} to="/mcp/overview">Explore MCP &amp; AI agents</Link>
+          <Link className={styles.secondaryButton} to="/mcp/connect-ai-client">Connect an AI client</Link>
+        </div>
       </div>
     </section>
   );
@@ -219,6 +238,7 @@ export default function Home() {
         <Hero />
         <ReporterSection />
         <ProofSection />
+        <McpSection />
         <CapabilitySection />
         <FinalCTA />
       </main>

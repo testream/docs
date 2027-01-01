@@ -2,14 +2,15 @@
 > Practical guides for publishing automated runs, mapping BDD behavior, running focused Test Cycles, reviewing release evidence in Jira, and connecting external AI clients with Testream MCP.
 
 ## Product context
-- [Atlassian Marketplace listing](https://marketplace.atlassian.com/apps/3048460704/testream-automated-test-management-for-jira): Testream – Automated Test Management for Jira.
+- [Atlassian Marketplace listing](https://marketplace.atlassian.com/apps/3048460704): Testream – Test Management for Jira with MCP & Rovo.
 - [Testream website](https://testream.app/): Product positioning, capabilities, and installation entry point.
 - [Testream MCP & AI Agents](https://docs.testream.app/mcp/overview): Connect external AI clients to Testream tools with Jira permissions and admin-controlled capability groups.
 - Testream keeps reviewers in control: Rovo can accelerate setup and BDD evidence review, but generated guidance and coverage assessments must be checked against the repository and captured evidence.
 
 ## Getting started
 - [Quick Start](https://docs.testream.app/getting-started/quick-start): Publish the first Jira-visible test run.
-- [Installation](https://docs.testream.app/getting-started/installation): Choose the correct reporter path.
+- [Installation](https://docs.testream.app/getting-started/installation): Choose the correct reporter path, or set up with an AI client over MCP.
+- [AI-Assisted Setup](https://docs.testream.app/getting-started/ai-assisted-setup): Use the Rovo Setup Agent or an external AI client with MCP setup tools (`get-setup-guide`, `verify-setup`, `get-manual-execution-guide`).
 - [Rovo Setup Agent](https://docs.testream.app/features/rovo-setup-agent): Use guided setup to choose a reporter, shape CI guidance, and verify first ingestion.
 - [Jira Integration](https://docs.testream.app/jira-integration/overview): Understand where Testream evidence appears in Jira.
 
@@ -18,7 +19,8 @@
 - [BDD Coverage Agent](https://docs.testream.app/features/bdd-coverage-agent): Review scenario coverage with confidence, rationale, and evidence provenance; coverage mapping is distinct from latest execution outcome.
 - [BDD Library](https://docs.testream.app/features/bdd-library): Manage reusable behaviors, folders, issue links, and evidence badges.
 - [Test Cycles](https://docs.testream.app/features/test-cycles): Build manual execution batches from reusable behaviors and attach notes plus evidence.
-- [Dashboard](https://docs.testream.app/features/dashboard): Review project-level runs, pass rates, failures, and trends.
+- [Overview](https://docs.testream.app/features/overview): Review goal views, release readiness, review queue, latest run, manual cycles, flaky tests, behavior coverage, and quality trend.
+- [Insights](https://docs.testream.app/features/insights): Review pass rate, result mix, suite size, average test duration, and top flaky tests for a project and time range.
 - [Failure Inspection](https://docs.testream.app/features/failure-inspection): Inspect errors, stack traces, screenshots, videos, traces, logs, and metadata.
 - [Test Suite Changes](https://docs.testream.app/features/test-suite-changes): Compare added, removed, and unchanged tests between runs.
 - [Release Management](https://docs.testream.app/features/release-management): Link runs to Jira releases and review release-scoped linked runs.
@@ -28,9 +30,10 @@
 ## MCP & AI Agents
 - [Testream MCP Overview](https://docs.testream.app/mcp/overview): Connect external AI clients to Testream for Jira with Jira permissions applied.
 - [Connect an AI Client](https://docs.testream.app/mcp/connect-ai-client): Set up Claude Code, OpenCode, Cursor, VS Code, or any remote HTTP MCP client.
-- [Tools and Capability Groups](https://docs.testream.app/mcp/tools): Review the 15 read tools, 4 issue-write tools, 3 run-write tools, 2 manual-write tools, and human review boundaries.
+- [Browser Tool Setup](https://docs.testream.app/mcp/browser-tool-setup): Set up browse, Playwright MCP, or Chrome DevTools MCP for agent-executed manual Test Cycle items.
+- [Tools and Capability Groups](https://docs.testream.app/mcp/tools): Review the 50 MCP tools: 26 read, 7 issue-write, 4 run-write, 9 manual-write, and 4 library-write tools, plus human review boundaries.
 - [Use Cases](https://docs.testream.app/mcp/use-cases): Role-based examples for developers, QA leads, reviewers, and product teams.
-- [Workflows and Prompts](https://docs.testream.app/mcp/workflows): Copy-ready prompts using real FORGE-APP and BACKEND-API runs.
+- [Workflows and Prompts](https://docs.testream.app/mcp/workflows): Copy-ready prompts for setup, triage, bug creation, manual Test Cycles, evidence reports, release readiness, and BDD drafts.
 
 ## Reporter guides
 - [Playwright Reporter](https://docs.testream.app/reporters/playwright): Configure Playwright reporting, artifacts, and CI setup.
