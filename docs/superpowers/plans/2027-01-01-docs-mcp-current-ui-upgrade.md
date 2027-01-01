@@ -642,3 +642,23 @@ git commit -m "docs: promote MCP on the docs homepage and align docs metadata"
 **4. Review Focus:** The five failure modes (tool drift, link breakage, old-UI strings, sensitive data, meta description drift) each have a command/check in Tasks 2, 5, 6, 7.
 
 **5. Proportion:** This plan names files, commands, and content requirements rather than transcribing final prose; exact copy is derived from product source during execution.
+
+---
+
+## Review follow-up (2027-01-01 owner feedback)
+
+After reviewing the local preview, the owner asked for these additions, all implemented on the same branch:
+
+- Rewrite `docs/intro.md`, especially the opening, so it covers the full product (automated CI evidence, BDD Specs/Library, Test Cycles, Release Visibility, Rovo, and Testream MCP), not only automated tests.
+- Make copyable prompts obvious in `getting-started/installation.md#set-up-with-an-ai-client-mcp` and other setup pages.
+- Fix broken numbered-list formatting in `getting-started/ai-assisted-setup.md`, `features/release-management.md`, and `features/test-cycles.md`.
+- Split external AI-client setup out of `getting-started/ai-assisted-setup.md` into the new `getting-started/mcp-assisted-setup.md`; add it to `sidebars.ts` and `static/llms.txt`.
+- Show a screenshot for MCP setup (`testream-mcp-connect-card.png`) and a Connect-an-AI-client-specific screenshot (`testream-mcp-connect-section.png`) on `mcp/connect-ai-client.md`.
+- Link `browser-tool-setup.md` to `connect-ai-client#browser-tool-for-manual-execution` and keep the reverse links.
+- Replace the BDD Specs screenshot with a current capture from Jira issue KAN-253 and recreate `testream-mcp-issue-write.png` from it.
+- Extend `features/bdd-coverage-agent.md` with the MCP assessment path.
+- Extend `features/bdd-library.md` with the New behavior modal (Templates, Format, validation, step composer, folders, delete rules) and new screenshots.
+- Deep-dive and expand `features/test-cycles.md`, split into `test-cycle-execution.md` and `test-cycle-review.md`, and explain how BDD Library + Test Cycles drive release management and ship confidence.
+- All new screenshots come from the PROD Testream Jira space; owner initials are allowed, real MCP URL is shown on Connect screenshots, and full names/internal keys/API key prefixes/local paths remain masked.
+
+Verification re-run after these changes: `npm run build` `[SUCCESS]`, `npm run typecheck` exit 0, `npm run test:indexnow` 3 passed, 50/50 manifest tools documented, no missing images, tuned page descriptions 150–160 chars, no stale strings.

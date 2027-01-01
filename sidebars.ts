@@ -11,6 +11,7 @@ const sidebars: SidebarsConfig = {
         'getting-started/installation',
         'getting-started/quick-start',
         'getting-started/ai-assisted-setup',
+        'getting-started/mcp-assisted-setup',
         {
           type: 'category',
           label: 'MCP & AI Agents',
@@ -72,6 +73,8 @@ const sidebars: SidebarsConfig = {
         'features/rovo-setup-agent',
         'features/bdd-library',
         'features/test-cycles',
+        'features/test-cycle-execution',
+        'features/test-cycle-review',
         'features/release-management',
         'features/release-visibility',
       ],

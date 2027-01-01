@@ -23,7 +23,7 @@ These steps work for every supported framework. Use the reporter guide for your 
 | --- | --- |
 | You know your framework | Choose its [reporter guide](./installation#reporters). |
 | You have CTRF or JUnit output already | Use the [CLI Reporter](../reporters/cli). |
-| You want an AI client to guide setup | Use the [MCP-powered setup](#set-up-with-an-ai-client-mcp) below. |
+| You want an AI client to guide setup | Use the [MCP-powered setup](#set-up-with-an-ai-client-mcp) below or the full [MCP-Assisted Setup](./mcp-assisted-setup) page. |
 | You are unsure about the reporter or CI configuration | Use the [Rovo Setup Agent](./ai-assisted-setup). |
 
 ## Before You Start
@@ -103,14 +103,29 @@ If no run appears, check that `TESTREAM_API_KEY` is available to the test proces
 
 ## Set up with an AI client (MCP)
 
-If you use Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP MCP client, you can ask the client to shape the setup for you:
+If you use Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP MCP client, you can ask the client to shape the setup for you.
+
+![Testream Settings, AI agents (MCP) tab showing the five capability groups and the Connect an AI client card](/img/product/testream-mcp-connect-card.png)
 
 1. Connect the client as described in [Connect an AI Client](../mcp/connect-ai-client).
-2. Ask: "Use `get-setup-guide` for my framework and CI provider, then give me the install command, CI snippet, checklist, and API key steps."
-3. Apply the recommendation, run the tests, and ask: "Call `verify-setup` for my Testream project and tell me whether a run arrived."
+
+2. Ask the client for setup guidance with this prompt:
+
+```text
+Use get-setup-guide for my framework and CI provider, then give me the install command, CI snippet, checklist, and API key steps.
+```
+
+3. Apply the recommendation, run the tests, and ask the client:
+
+```text
+Call verify-setup for my Testream project and tell me whether a run arrived.
+```
+
 4. `verify-setup` returns `status: "ready"` with `latestRunAt` when the run is there, or `status: "waiting_for_first_run"` when it is not.
 
 The MCP setup tools return guidance and verification status only. They never create a Jira project or API key, and they never read or change CI secrets. Review the guidance against your repository before applying it.
+
+See [MCP-Assisted Setup](./mcp-assisted-setup) for the full walkthrough, prompts, and troubleshooting.
 
 ## Optional Paths
 

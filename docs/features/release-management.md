@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: Release Management
-description: Link automated test runs to Jira releases so teams can filter linked runs, review BDD cycles, and inspect coverage gaps per version.
+description: Link automated test runs to Jira releases, review release readiness, linked runs and cycles, and inspect coverage gaps per version with Testream in Jira.
 keywords:
   - release management jira test results
   - link test runs to jira releases
@@ -51,16 +51,11 @@ See the dedicated guide: [Release Visibility](./release-visibility).
 
 From a run detail page:
 
-1.
-Open the **Release and report** section and find **Evidence actions**.
-2.
-In **Linked release**, select **Link release**.
-3.
-In the **Link Test Run to Release** modal, choose the **Release**.
-4.
-Optionally set **Also create a Jira issue for this release** to **Yes** and choose the **Issue type**.
-5.
-Select **Link** (or **Link & Create Issue** when also creating an issue).
+1. Open the **Release and report** section and find **Evidence actions**.
+2. In **Linked release**, select **Link release**.
+3. In the **Link Test Run to Release** modal, choose the **Release**.
+4. Optionally set **Also create a Jira issue for this release** to **Yes** and choose the **Issue type**.
+5. Select **Link** (or **Link & Create Issue** when also creating an issue).
 If the run is already linked, the action is **Manage link** and the button is **Update**.
 
 After saving, the run appears under that release on the Releases page and in the release's **Linked runs** section.
@@ -72,14 +67,10 @@ When a run is not already linked, the **Link Test Run to Release** modal can cre
 
 ![Link test run to release modal with the release picker and issue creation option](/img/jira/Releases-Create-Issue-Screenshot.png)
 
-1.
-Select a **Release**.
-2.
-Set **Also create a Jira issue for this release** to **Yes**.
-3.
-Choose an **Issue type**.
-4.
-Select **Link & Create Issue**.
+1. Select a **Release**.
+2. Set **Also create a Jira issue for this release** to **Yes**.
+3. Choose an **Issue type**.
+4. Select **Link & Create Issue**.
 
 The modal shows `Linked Release:` and `Existing Release Issue:` context when those already exist.
 If the issue creation step fails after linking, use **Retry Issue Creation**.

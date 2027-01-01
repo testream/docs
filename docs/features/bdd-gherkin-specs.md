@@ -77,6 +77,8 @@ Use **Improve with Rovo** when the current scenario is too broad, unclear, or no
 
 Select **Assess with Rovo** or **Re-assess with Rovo**. Testream sends Rovo bounded evidence for the Jira issue so it can compare the saved Gherkin with matching automated test results. Continue to the [BDD Coverage Agent review workflow](./bdd-coverage-agent) for the evidence, confidence, provenance, and reviewer controls behind the assessment.
 
+When **Issue writes** is enabled in **Settings → AI agents (MCP)**, an external AI client can also draft or update a draft spec, validate it, and start or submit a coverage assessment through Testream MCP (`save-issue-spec`, `update-issue-spec`, `validate-gherkin`, `start-coverage-assessment`, `submit-coverage-assessment`). Both paths keep the spec in draft and the assessment as not reviewed until a person acts in Jira.
+
 ### 6. Review the assessment
 
 Rovo returns a coverage decision, confidence score, rationale, and best matching evidence. The result can be:

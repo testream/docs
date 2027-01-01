@@ -10,15 +10,18 @@
 ## Getting started
 - [Quick Start](https://docs.testream.app/getting-started/quick-start): Publish the first Jira-visible test run.
 - [Installation](https://docs.testream.app/getting-started/installation): Choose the correct reporter path, or set up with an AI client over MCP.
-- [AI-Assisted Setup](https://docs.testream.app/getting-started/ai-assisted-setup): Use the Rovo Setup Agent or an external AI client with MCP setup tools (`get-setup-guide`, `verify-setup`, `get-manual-execution-guide`).
+- [AI-Assisted Setup with Rovo](https://docs.testream.app/getting-started/ai-assisted-setup): Use the Testream Setup Agent in Jira to choose a reporter, shape CI guidance, and verify first ingestion.
+- [MCP-Assisted Setup](https://docs.testream.app/getting-started/mcp-assisted-setup): Use an external AI client with Testream MCP setup tools (`get-setup-guide`, `verify-setup`, `get-manual-execution-guide`) to set up workflows and verify the first run.
 - [Rovo Setup Agent](https://docs.testream.app/features/rovo-setup-agent): Use guided setup to choose a reporter, shape CI guidance, and verify first ingestion.
 - [Jira Integration](https://docs.testream.app/jira-integration/overview): Understand where Testream evidence appears in Jira.
 
 ## Jira workflows
 - [BDD Specs](https://docs.testream.app/features/bdd-gherkin-specs): Draft or refine issue-level Gherkin and assess it against automated evidence.
 - [BDD Coverage Agent](https://docs.testream.app/features/bdd-coverage-agent): Review scenario coverage with confidence, rationale, and evidence provenance; coverage mapping is distinct from latest execution outcome.
-- [BDD Library](https://docs.testream.app/features/bdd-library): Manage reusable behaviors, folders, issue links, and evidence badges.
-- [Test Cycles](https://docs.testream.app/features/test-cycles): Build manual execution batches from reusable behaviors and attach notes plus evidence.
+- [BDD Library](https://docs.testream.app/features/bdd-library): Author reusable behaviors with the hybrid Gherkin editor (Write/Preview, templates, Format, step composer), organize folders, link issues, and track evidence badges.
+- [Test Cycles](https://docs.testream.app/features/test-cycles): Build manual execution batches from reusable behaviors, link them to releases, and understand how they drive release readiness.
+- [Execute a Test Cycle and Manage Evidence](https://docs.testream.app/features/test-cycle-execution): Record manual results, add notes, upload evidence, inspect behavior details, and generate PDF evidence reports.
+- [Review Agent-Executed Results](https://docs.testream.app/features/test-cycle-review): Confirm agent-executed results and evidence, understand what clears confirmation, and see how unreviewed agent evidence appears in readiness.
 - [Overview](https://docs.testream.app/features/overview): Review goal views, release readiness, review queue, latest run, manual cycles, flaky tests, behavior coverage, and quality trend.
 - [Insights](https://docs.testream.app/features/insights): Review pass rate, result mix, suite size, average test duration, and top flaky tests for a project and time range.
 - [Failure Inspection](https://docs.testream.app/features/failure-inspection): Inspect errors, stack traces, screenshots, videos, traces, logs, and metadata.

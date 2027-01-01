@@ -21,6 +21,7 @@ If you are still comparing the broader workflow first, see [Jira test reporting]
 | ------------------------------ | ---------------------------- |
 | Install Testream in Jira       | Continue on this page        |
 | Publish a first real test run  | [Quick Start](./quick-start) |
+| Set up with an AI client over MCP | [Set up with an AI client (MCP)](#set-up-with-an-ai-client-mcp) |
 | Configure a specific framework | [Reporter docs](#reporters)  |
 
 ## 1. Install Testream for Jira
@@ -42,23 +43,36 @@ After installation, open your Jira project and select **Testream** in the projec
 From here, you can open the **Overview** page, **Runs**, **Releases**, **BDD Library**, **Insights**, and **Settings** (tabs **Projects & API keys** and **AI agents (MCP)**).
 
 :::tip Using an external AI client?
-If you want Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP AI client to work with Testream evidence, follow [Connect an AI client](../mcp/connect-ai-client).
+If you want Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP AI client to work with Testream evidence, follow [Connect an AI client](../mcp/connect-ai-client). The full MCP setup walkthrough is in [MCP-Assisted Setup](./mcp-assisted-setup).
 :::
 
 ## Set up with an AI client (MCP)
 
-You can use an external AI client connected to Testream MCP to guide setup instead of reading every reporter page yourself:
+You can use an external AI client connected to Testream MCP to guide setup instead of reading every reporter page yourself.
+
+![Testream Settings, AI agents (MCP) tab showing the five capability groups and the Connect an AI client card](/img/product/testream-mcp-connect-card.png)
 
 1. Install Testream for Jira and connect an AI client as described in [Connect an AI Client](../mcp/connect-ai-client).
-2. Ask the client to call `get-setup-guide` for your framework and CI provider, for example: "Use `get-setup-guide` for Playwright with GitHub Actions. Give me the reporter install command, CI secret name, workflow example, checklist, and API key steps."
+2. Ask the client to call `get-setup-guide` for your framework and CI provider. Paste this prompt:
+
+```text
+Use get-setup-guide for Playwright with GitHub Actions. Give me the reporter install command, CI secret name, workflow example, checklist, and API key steps.
+```
+
 3. `get-setup-guide` returns the reporter package, install command, CI secret name (`apiKeySecretName`), CI workflow guidance, a GitHub Actions example, a setup checklist, API key creation steps, configuration options, and docs links. It never returns an API key.
 4. Run your tests after applying the reporter configuration.
-5. Ask the client to call `verify-setup` for your Testream project. It returns `status: "ready"` with `latestRunAt` when Testream has received a run, or `status: "waiting_for_first_run"` when it has not.
+5. Ask the client to call `verify-setup` for your Testream project. Paste this prompt:
+
+```text
+Call verify-setup for my Testream project and tell me the status and latestRunAt.
+```
+
+   `verify-setup` returns `status: "ready"` with `latestRunAt` when Testream has received a run, or `status: "waiting_for_first_run"` when it has not.
 6. For manual Test Cycle work, ask the client to call `get-manual-execution-guide` for the playbook, or read [Browser Tool Setup](../mcp/browser-tool-setup).
 
 The AI client does not hold your CI secret. Check its guidance against your repository and CI provider before applying it.
 
-See [Use Cases](../mcp/use-cases) for more MCP workflows.
+The full walkthrough, prompts, and troubleshooting are in [MCP-Assisted Setup](./mcp-assisted-setup). See [Use Cases](../mcp/use-cases) for more MCP workflows.
 
 ## Reporters
 

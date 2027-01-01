@@ -13,7 +13,7 @@ keywords:
 
 Connect a remote HTTP AI client to Testream for Jira so it can call Testream tools using the connected user's Jira permissions. After this page, you should be able to verify the connection with a `list-runs` call from your client.
 
-![Testream Settings showing the five AI agent access groups and the Connect an AI client card](/img/product/testream-mcp-connect-card.png)
+![Connect an AI client section in Testream Settings showing the server URL, readiness badges, and the first setup steps](/img/product/testream-mcp-connect-section.png)
 
 ## Before You Start
 
@@ -113,8 +113,6 @@ Transport: HTTP (streamable)
 URL: <MCP_URL_FROM_SETTINGS>
 ```
 
-![Expanded Connect an AI client setup guide showing the server URL step and client snippet tabs](/img/product/testream-mcp-connect-expanded.png)
-
 ## 4. Complete OAuth Consent
 
 If your client asks for OAuth consent, finish the Atlassian sign-in flow. Consent scopes cover the Testream app's scopes, not every exposed tool. Jira permissions and the readiness switches still apply to each call.
@@ -131,16 +129,25 @@ Testream cannot read that Admin Hub setting itself. If tools stay hidden there, 
 
 ## 6. Verify the Connection
 
-Ask your client to run `list-runs` for a Jira project. Production exposes **50 tools** with unsuffixed names; use the tool names your client shows if they differ. Confirm that a known Testream run appears in the result.
+Ask your client to run `list-runs` for a Jira project. Production exposes **50 tools** with unsuffixed names; use the tool names your client shows if they differ. Confirm that a known Testream run appears in the result. Try this prompt:
+
+```text
+Run list-runs for my Jira project and show the latest Testream runs.
+```
 
 Two quick checks in the same conversation:
 
-- Ask the client to call `get-release-readiness` for a Jira project and release.
-- Ask the client to call `get-issue-quality` for a Jira issue key.
+```text
+Call get-release-readiness for my Jira project and release <release name>.
+```
+
+```text
+Call get-issue-quality for Jira issue <ISSUE_KEY>.
+```
 
 If those return data, the client is connected and OAuth is complete.
 
-## Browser Tool for Manual Test Execution
+## Browser Tool for Manual Execution
 
 A browser tool is optional and only needed when you want the AI client to execute a manual Test Cycle item in a real browser. Other Testream MCP workflows do not need one.
 

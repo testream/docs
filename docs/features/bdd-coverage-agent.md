@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: BDD Coverage Agent for Jira
-description: Assess Jira BDD scenarios against captured automated test evidence with Rovo rationale, provenance, and reviewer control.
+description: Assess Jira BDD scenarios against captured automated test evidence with Rovo or Testream MCP, confidence, rationale, provenance, and reviewer control.
 keywords:
   - bdd coverage agent jira
   - verify bdd scenarios
@@ -71,6 +71,19 @@ Read the matched evidence, rationale, confidence, and provenance. Pay particular
 ### 4. Make the reviewer decision
 
 Approve the assessment when it matches the evidence, or reject it when the evidence is not convincing or the scenario needs changes. Edit the saved scenario and start a new assessment when it needs changes.
+
+## Assess Coverage With Rovo or an MCP Client
+
+The same assessment is available through **Testream MCP** when a Jira site administrator turns on **Issue writes** in **Settings → AI agents (MCP)**. An external AI client (Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP client) and Rovo use the same backend behavior and the same verdicts:
+
+| Path | How it works |
+| --- | --- |
+| **Rovo in Jira** | Use **Draft with Rovo**, **Improve with Rovo**, **Assess with Rovo**, or **Re-assess with Rovo** in the Testream BDD Specs panel. |
+| **Remote MCP client** | Use `get-jira-issue`, `get-issue-quality`, and `get-issue-spec` to read context, `validate-gherkin` to check a draft, `save-issue-spec` or `update-issue-spec` to save a draft, `attach-behaviors-to-issue` or `link-run-evidence-to-spec` to add evidence context, and `start-coverage-assessment` then `submit-coverage-assessment` to assess it. |
+
+Both paths store assessments as **not reviewed**. Approving or rejecting an assessment (`Approve assessment` / `Reject assessment`) is a person's action in Jira and is never an MCP tool. MCP-written specs are always saved as drafts; `delete-issue-spec` can remove an unedited MCP draft created and last edited by the same caller.
+
+The reviewer sees the same details either way: coverage status, confidence, rationale, limitations, clause analysis, provenance, and best evidence. See [Tools and Capability Groups](../mcp/tools) for the exact MCP contracts and [Workflows and Prompts](../mcp/workflows) for a copy-ready prompt.
 
 ## Understanding the result
 

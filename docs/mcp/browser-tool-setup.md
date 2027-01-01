@@ -14,7 +14,7 @@ keywords:
 
 A browser tool lets an AI client drive your real browser while it executes a manual Test Cycle item and captures proof for you to review. It is optional: only agent-executed manual cycle items need one. Every other Testream MCP workflow (reading runs, trends, BDD context, release readiness, and writing issues, specs, cycles, or library behaviors) works without a browser tool.
 
-Testream does not ship or host a browser runtime, and it cannot detect, install, or configure a browser tool on your machine. You install it in your AI client.
+Testream does not ship or host a browser runtime, and it cannot detect, install, or configure a browser tool on your machine. You install it in your AI client. The short version of the workflow is also described in [**Browser Tool for Manual Execution** on the Connect an AI Client page](./connect-ai-client#browser-tool-for-manual-execution).
 
 ## When You Need a Browser Tool
 
@@ -112,7 +112,7 @@ The skill name is `testream-execute-manual-cycle-item`.
 
 ## Next Steps
 
-- [Connect an AI Client](./connect-ai-client) — finish MCP setup and verify the connection.
+- [Connect an AI Client](./connect-ai-client) — finish MCP setup, verify the connection, and read the [Browser Tool for Manual Execution](./connect-ai-client#browser-tool-for-manual-execution) summary.
 - [Tools and Capability Groups](./tools) — see `get-manual-execution-guide`, `get-test-cycle`, `record-test-cycle-result`, and `request-evidence-upload`.
 - [Workflows and Prompts](./workflows) — copy a manual execution prompt.
 - [Test Cycles](../features/test-cycles) — review Execute and Review modes, evidence, and confirmation in Jira.
