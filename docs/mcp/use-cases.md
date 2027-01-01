@@ -37,7 +37,11 @@ Pick the situation closest to your work.
 
 **Situation:** You have connected an AI client to Testream MCP and want the reporter setup for your framework and CI provider without leaving the chat.
 
-**What to ask:** "Use `get-setup-guide` for Playwright with GitHub Actions, then give me the install command, CI secret name, workflow example, checklist, and API key steps. I will run the tests after that."
+**What to ask:**
+
+```text
+Use `get-setup-guide` for Playwright with GitHub Actions, then give me the install command, CI secret name, workflow example, checklist, and API key steps. I will run the tests after that.
+```
 
 **Tools used:** `get-setup-guide`, `verify-setup`.
 
@@ -53,7 +57,11 @@ MCP cannot create Jira projects, create or rotate API keys, or change CI secrets
 
 **Situation:** A pipeline failed and you want a quick summary before opening the run in Jira.
 
-**What to ask:** "Find the latest failed `BACKEND-API` run in my project and summarize the failed tests, baseline changes, and suite changes."
+**What to ask:**
+
+```text
+Find the latest failed `BACKEND-API` run in my project and summarize the failed tests, baseline changes, and suite changes.
+```
 
 **Tools used:** `list-runs`, `get-run`, `list-test-results`, `get-test-result`, `get-quality-trends`.
 
@@ -71,7 +79,11 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#triage-a-fail
 
 **Situation:** You have a `testResultId` from a failed run and want the full diagnostic detail plus its recent history.
 
-**What to ask:** "Read this test result `<testResultId>` in `BACKEND-API` and tell me its error, stack trace, artifacts, and whether it failed in earlier runs."
+**What to ask:**
+
+```text
+Read this test result `<testResultId>` in `BACKEND-API` and tell me its error, stack trace, artifacts, and whether it failed in earlier runs.
+```
 
 **Tools used:** `get-test-result`, `get-test-history`.
 
@@ -83,7 +95,11 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#triage-a-fail
 
 **Situation:** A failed test needs a Jira issue, or you want to link a result to an existing issue and tie the run to the release under review.
 
-**What to ask:** "Find the latest failed `BACKEND-API` run, create a Jira bug from the first failed test result, link the run to release `<release name>`, and request the PDF report."
+**What to ask:**
+
+```text
+Find the latest failed `BACKEND-API` run, create a Jira bug from the first failed test result, link the run to release `<release name>`, and request the PDF report.
+```
 
 **Tools used:** `list-runs`, `get-run`, `list-test-results`, `create-bug-from-failure`, `link-test-result-to-issue`, `link-run-to-release`, `request-run-report` / `get-run-report`.
 
@@ -101,7 +117,11 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#create-a-bug-
 
 **Situation:** You ran a manual check in a test cycle and want an AI client to record the outcome or add an observation without opening the cycle in Jira.
 
-**What to ask:** "In project `<PROJECT_KEY>`, open cycle `<cycle name>`. Find the item for `<behavior>`, record it as `passed` in `<environment>`, then add a note about what you verified."
+**What to ask:**
+
+```text
+In project `<PROJECT_KEY>`, open cycle `<cycle name>`. Find the item for `<behavior>`, record it as `passed` in `<environment>`, then add a note about what you verified.
+```
 
 **Tools used:** `list-test-cycles`, `get-test-cycle`, `record-test-cycle-result`, `add-test-cycle-note`, `list-test-cycle-results`, `list-test-cycle-notes`.
 
@@ -119,7 +139,11 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#record-a-manu
 
 **Situation:** You want a draft cycle for a release and to add the behaviors you plan to verify.
 
-**What to ask:** "Create a draft Test Cycle named `Checkout regression` linked to release `<release>`, then add the behaviors for checkout and payment. Show me the item IDs afterwards."
+**What to ask:**
+
+```text
+Create a draft Test Cycle named `Checkout regression` linked to release `<release>`, then add the behaviors for checkout and payment. Show me the item IDs afterwards.
+```
 
 **Tools used:** `list-behaviors`, `save-behavior-folder`, `create-test-cycle`, `add-test-cycle-items`, `update-test-cycle`, `delete-test-cycle-item`, `get-test-cycle`.
 
@@ -131,7 +155,11 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#record-a-manu
 
 **Situation:** A cycle item needs a browser check and evidence. You want the agent to execute it, record an unreviewed result, and upload proof for your confirmation.
 
-**What to ask:** "Use the Testream manual execution guide. In cycle `<cycle name>`, execute the item for `<behavior>` against `<environment>` and `<URL>`, attach a screenshot and console log, add a note, and tell me what needs my confirmation."
+**What to ask:**
+
+```text
+Use the Testream manual execution guide. In cycle `<cycle name>`, execute the item for `<behavior>` against `<environment>` and `<URL>`, attach a screenshot and console log, add a note, and tell me what needs my confirmation.
+```
 
 **Tools used:** `get-manual-execution-guide`, `get-test-cycle`, `list-test-cycle-notes`, `record-test-cycle-result`, `request-evidence-upload`, `add-test-cycle-note`.
 
@@ -147,7 +175,11 @@ The agent checks for a browser tool, reads the item and full Gherkin, executes t
 
 **Situation:** You want a shareable PDF of the cycle's results, notes, evidence, and provenance.
 
-**What to ask:** "Request the cycle evidence report for `<cycle name>` and tell me when it is ready."
+**What to ask:**
+
+```text
+Request the cycle evidence report for `<cycle name>` and tell me when it is ready.
+```
 
 **Tools used:** `request-evidence-report`, `get-evidence-report`.
 
@@ -159,7 +191,11 @@ The request returns a status (`queued`, `processing`, `completed`, `stale`, `fai
 
 **Situation:** You want a quick read on whether a release has evidence gaps, failed or blocked work, unreviewed agent evidence, or linked cycles that need attention.
 
-**What to ask:** "Check release readiness for release X and summarize the verdict, reason codes, evidence coverage, linked cycles, unreviewed agent evidence, and the issue gaps that still need attention."
+**What to ask:**
+
+```text
+Check release readiness for release X and summarize the verdict, reason codes, evidence coverage, linked cycles, unreviewed agent evidence, and the issue gaps that still need attention.
+```
 
 **Tools used:** `list-releases`, `get-release-readiness`, `list-test-cycles`, `get-test-cycle`.
 
@@ -177,7 +213,11 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#review-releas
 
 **Situation:** You want to know which specs exist on an issue, whether their coverage verdicts are current, and which runs are linked.
 
-**What to ask:** "Review issue KEY and summarize its specs, coverage verdicts, freshness, reviewer decisions, assessor labels, and linked runs."
+**What to ask:**
+
+```text
+Review issue KEY and summarize its specs, coverage verdicts, freshness, reviewer decisions, assessor labels, and linked runs.
+```
 
 **Tools used:** `get-issue-quality`, `get-issue-spec`, `list-behaviors`.
 
@@ -193,7 +233,11 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#check-issue-q
 
 **Situation:** You want to review pass-rate movement, flaky tests, suite size, or the latest run's comparison summary without clicking through each run.
 
-**What to ask:** "Show the quality trends for the last 14 days, including the flakiest tests and latest suite size. Then check the latest run's comparison summary counts against its baseline."
+**What to ask:**
+
+```text
+Show the quality trends for the last 14 days, including the flakiest tests and latest suite size. Then check the latest run's comparison summary counts against its baseline.
+```
 
 **Tools used:** `get-quality-trends`, `list-runs`, `get-run`.
 
@@ -207,7 +251,11 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#check-issue-q
 
 **Situation:** An issue has acceptance criteria that still need a Gherkin draft, or an existing draft needs an update.
 
-**What to ask:** "Review issue `<KEY>` and write a draft Gherkin spec covering its acceptance criteria. Save it as a draft, then start a coverage assessment if linked evidence exists."
+**What to ask:**
+
+```text
+Review issue `<KEY>` and write a draft Gherkin spec covering its acceptance criteria. Save it as a draft, then start a coverage assessment if linked evidence exists.
+```
 
 **Tools used:** `get-jira-issue`, `get-issue-quality`, `validate-gherkin`, `save-issue-spec` or `update-issue-spec`, `attach-behaviors-to-issue`, `link-run-evidence-to-spec`, and optionally `start-coverage-assessment` and `submit-coverage-assessment`.
 
@@ -223,7 +271,11 @@ See the step-by-step recipe in [Workflows and Prompts](./workflows#draft-or-upda
 
 **Situation:** You want to organize reusable behaviors in the BDD Library without opening Jira.
 
-**What to ask:** "Create a folder `Checkout` in the BDD Library and add a reusable behavior for a successful card payment. Validate the Gherkin before saving."
+**What to ask:**
+
+```text
+Create a folder `Checkout` in the BDD Library and add a reusable behavior for a successful card payment. Validate the Gherkin before saving.
+```
 
 **Tools used:** `list-behaviors`, `save-behavior-folder`, `delete-behavior-folder`, `save-behavior`, `delete-behavior`, `validate-gherkin`.
 

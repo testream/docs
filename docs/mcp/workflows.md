@@ -19,7 +19,9 @@ AI clients choose which tools to call. Always verify the answer against the link
 
 **Prompt**
 
-> Use `get-setup-guide` for Playwright with GitHub Actions. Show me the install command, the CI secret name, the workflow example, the checklist, and the API key creation steps. I will run the tests after that, then you can call `verify-setup` for the `FORGE-APP` project.
+```text
+Use `get-setup-guide` for Playwright with GitHub Actions. Show me the install command, the CI secret name, the workflow example, the checklist, and the API key creation steps. I will run the tests after that, then you can call `verify-setup` for the `FORGE-APP` project.
+```
 
 **What the client does**
 
@@ -35,7 +37,9 @@ Use this when a CI run is red and you want a quick summary of what failed.
 
 **Prompt**
 
-> Find the latest failed BACKEND-API run in project `<PROJECT_KEY>` and summarize the run totals, the failed tests shown, and the comparison summary (tests added and removed versus baseline). Then inspect the first failed test result with full diagnostics.
+```text
+Find the latest failed BACKEND-API run in project `<PROJECT_KEY>` and summarize the run totals, the failed tests shown, and the comparison summary (tests added and removed versus baseline). Then inspect the first failed test result with full diagnostics.
+```
 
 **What the client does**
 
@@ -61,7 +65,9 @@ A Jira site administrator must turn on **Run writes** in **Settings â†’ AI agent
 
 **Prompt**
 
-> Find the latest failed BACKEND-API run in project `<PROJECT_KEY>`. Create a Jira bug from the first failed test result, link that run to release `<release name>`, and request the PDF report for the run.
+```text
+Find the latest failed BACKEND-API run in project `<PROJECT_KEY>`. Create a Jira bug from the first failed test result, link that run to release `<release name>`, and request the PDF report for the run.
+```
 
 **What the client does**
 
@@ -88,7 +94,9 @@ A Jira site administrator must turn on **Manual testing writes** in **Settings â
 
 **Prompt**
 
-> In project `<PROJECT_KEY>`, open cycle `<cycle name>`. Find the item for `<behavior>`, record it as `passed` in `<environment>`, then add a note about what you verified.
+```text
+In project `<PROJECT_KEY>`, open cycle `<cycle name>`. Find the item for `<behavior>`, record it as `passed` in `<environment>`, then add a note about what you verified.
+```
 
 **What the client does**
 
@@ -114,7 +122,9 @@ A Jira site administrator must turn on **Manual testing writes** in **Settings â
 
 **Prompt**
 
-> Create a draft Test Cycle named `Checkout regression` linked to release `<release name>`, then add the library behaviors for checkout and payment. Print the cycle ID and every cycleItemId afterwards.
+```text
+Create a draft Test Cycle named `Checkout regression` linked to release `<release name>`, then add the library behaviors for checkout and payment. Print the cycle ID and every cycleItemId afterwards.
+```
 
 **What the client does**
 
@@ -135,7 +145,9 @@ A Jira site administrator must turn on **Manual testing writes** in **Settings â
 
 **Prompt**
 
-> Use the Testream manual execution guide. In project `<PROJECT_KEY>` and cycle `<cycle name>`, execute the item for `<behavior>` against `<environment>` at `<URL>`. Record the result, attach a screenshot and the console log, add a note with what you verified, and tell me what needs my confirmation in Jira.
+```text
+Use the Testream manual execution guide. In project `<PROJECT_KEY>` and cycle `<cycle name>`, execute the item for `<behavior>` against `<environment>` at `<URL>`. Record the result, attach a screenshot and the console log, add a note with what you verified, and tell me what needs my confirmation in Jira.
+```
 
 **What the client does**
 
@@ -165,7 +177,9 @@ A Jira site administrator must turn on **Manual testing writes** in **Settings â
 
 **Prompt**
 
-> Request the cycle evidence report for cycle `<cycle name>` in project `<PROJECT_KEY>` and poll its status until it is ready. Then tell me where in Jira to open it.
+```text
+Request the cycle evidence report for cycle `<cycle name>` in project `<PROJECT_KEY>` and poll its status until it is ready. Then tell me where in Jira to open it.
+```
 
 **What the client does**
 
@@ -183,7 +197,9 @@ Use this before a release review when you want the current verdict and remaining
 
 **Prompt**
 
-> Check release readiness for release `<release name>` in project `<PROJECT_KEY>`. Summarize the verdict, reason codes, evidence coverage, linked cycles, linked runs, unreviewed agent evidence, and which issues or gaps still need attention.
+```text
+Check release readiness for release `<release name>` in project `<PROJECT_KEY>`. Summarize the verdict, reason codes, evidence coverage, linked cycles, linked runs, unreviewed agent evidence, and which issues or gaps still need attention.
+```
 
 **What the client does**
 
@@ -201,7 +217,9 @@ Use this to review an issue's saved specs and their latest coverage state.
 
 **Prompt**
 
-> Review the Testream quality for issue `<KEY>`: list its specs, each spec's latest coverage verdict, freshness, reviewer decision, assessor label, evidence count, and linked runs. If a spec's Gherkin preview is truncated, read the full spec.
+```text
+Review the Testream quality for issue `<KEY>`: list its specs, each spec's latest coverage verdict, freshness, reviewer decision, assessor label, evidence count, and linked runs. If a spec's Gherkin preview is truncated, read the full spec.
+```
 
 **What the client does**
 
@@ -223,7 +241,9 @@ A Jira site administrator must turn on **Issue writes** in **Settings â†’ AI age
 
 **Prompt**
 
-> Review issue `<KEY>` and write a draft Gherkin spec covering its acceptance criteria. Validate it, save it as a draft, attach any existing library behavior that already covers part of it, and start a coverage assessment if linked evidence exists.
+```text
+Review issue `<KEY>` and write a draft Gherkin spec covering its acceptance criteria. Validate it, save it as a draft, attach any existing library behavior that already covers part of it, and start a coverage assessment if linked evidence exists.
+```
 
 **What the client does**
 
@@ -252,7 +272,9 @@ A Jira site administrator must turn on **Library writes** in **Settings â†’ AI a
 
 **Prompt**
 
-> In project `<PROJECT_KEY>`, create a BDD Library folder named `Checkout` and add a Ready behavior titled `Card payment succeeds` with a Gherkin scenario that has Given, When, and Then steps. Validate the Gherkin first.
+```text
+In project `<PROJECT_KEY>`, create a BDD Library folder named `Checkout` and add a Ready behavior titled `Card payment succeeds` with a Gherkin scenario that has Given, When, and Then steps. Validate the Gherkin first.
+```
 
 **What the client does**
 
