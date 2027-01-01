@@ -9,17 +9,29 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const filePath = resolve(__dirname, '..', 'build', '404.html');
 
+const noindexMeta = '<meta name="robots" content="noindex">';
+
 try {
   let html = readFileSync(filePath, 'utf-8');
 
-  // Insert noindex meta tag right after the charset declaration
-  html = html.replace(
-    '<meta charset="UTF-8">',
-    '<meta charset="UTF-8">\n<meta name="robots" content="noindex">',
-  );
+  if (html.includes(noindexMeta)) {
+    console.log('ℹ️ build/404.html already contains the noindex meta tag.');
+  } else {
+    // The HTML minifier may omit quotes around the charset value.
+    const charsetMeta = /<meta\s+charset=["']?utf-8["']?\s*\/?>/i;
+    if (!charsetMeta.test(html)) {
+      throw new Error('Could not find the UTF-8 charset meta tag in 404.html');
+    }
 
-  writeFileSync(filePath, html, 'utf-8');
-  console.log('✅ Injected noindex meta tag into build/404.html');
+    // Insert noindex meta tag right after the charset declaration
+    html = html.replace(charsetMeta, (match) => `${match}\n${noindexMeta}`);
+    if (!html.includes(noindexMeta)) {
+      throw new Error('Failed to insert the noindex meta tag into 404.html');
+    }
+
+    writeFileSync(filePath, html, 'utf-8');
+    console.log('✅ Injected noindex meta tag into build/404.html');
+  }
 } catch (err) {
   if (err.code === 'ENOENT') {
     console.error('❌ build/404.html not found. Run `npm run build` first.');
