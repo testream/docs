@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Introduction
-description: Learn how Testream publishes automated runs, maps BDD behavior, runs focused Test Cycles, connects AI clients with Testream MCP, and links the evidence to Jira releases.
+description: Learn how Testream turns automated tests, BDD behavior, Test Cycles, and release context into Jira-native evidence and connects AI clients with Testream MCP.
 keywords:
   - jira test reporting docs
   - test management jira
@@ -13,36 +13,56 @@ keywords:
 
 # Introduction
 
-Welcome to **Testream**, release evidence for Jira teams that already run tests in code and CI. Testream keeps the run, behavior, issue, cycle, and release context together so reviewers can see what passed, what failed, and what still needs validation.
+**Testream for Jira** brings everything a team needs to decide whether software is ready to ship into one Jira-native workflow: automated CI test results, readable failures and artifacts, reusable BDD behaviors, focused manual Test Cycles, release visibility, and AI agents through Testream MCP.
 
-Testream connects the tests you already run to the Jira issues and releases where decisions happen. Start with one reporter and one real run, then add reusable BDD workflows, manual Test Cycles, and release visibility as your team needs them.
+Keep the test frameworks and CI pipelines you already run. Testream turns their results into durable Jira evidence, links that evidence to the Jira issues and releases where decisions happen, and lets developers, QA, product, and release owners review the same picture instead of rebuilding it in spreadsheets, chat threads, or CI logs.
 
-![Testream dashboard showing run evidence, suite changes, and quality trends](/img/product/testream-dashboard-overview.png)
+You can also connect an external AI client (Claude Code, OpenCode, Cursor, VS Code, or any remote HTTP MCP client) to the same evidence with **Testream MCP**: 50 tools across 5 capability groups, with Jira permissions and site-admin controls applied underneath.
 
-## Choose your path
+![Testream Overview showing release readiness, review queue, latest run, manual cycles, behavior coverage, and quality trend](/img/product/testream-dashboard-overview.png)
+
+## What You Can Do With Testream
+
+- **Turn CI runs into Jira evidence** - Publish real runs from Playwright, Cypress, Jest, Vitest, JUnit, .NET, WebdriverIO, Mocha, pytest, Go, Jasmine, or the Testream CLI. Keep failures, branch and commit context, artifacts, suite changes, and trends beside the Jira work.
+- **Inspect failures** - See error messages, stack traces, screenshots, videos, traces, logs, and metadata for each failed test, then create a Jira issue with the run context already attached.
+- **Write and reuse BDD behavior** - Draft Gherkin in Jira with **BDD Specs** or the **BDD Library**, and have **BDD Coverage Agent** assess scenarios against captured automated evidence with confidence, rationale, provenance, and reviewer control.
+- **Run focused manual validation** - Build **Test Cycles** from reusable behaviors, record pass, fail, blocked, or skipped outcomes, attach notes and evidence, and let AI agents execute items with proof for a person to confirm.
+- **Review what still needs validation** - Use **Release Visibility** to see linked runs, behavior coverage, evidence mix, linked cycles, unmapped issues, and unreviewed agent evidence before the release review.
+- **Work with AI agents** - Connect Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP client to read evidence, draft BDD, manage cycles and library content, and create Jira work through Testream MCP.
+- **Keep artifacts private** - Store screenshots, videos, traces, and reports in Testream-managed storage or your own S3-compatible bucket.
+
+## Choose Your Path
 
 | If you want to… | Start here |
 | --- | --- |
 | Publish your first automated run | [Quick Start](./getting-started/quick-start) |
 | Choose a framework reporter | [Installation and reporter guides](./getting-started/installation) |
-| Get guided setup in Jira | [Rovo Setup Agent](./features/rovo-setup-agent) |
+| Set up with an AI client over MCP | [MCP-Assisted Setup](./getting-started/mcp-assisted-setup) |
+| Get guided setup in Jira | [AI-Assisted Setup with Rovo](./getting-started/ai-assisted-setup) |
+| Connect an AI client | [Testream MCP Overview](./mcp/overview) |
+| Author and organize reusable behaviors | [BDD Library](./features/bdd-library) |
 | Map BDD behavior to test evidence | [BDD Coverage Agent](./features/bdd-coverage-agent) |
 | Run focused manual coverage | [Test Cycles](./features/test-cycles) |
 | Review evidence for a release | [Release Visibility](./features/release-visibility) |
-| Connect an AI client with MCP | [Testream MCP Overview](./mcp/overview) |
+| See the project landing page | [Overview](./features/overview) |
+| See quality trends over time | [Insights](./features/insights) |
 
-## What is Testream?
+## Connect an AI Client to Testream MCP
 
-Testream publishes automated test results into Jira with the context teams need to understand delivery risk:
+Testream MCP exposes a remote HTTP MCP server. After connecting, your AI client can read runs, failures, trends, BDD context, test cycles, and release readiness, and (when a Jira site admin enables the write groups) draft BDD specs, create Jira issues from failures, manage cycles, and author the BDD Library.
 
-- **Jira-native run summaries** - See pass rate, failed tests, branch, commit, and suite changes where work is already tracked.
-- **Failure evidence** - Keep errors, stack traces, screenshots, videos, traces, logs, and metadata connected to the result.
-- **CI/CD context** - Attach branch, commit, environment, and run metadata from local runs or pipelines.
-- **Run history and release context** - Track flaky behavior, suite growth, timing changes, and linked release evidence over time.
-- **Reusable BDD workflows** - Manage shared behaviors, manual cycles, and release evidence without duplicating acceptance criteria.
-- **AI client access with Testream MCP** - Connect Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP client to Testream tools with Jira permissions applied.
-- **Code-first reporting** - Start from the automated tests you already run, not from a separate manual test-case inventory.
-- **Shared review context** - Give developers, QA, product, and release teams the run status, failure details, artifacts, and coverage gaps in Jira.
+```bash
+claude mcp add --transport http testream <MCP_URL_FROM_SETTINGS>
+```
+
+![Testream Settings, AI agents (MCP) tab showing the five capability groups and the Connect an AI client card](/img/product/testream-mcp-connect-card.png)
+
+*Example shown with all MCP write groups enabled; write groups are off by default unless a Jira site administrator turns them on.*
+
+- [Connect an AI Client](./mcp/connect-ai-client) — copy the server URL, add the client, and complete OAuth.
+- [Tools and Capability Groups](./mcp/tools) — all 50 tools across 5 capability groups.
+- [MCP-Assisted Setup](./getting-started/mcp-assisted-setup) — use `get-setup-guide` and `verify-setup` to set up a project from an AI client.
+- [Browser Tool Setup](./mcp/browser-tool-setup) — let an agent execute manual Test Cycle items and capture proof.
 
 ## Key Features
 
@@ -59,7 +79,7 @@ Testream supports the following reporters out of the box:
 - **Mocha** - Flexible JavaScript test framework
 - **CLI** - Upload CTRF reports from any test tool
 - **JUnit** - Parse and upload JUnit XML test results
-- **Vitest** - Blazing-fast unit testing for Vite projects
+- **Vitest** - Fast unit testing for Vite projects
 - **pytest** - Python testing framework with rich plugin ecosystem
 - **Go** - Go test runs with CTRF, source locations, and CI context
 
@@ -69,7 +89,7 @@ All reporters use the [Common Test Report Format (CTRF)](https://github.com/ctrf
 
 ### CI/CD Integration
 
-Upload test results and artifacts from local runs or any stage of your pipeline. Whether you use GitHub Actions, Jenkins, CircleCI, Azure DevOps, or another CI/CD provider, Testream reporters and the CLI can publish results with `TESTREAM_API_KEY`:
+Upload test results and artifacts from local runs or any stage of your pipeline. Whether you use GitHub Actions, GitLab CI, Azure DevOps, Bitbucket Pipelines, Jenkins, CircleCI, or another CI/CD provider, Testream reporters and the CLI can publish results with `TESTREAM_API_KEY`:
 
 ```bash
 npx @testream/cli \
@@ -80,35 +100,45 @@ npx @testream/cli \
 
 ### Testream for Jira
 
-Install the [Testream – Automated Test Management for Jira app](https://marketplace.atlassian.com/apps/3048460704) to make automated test evidence visible inside Jira:
+Install the [Testream – Test Management for Jira with MCP & Rovo app](https://marketplace.atlassian.com/apps/3048460704) to make quality evidence visible inside Jira:
 
-- **Test Run Summaries in Jira Issues** - View summaries of test runs directly within Jira issues.
+- **Overview** - The project landing page with goal views (`All`, `Ship release`, `Triage failures`, `Verify & review`, `Check coverage`, `Track trends`), a release selector, the **Needs attention** rail, and widgets for release readiness, review queue, latest run, manual cycles, flaky tests, behavior coverage, quality trend, and sources.
+- **Releases and Release Visibility** - Review linked runs, Test Cycles, behavior coverage, evidence mix, unmapped issues, and unreviewed agent evidence for each Jira version.
+- **Runs and Test Run Details** - Inspect run results, metadata, failures, artifacts, suite changes, release links, and reports.
+- **Test Run Summaries in Jira Issues** - View linked run status, branch, commit, and suite changes directly on the Jira issue.
 - **Test Suite Changes** - Track tests added, removed, and unchanged between runs on the same branch.
-- **Rovo-assisted setup** - Let the Testream Setup Agent recommend reporters, CI guidance, and first-run checks from Jira.
+- **Failure Inspection and Issue Creation** - Debug failed tests and turn failures into Jira issues with context attached.
+- **BDD Specs and BDD Library** - Draft, reuse, and assess Gherkin scenarios tied to Jira issues and captured evidence.
 - **BDD Coverage Agent** - Assess Jira BDD scenarios against captured evidence with confidence, rationale, and provenance while keeping reviewers in control.
-- **BDD Library** - Reuse behaviors across Jira issues, cycles, and releases.
-- **Test cycles** - Execute lean manual coverage from reusable behaviors.
-- **Detailed test runs** - View results with branch, commit, and environment metadata
-- **Create issues from failures** - One-click bug creation with pre-filled context
-- **Rich debugging artifacts** - Screenshots, videos, and trace files inline
-- **Trends & analytics** - Track test performance over time
-- **Release management** - Filter and assess quality by release version
-- **Release Visibility** - Review linked runs, behavior coverage, cycle outcomes, and unmapped work before the release review
-- **PDF reports** - Generate downloadable PDF summaries of test runs
-- **Test health metrics** - Pass rate, failed tests, and flaky test detection
+- **Test Cycles** - Execute focused manual coverage from reusable behaviors, including agent-executed results that need human confirmation.
+- **Insights** - Review pass rate, result mix, suite size, average test duration, and top flaky tests over time.
+- **Rovo setup** - Use the Testream Setup Agent to recommend a reporter, shape CI guidance, and verify first-run ingestion.
+- **Testream MCP** - Let external AI clients read the same evidence and, when enabled, write BDD specs, create bugs from failures, manage cycles, and author library content.
+- **PDF reports** - Generate downloadable PDF summaries of test runs and manual evidence.
+- **Artifact storage** - Use Testream-managed storage or bring your own S3-compatible bucket.
 
-[Learn more about the Jira integration](./jira-integration/overview) | [Explore automated evidence](./features/dashboard) | [Explore BDD coverage](./features/bdd-coverage-agent)
+[Learn more about the Jira integration](./jira-integration/overview) | [Explore the Overview page](./features/overview) | [Explore BDD coverage](./features/bdd-coverage-agent)
 
 ## Getting Started
 
 The fastest proof is one real automated run in Jira:
 
-- [**Quick Start**](./getting-started/quick-start) - Publish your first automated test run into Jira
-- [**Installation Guide**](./getting-started/installation) - Choose the reporter for your framework
-- [**Rovo Setup Agent**](./features/rovo-setup-agent) - Let the Testream Setup Agent guide reporter and CI setup
-- [**CLI Reporter**](./reporters/cli) - Upload CTRF or converted reports from any test tool
+- [**Quick Start**](./getting-started/quick-start) - Publish your first automated test run into Jira.
+- [**Installation Guide**](./getting-started/installation) - Choose the reporter for your framework.
+- [**MCP-Assisted Setup**](./getting-started/mcp-assisted-setup) - Let an external AI client guide setup with `get-setup-guide` and `verify-setup`.
+- [**AI-Assisted Setup with Rovo**](./getting-started/ai-assisted-setup) - Let the Testream Setup Agent guide reporter and CI setup in Jira.
+- [**Connect an AI Client**](./mcp/connect-ai-client) - Use Testream MCP with Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP client.
+- [**CLI Reporter**](./reporters/cli) - Upload CTRF or converted reports from any test tool.
+
+## Next Steps
+
+- [Quick Start](./getting-started/quick-start) to publish your first run.
+- [Testream MCP Overview](./mcp/overview) to connect an AI client to the same evidence.
+- [BDD Library](./features/bdd-library) and [Test Cycles](./features/test-cycles) to build reusable behavior and manual execution.
+- [Release Visibility](./features/release-visibility) to review evidence and gaps before the release review.
 
 ## Need Help?
 
 - Email: [contact@testream.app](mailto:contact@testream.app)
 - Website: [testream.app](https://testream.app)
+- Support: [Testream Service Space](https://testream.atlassian.net/servicedesk/customer/portal/1/group/1/create)

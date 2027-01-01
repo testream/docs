@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: "Jasmine Reporter"
-description: "Send Jasmine 5 test results from Node.js CI/CD into Jira with the Testream Jasmine Reporter, source locations, CTRF output, and run metadata."
+description: Send Jasmine 5 test results from Node.js CI/CD into Jira with the Testream Jasmine Reporter, source locations, CTRF output, CI metadata, and run metadata.
 keywords:
   - jasmine jira reporter
   - jasmine test reporting jira
@@ -17,6 +17,10 @@ Looking for the higher-level product fit first? Read the website page for [CI/CD
 
 For CI context and pull-request comparison setup, see [CI context and pull-request comparisons](../features/ci-context).
 
+## Requirements
+
+Requires Node.js 20.19+, Jasmine 5+, and `@types/jasmine` 5+.
+
 ## Installation
 
 ```bash
@@ -25,7 +29,7 @@ npm install --save-dev @testream/jasmine-reporter
 
 ## Basic Configuration
 
-Register the reporter from a Jasmine helper loaded by your configuration, such as `helpers/testream-reporter.js`:
+Register the reporter from a Jasmine helper loaded by your configuration, such as `helpers/testream-reporter.js`. Make sure your `jasmine.json` loads the helper (for example `"helpers": ["helpers/**/*.js"]`), and run Jasmine with that config (`npx jasmine --config=jasmine.json` if it is not the default):
 
 ```javascript title="helpers/testream-reporter.js"
 const TestreamJasmineReporter = require("@testream/jasmine-reporter");
@@ -33,7 +37,7 @@ const TestreamJasmineReporter = require("@testream/jasmine-reporter");
 jasmine.getEnv().addReporter(
   new TestreamJasmineReporter({
     apiKey: process.env.TESTREAM_API_KEY,
-    uploadEnabled: process.env.TESTREAM_UPLOAD_ENABLED === "true",
+    uploadEnabled: Boolean(process.env.TESTREAM_API_KEY),
     failOnUploadError: process.env.TESTREAM_FAIL_ON_UPLOAD_ERROR === "true",
     testEnvironment: process.env.TESTREAM_TEST_ENVIRONMENT || "ci",
     appName: process.env.TESTREAM_APP_NAME || "my-app",
@@ -64,6 +68,8 @@ new TestreamJasmineReporter({
 ```
 
 The reporter normalizes the report tool to `jasmine` and adds `generatedBy: "@testream/jasmine-reporter"`.
+
+The reporter reads `process.env.TESTREAM_API_KEY`. Load variables from a `.env` file with `node --env-file=.env`, dotenv, or your framework's env support; a `.env` file is not loaded automatically by every runner.
 
 ## Configuration Options
 
@@ -132,7 +138,6 @@ jobs:
       - name: Run Jasmine tests
         env:
           TESTREAM_API_KEY: ${{ secrets.TESTREAM_API_KEY }}
-          TESTREAM_UPLOAD_ENABLED: "true"
           TESTREAM_FAIL_ON_UPLOAD_ERROR: "true"
           TESTREAM_BUILD_NAME: ${{ github.workflow }}
           TESTREAM_TEST_ENVIRONMENT: ci

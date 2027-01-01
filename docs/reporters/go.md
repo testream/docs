@@ -1,7 +1,7 @@
 ---
 sidebar_position: 12
 title: "Go Reporter"
-description: "Run Go tests from CI/CD and send CTRF results into Jira with the Testream Go Reporter, source locations, CI metadata, and run history."
+description: Run Go tests from CI/CD and send CTRF results into Jira with the Testream Go Reporter, source locations, CI metadata, run history, and quality trends.
 keywords:
   - go jira reporter
   - golang test reporting jira
@@ -16,6 +16,10 @@ Use the Testream Go Reporter to run Go tests, generate CTRF results, and send so
 Looking for the higher-level product fit first? Read the website page for [CI/CD test results in Jira](https://testream.app/ci-test-results-jira).
 
 For CI context and pull-request comparison setup, see [CI context and pull-request comparisons](../features/ci-context).
+
+## Requirements
+
+Requires Node.js 20+ and the Go toolchain.
 
 ## Installation
 
@@ -106,10 +110,12 @@ npx @testream/go-reporter \
 
 ### Run a specific project or package selector
 
+When `--project` sets the working directory, the package selector is resolved relative to that directory, so use `./...`:
+
 ```bash
 npx @testream/go-reporter \
   --project ./services/api \
-  --go-packages ./services/api/...
+  --go-packages ./...
 ```
 
 ### Pass arguments to `go test`

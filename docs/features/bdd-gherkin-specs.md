@@ -57,17 +57,16 @@ Choose the path that matches the work:
 - Select **Draft with Rovo** to turn rough acceptance criteria into a focused Gherkin scenario. Rovo asks you to approve the exact text before saving it.
 - Select **Link existing behavior** to search the reusable [BDD Library](./bdd-library) and attach one or more behaviors that are not yet linked to this issue.
 
-![Rovo dialog for drafting or improving a BDD Gherkin spec from Jira issue context](/img/product/testream-bdd-rovo-dialog.png)
-
 ### 3. Link existing behavior from the library
 
-Use **Link existing behavior** when the behavior already exists in BDD Library and should be reused on this issue rather than rewritten.
+Use **Link existing behavior** when the behavior already exists in BDD Library and should be reused on this issue rather than rewritten. The **Link existing behaviors** modal searches the library for behaviors not yet linked to this issue.
 
 From the link flow you can:
 
 - Search behaviors not yet attached to the current issue
 - Review authored status before linking
-- Select multiple behaviors in one action
+- Select multiple behaviors in one action with **Select**
+- Link them with **Link N behavior(s)**
 - Reuse shared behaviors across related Jira work
 
 ### 4. Improve an existing spec
@@ -78,23 +77,25 @@ Use **Improve with Rovo** when the current scenario is too broad, unclear, or no
 
 Select **Assess with Rovo** or **Re-assess with Rovo**. Testream sends Rovo bounded evidence for the Jira issue so it can compare the saved Gherkin with matching automated test results. Continue to the [BDD Coverage Agent review workflow](./bdd-coverage-agent) for the evidence, confidence, provenance, and reviewer controls behind the assessment.
 
+When **Issue writes** is enabled in **Settings → AI agents (MCP)**, an external AI client can also draft or update a draft spec, start or submit a coverage assessment, and link run evidence (`save-issue-spec`, `update-issue-spec`, `start-coverage-assessment`, `submit-coverage-assessment`, `link-run-evidence-to-spec`); `validate-gherkin` is a read tool available with the default-on Read tools group. MCP-written specs are always stored as drafts and assessments as not reviewed until a person acts in Jira. Rovo's save/update actions accept a caller-supplied `draft` or `ready` status, while the Rovo panel defaults to draft.
+
 ### 6. Review the assessment
 
 Rovo returns a coverage decision, confidence score, rationale, and best matching evidence. The result can be:
 
-- **Confirmed** - candidate tests align with the scenario and the source mapping supports the expected behavior.
-- **Likely** - evidence is relevant, but the match is inferred or not strong enough to confirm.
-- **Not covered** - no meaningful automated evidence is available yet.
-- **Insufficient evidence** - one or more required clauses lack clear supporting evidence.
-- **Conflicting evidence** - the available evidence supports and contradicts required clauses.
+- **Confirmed** (`confirmed`) - candidate tests align with the scenario and the source mapping supports the expected behavior.
+- **Likely** (`likely`) - evidence is relevant, but the match is inferred or not strong enough to confirm.
+- **Not covered** (`not covered`) - no meaningful automated evidence is available yet.
+- **Insufficient evidence** (`insufficient_evidence`) - one or more required clauses lack clear supporting evidence.
+- **Conflicting evidence** (`conflicting_evidence`) - the available evidence supports and contradicts required clauses.
 
 ### 7. Link evidence manually when needed
 
-If a relevant run was not linked automatically, use **Link evidence by Test Run ID**. Manual links guide the next assessment, but you should still review the matched tests and rationale before approving the result.
+If a relevant run was not linked automatically, use **Link test evidence**. In the **Link test evidence** modal, enter the run reference or ID in **Test run reference** and select **Link evidence**. Manual links guide the next assessment, but you should still review the matched tests and rationale before approving the result. An AI client can do the same with `link-run-evidence-to-spec` when **Issue writes** is enabled.
 
 ### 8. Approve or reject the assessment
 
-After reviewing the assessment, approve it when the team accepts the coverage decision or reject it when the scenario needs more work or the evidence is not convincing.
+After reviewing the assessment, use **Approve assessment** when the team accepts the coverage decision or **Reject assessment** when the scenario needs more work or the evidence is not convincing. A person makes this decision in Jira; it is never an MCP tool. Approve/Reject are hidden while an assessment is **Stale** (for example after the spec or linked runs change); edit and reassess first.
 
 ## What Rovo Reviews
 

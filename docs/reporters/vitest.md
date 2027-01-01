@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: 'Vitest Reporter'
-description: 'Send Vitest test results from CI/CD into Jira with the Testream Vitest Reporter and run metadata.'
+description: Send Vitest test results from CI/CD into Jira with the Testream Vitest Reporter, source locations, run metadata, failure details, and rich quality trends.
 keywords:
   - vitest jira reporter
   - vitest test reporting jira
@@ -17,6 +17,10 @@ Looking for the broader use case? Read the website page for [Vitest Jira integra
 If you are deciding between Vitest-specific setup and the broader upload path, compare this guide with [CI/CD test results in Jira](https://testream.app/ci-test-results-jira).
 
 For CI context and pull-request comparison setup, see [CI context and pull-request comparisons](../features/ci-context).
+
+## Requirements
+
+Requires Node.js 18+ and Vitest 3+.
 
 ## Installation
 
@@ -46,6 +50,8 @@ export default defineConfig({
   },
 });
 ```
+
+The reporter reads `process.env.TESTREAM_API_KEY`. Load variables from a `.env` file with `node --env-file=.env`, dotenv, or your framework's env support; a `.env` file is not loaded automatically by every runner.
 
 ## Configuration Options
 

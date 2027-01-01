@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Use Testream in Jira
-description: Review automated test runs, failures, BDD behaviors, test cycles, release links, and PDF reports inside Jira after Testream receives a run from CI or local execution.
+description: Review automated runs, failures, BDD behaviors, Test Cycles, release links, and PDF reports inside Jira after Testream receives a run from CI or local tests.
 keywords:
   - use testream in jira
   - review test results in jira
@@ -15,17 +15,17 @@ After Testream receives an automated run, Jira becomes the place your team can r
 
 ## Open Testream
 
-After installation, open Testream from Jira:
+After installation, open Testream from your Jira project:
 
-1. Click **Apps** in the top navigation bar.
-2. Select **Testream for Jira** from the dropdown menu.
-3. If your Jira workspace has many apps installed, check **More** or your project sidebar.
+1. Open the Jira project where Testream is installed.
+2. Select **Testream** in the project navigation.
+3. Use the project page top navigation: **Overview**, **Releases**, **Runs**, **BDD Library**, **Insights**, and **Settings** (tabs **Projects & API keys** and **AI agents (MCP)**).
 
 Need to install it first? Follow the [installation guide](../getting-started/installation) or open the [Atlassian Marketplace listing](https://marketplace.atlassian.com/apps/3048460704).
 
 ## Review Recent Runs
 
-Use the [Dashboard](../features/dashboard) to see recent run status across projects, then open [Test Run Details](../features/test-run-details) for a specific run.
+Use the [Overview](../features/overview) to see recent run status across projects, then open [Test Run Details](../features/test-run-details) for a specific run.
 
 In a run, check:
 
@@ -52,9 +52,15 @@ If your team wants reusable behaviors instead of issue-local scenarios, use [BDD
 
 ## Review Releases and Share Reports
 
-Use [Trends & Analytics](../features/trends-analytics) to spot run and suite movement over time. Use [Release Management](../features/release-management) to connect runs to Jira releases before shipping. When you need BDD-aware release review, open [Release Visibility](../features/release-visibility) to review linked cycles, issue mapping gaps, and evidence coverage. When stakeholders need a portable summary, generate [PDF Reports](../features/pdf-reports) from the run.
+Use [Insights](../features/insights) to spot run and suite movement over time. Use [Release Management](../features/release-management) to connect runs to Jira releases before shipping. When you need BDD-aware release review, open [Release Visibility](../features/release-visibility) to review linked cycles, issue mapping gaps, and evidence coverage. When stakeholders need a portable summary, generate [PDF Reports](../features/pdf-reports) from the run.
 
 For the broader release-readiness product overview, read [Jira release test management](https://testream.app/jira-release-test-management).
+
+## Work With AI Clients (MCP)
+
+Testream MCP exposes the same evidence to an external AI client. Connect Claude Code, OpenCode, Cursor, VS Code, or another remote HTTP client by following [Connect an AI Client](../mcp/connect-ai-client). Read tools cover runs, results, test history, quality trends, behaviors, test cycles, issue quality, Jira issue context, and release readiness. Write groups (Issue writes, Run writes, Manual testing writes, Library writes) are off by default and can be enabled only by a Jira site administrator in **Settings → AI agents (MCP)**.
+
+Agent-executed manual results are recorded as unreviewed and shown with the client label and acting Jira user; notes and evidence carry the same attribution, and changing evidence clears a confirmed result's approval. A person confirms results in the Test Cycle's **Review** tab; there is no MCP confirm tool. See [Tools and Capability Groups](../mcp/tools) for the full contract.
 
 ## Permissions
 
@@ -72,7 +78,7 @@ If you encounter issues or have questions:
 
 - Publish a first run with the [Quick Start](../getting-started/quick-start).
 - Choose a reporter from the [Installation guide](../getting-started/installation#reporters).
-- Use the [Rovo Setup Agent](../features/rovo-setup-agent) if your Jira workspace has Rovo enabled.
+- Use the [Testream Setup Agent](../features/testream-setup-agent) if your Jira workspace has Rovo enabled.
 - Build reusable scenarios in [BDD Library](../features/bdd-library).
 - Execute linked manual coverage with [Test Cycles](../features/test-cycles).
 - Review [Jira test reporting](https://testream.app/jira-test-reporting) for the commercial overview.

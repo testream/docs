@@ -16,12 +16,24 @@ If you are evaluating the product path first, start with the website page for [C
 
 ## What you need
 
-- **Testream API key** (from testream.app → Settings → API Keys)
+- **Node.js 20+**
+- **Testream API key** (create a project at [testream.app/projects](https://testream.app/projects) and copy its one-time key, or select **Regenerate key** for an existing project; then add the key in the Jira Testream project page under **Settings → Projects & API keys → Add API key** as a Jira project administrator)
 - A **CTRF report** that you want to upload. Check out https://ctrf.io/ for generating CTRF reports from your test runs.
 
 ## GitHub Actions
 
-Run the CLI after your test command to upload the CTRF report from GitHub Actions.
+Run the CLI after your test command produces a CTRF JSON file at `ctrf/ctrf-report.json`. The Playwright config below uses `@testream/playwright-reporter` with `uploadEnabled: false` so the test step writes CTRF and the CLI performs the upload. Configure whichever tool you use to produce CTRF first; plain Playwright does not emit CTRF by default.
+
+```typescript title="playwright.config.ts"
+import { defineConfig } from "@playwright/test";
+
+export default defineConfig({
+  reporter: [
+    ["@testream/playwright-reporter", { uploadEnabled: false }],
+    ["html"],
+  ],
+});
+```
 
 ```yaml title=".github/workflows/tests.yml"
 name: Tests
@@ -68,7 +80,7 @@ The CLI automatically adds available branch, commit, repository, and build detai
 
 ## CLI (Any CI provider)
 
-Use the CLI in CircleCI, Bitbucket Pipelines, GitLab, Jenkins, Azure Pipelines, or local scripts.
+Use the CLI in CircleCI, Bitbucket Pipelines, GitLab, Jenkins, Azure Pipelines, or local scripts after your test tool produces a CTRF report.
 
 ```bash
 npx @testream/cli \
@@ -82,7 +94,7 @@ npx @testream/cli \
 | Option                       | Type      | Default   | Description                                                                   |
 | ---------------------------- | --------- | --------- | ----------------------------------------------------------------------------- |
 | `-r, --report-path <path>`   | `string`  | -         | **Required** Path to CTRF report JSON file                                    |
-| `-k, --api-key <key>`        | `string`  | -         | **Required** API key for authentication                                       |
+| `-k, --api-key <key>`        | `string`  | -         | **Required** API key for authentication (unless `--no-upload` is used) |
 | `--test-tool <name>`         | `string`  | -         | **Required** Test tool name (e.g., `playwright`, `jest`, `cypress`, `dotnet`) |
 | `-b, --branch <name>`        | `string`  | auto (CI) | Git branch name                                                               |
 | `-c, --commit-sha <sha>`     | `string`  | auto (CI) | Git commit SHA                                                                |
@@ -153,6 +165,10 @@ pipelines:
 ## Other CI providers
 
 Use the same CLI options in GitLab, Jenkins, Azure Pipelines, or any custom runner. The CLI detects available CI context automatically; pass explicit branch, commit, repository, or build options only when you need to override them. If you already have a CTRF report, the CLI is all you need.
+
+## Custom API endpoint
+
+Reporter and CLI uploads use `https://api.testream.app` by default. Set `TESTREAM_API_URL` when your organization routes Testream API traffic through a proxy or another approved endpoint.
 
 ## Sample Project
 

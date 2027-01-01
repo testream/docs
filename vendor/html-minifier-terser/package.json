@@ -1,0 +1,11 @@
+{
+  "name": "html-minifier-terser",
+  "version": "9.0.0",
+  "private": true,
+  "description": "Local SWC-backed compatibility shim replacing unmaintained html-minifier-terser, which has no patched upstream release.",
+  "main": "index.cjs",
+  "license": "MIT",
+  "dependencies": {
+    "@swc/html": "1.16.32"
+  }
+}

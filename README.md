@@ -1,6 +1,6 @@
 # Testream Documentation
 
-Official documentation for Testream automated test reporting.
+Official documentation for Testream for Jira: automated test evidence, BDD Specs and Library, Test Cycles, Release Visibility, Rovo setup, and Testream MCP.
 
 ## Documentation
 
@@ -8,6 +8,10 @@ Official documentation for Testream automated test reporting.
 
 ## Get Started
 
+- **Quick Start:** https://docs.testream.app/getting-started/quick-start
+- **Installation:** https://docs.testream.app/getting-started/installation
+- **AI-Assisted Setup with Rovo:** https://docs.testream.app/getting-started/ai-assisted-setup
+- **MCP-Assisted Setup:** https://docs.testream.app/getting-started/mcp-assisted-setup
 - Playwright Reporter: https://docs.testream.app/reporters/playwright
 - .NET Reporter: https://docs.testream.app/reporters/dotnet
 - Cypress Reporter: https://docs.testream.app/reporters/cypress
